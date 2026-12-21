@@ -1,0 +1,24 @@
+{
+  "name": "माँ कूष्मांडा",
+  "desc": "नवदुर्गा 4, अष्टभुजा, सिंह वाहन",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "arms": 8,
+  "extraHolds": [
+    "bow",
+    "chakra",
+    "kalash",
+    "lotus"
+  ],
+  "outfit": "saree",
+  "outfitColor": "#2e7d32",
+  "outfitBorder": "#f6c344",
+  "holdUpperLeft": "gada",
+  "holdUpperRight": "mala",
+  "holdLeft": "kamandalu",
+  "holdRight": "bless",
+  "vahana": "lion",
+  "aura": "divine"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "भक्त प्रह्लाद",
+  "desc": "विष्णु भक्त बालक",
+  "category": "ऋषि-मुनि",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "size": "child",
+  "skin": "#f2c9a0",
+  "head": "hair",
+  "outfitColor": "#ffcf1f",
+  "holdLeft": "mala",
+  "holdRight": "bless",
+  "tilak": "u"
+}

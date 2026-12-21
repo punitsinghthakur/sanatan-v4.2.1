@@ -1,0 +1,17 @@
+{
+  "name": "विश्वकर्मा",
+  "desc": "देवताओं के शिल्पी",
+  "category": "देवता",
+  "gender": "male",
+  "age": "old",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "beard": "long_white",
+  "outfit": "dhoti",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "book",
+  "holdRight": "axe",
+  "vahana": "swan",
+  "aura": "divine"
+}

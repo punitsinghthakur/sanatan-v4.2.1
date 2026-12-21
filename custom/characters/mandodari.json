@@ -1,0 +1,15 @@
+{
+  "name": "मंदोदरी",
+  "desc": "रावण की पत्नी, लंका की रानी",
+  "category": "रामायण",
+  "gender": "female",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "outfit": "saree",
+  "outfitColor": "#880e4f",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdRight": "none",
+  "aura": "none",
+  "mood": "serious"
+}

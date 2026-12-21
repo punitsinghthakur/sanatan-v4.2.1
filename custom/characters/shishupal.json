@@ -1,0 +1,14 @@
+{
+  "name": "शिशुपाल",
+  "desc": "चेदि नरेश",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#4e342e",
+  "holdRight": "sword",
+  "aura": "dark",
+  "mood": "angry"
+}

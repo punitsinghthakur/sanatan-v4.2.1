@@ -1,0 +1,14 @@
+{
+  "name": "मधु-कैटभ",
+  "desc": "विष्णु से लड़ने वाले दो असुर",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#3e2723",
+  "head": "horns",
+  "beard": "black",
+  "outfit": "tiger_skin",
+  "holdRight": "gada",
+  "aura": "dark",
+  "mood": "angry"
+}

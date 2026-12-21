@@ -1,0 +1,17 @@
+{
+  "name": "दुकानदार",
+  "desc": "दुकान का मालिक (व्यापार के नियम)",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "turban",
+  "headColor": "#ff8f00",
+  "beard": "mustache",
+  "outfit": "kurta",
+  "outfitColor": "#fafafa",
+  "jewelry": "light",
+  "holdLeft": "book",
+  "holdRight": "none",
+  "tilak": "u",
+  "aura": "none"
+}

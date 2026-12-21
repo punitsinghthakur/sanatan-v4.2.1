@@ -1,0 +1,84 @@
+# ============================================================
+#  आवाज़ों के नमूने: Actions → "Voice samples" → Run workflow
+#  एक ही हिंदी लाइन को हर मुफ़्त आवाज़ में बोलकर Releases में MP3 डाल देता है:
+#    edge (मधुर, स्वरा) · parler (रोहित, अमन, दिव्या, रानी…) · piper (प्रथम, रोहन, प्रियंवदा)
+#    indicf5 (आवाज़ की नकल) · indictts (AI4Bharat FastPitch)
+#  हर इंजन अलग Python environment में चलता है ताकि पैकेज आपस में न टकराएँ।
+#  पहली बार 30–90 मिनट लग सकते हैं (मॉडल डाउनलोड + CPU)। IndicF5 सबसे धीमा है।
+# ============================================================
+name: Voice samples
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: 'कौन सी लाइन बोलें (खाली = डिफ़ॉल्ट कथा वाली लाइन)'
+        required: false
+        default: ''
+      engines:
+        description: 'कौन से इंजन (कॉमा से)'
+        required: false
+        default: 'edge,parler,piper,indicf5,indictts'
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: जगह बनाओ
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+
+      - name: मॉडल cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/sanatan-voices
+            ~/.local/share/tts
+          key: voice-samples-v2
+
+      - name: नमूने बनाओ (हर इंजन अलग environment में)
+        env:
+          SAMPLE_TEXT: ${{ github.event.inputs.text }}
+          ENGINES: ${{ github.event.inputs.engines }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          [ -z "$SAMPLE_TEXT" ] && unset SAMPLE_TEXT
+          [ -z "$ENGINES" ] && ENGINES="edge,parler,piper,indicf5,indictts"
+          mkdir -p out/voice-samples
+          for E in $(echo "$ENGINES" | tr ',' ' '); do
+            echo "::group::$E"
+            python -m venv "/tmp/venv-$E"
+            P="/tmp/venv-$E/bin/python"
+            $P -m pip install -q --upgrade pip
+            $P -m pip install -q edge-tts soundfile huggingface_hub
+            case "$E" in
+              parler)   $P -m pip install torch --index-url https://download.pytorch.org/whl/cpu && $P -m pip install -r pipeline/requirements-parler.txt ;;
+              piper)    $P -m pip install -r pipeline/requirements-piper.txt ;;
+              indicf5)  $P -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu && $P -m pip install -r pipeline/requirements-indicf5.txt ;;
+              indictts) $P -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu && $P -m pip install -r pipeline/requirements-indictts.txt ;;
+            esac || echo "❌ $E (पूरा इंजन) — पैकेज इंस्टॉल नहीं हुए, log देखें" >> out/voice-samples/README.txt
+            ONLY="$E" $P pipeline/voice_samples.py out/voice-samples || true
+            rm -rf "/tmp/venv-$E"
+            echo "::endgroup::"
+          done
+          ls -la out/voice-samples
+
+      - name: Release में डालो
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="voice-samples-${{ github.run_number }}"
+          gh release create "$TAG" out/voice-samples/* --title "🎙️ आवाज़ों के नमूने #${{ github.run_number }}" --notes-file out/voice-samples/README.txt

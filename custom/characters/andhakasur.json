@@ -1,0 +1,13 @@
+{
+  "name": "अंधकासुर",
+  "desc": "शिव से युद्ध करने वाला असुर",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "skin": "#263238",
+  "head": "horns",
+  "outfit": "armor",
+  "outfitColor": "#1a237e",
+  "holdRight": "gada",
+  "aura": "dark",
+  "mood": "angry"
+}

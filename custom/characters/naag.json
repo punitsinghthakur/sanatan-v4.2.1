@@ -1,0 +1,16 @@
+{
+  "name": "नाग देवता / नाग पुरुष",
+  "desc": "नाग लोक का निवासी",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#66bb6a",
+  "head": "mukut",
+  "extras": [
+    "snake"
+  ],
+  "outfit": "dhoti",
+  "outfitColor": "#1b5e20",
+  "outfitBorder": "#f6c344",
+  "holdRight": "bless",
+  "aura": "calm"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "कंस",
+  "desc": "मथुरा का अत्याचारी राजा",
+  "gender": "male",
+  "skin": "#b07850",
+  "head": "turban",
+  "headColor": "#4a148c",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#4a148c",
+  "jewelry": "heavy",
+  "holdRight": "sword",
+  "aura": "dark",
+  "mood": "angry",
+  "category": "महाभारत"
+}

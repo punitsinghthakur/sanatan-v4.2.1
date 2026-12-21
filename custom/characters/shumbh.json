@@ -1,0 +1,15 @@
+{
+  "name": "शुंभ",
+  "desc": "असुर भाई (दुर्गा सप्तशती)",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "skin": "#5d4037",
+  "head": "mukut",
+  "headColor": "#b8860b",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#4a148c",
+  "holdRight": "sword",
+  "aura": "dark",
+  "mood": "angry"
+}

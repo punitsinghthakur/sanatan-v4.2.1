@@ -1,0 +1,13 @@
+{
+  "name": "माता देवकी",
+  "desc": "कृष्ण की जननी",
+  "category": "महाभारत",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "tiara",
+  "outfit": "saree",
+  "outfitColor": "#7b1fa2",
+  "outfitBorder": "#f6c344",
+  "holdRight": "bless",
+  "aura": "calm"
+}

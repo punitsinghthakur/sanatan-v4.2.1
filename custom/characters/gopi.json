@@ -1,0 +1,14 @@
+{
+  "name": "गोपी",
+  "desc": "वृंदावन की गोपी",
+  "category": "आम पात्र",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#ab47bc",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "kalash",
+  "holdRight": "none",
+  "aura": "none"
+}

@@ -1,0 +1,98 @@
+{
+  "meta": {"title": "गणेश जी प्रथम पूज्य क्यों?"},
+  "settings": {"subtitles": true, "keywords": ["गणेश", "परिक्रमा", "माता-पिता"]},
+  "bgm": {"src": "audio/bgm/tanpura_drone.mp3", "volume": 0.5, "duckTo": 0.15},
+  "scenes": [
+    {
+      "type": "hook",
+      "background": "kailash",
+      "text": ["हर शुभ काम से", "पहले गणेश जी", "की पूजा क्यों?"],
+      "highlight": "पहले",
+      "narration": "क्या आप जानते हैं, हर शुभ काम से पहले गणेश जी की पूजा क्यों होती है?",
+      "sfx": [{"id": "whoosh", "at": 0}]
+    },
+    {
+      "type": "title",
+      "background": "kailash",
+      "title": ["प्रथम पूज्य", "गणेश जी"],
+      "subtitle": "एक प्रेरक कथा",
+      "character": {"id": "ganesha", "mood": "blessing"},
+      "narration": "आइए सुनते हैं यह सुंदर कथा।",
+      "sfx": [{"id": "temple_bell", "at": 0.3}]
+    },
+    {
+      "type": "dialogue",
+      "background": "kailash",
+      "left": {"id": "shiva"},
+      "right": {"id": "devi", "devi": {"preset": "parvati"}},
+      "lines": [
+        {"speaker": "left", "text": "जो पहले पूरे संसार की तीन परिक्रमा करेगा, वही विजेता होगा।"},
+        {"speaker": "right", "text": "देखते हैं, हमारे दोनों पुत्रों में कौन जीतता है।", "mood": "blessing"}
+      ]
+    },
+    {
+      "type": "vs_battle",
+      "background": "cosmos",
+      "left": {"id": "kartikeya"},
+      "right": {"id": "ganesha"},
+      "narration": "एक ओर थे तेज़ मोर पर सवार कार्तिकेय, और दूसरी ओर अपने छोटे से मूषक पर गणेश जी।",
+      "sfx": [{"id": "shankh", "at": 0.4, "volume": 0.6}]
+    },
+    {
+      "type": "single_character",
+      "background": "cosmos",
+      "camera": "panRight",
+      "character": {"id": "kartikeya", "mood": "serious"},
+      "caption": ["संसार की परिक्रमा पर"],
+      "narration": "कार्तिकेय बिना देर किए अपने मोर पर बैठकर संसार की परिक्रमा के लिए निकल पड़े।"
+    },
+    {
+      "type": "single_character",
+      "background": "kailash",
+      "character": {"id": "ganesha", "mood": "calm"},
+      "caption": ["माता-पिता की परिक्रमा"],
+      "narration": "पर गणेश जी ने शांति से अपने माता-पिता की तीन परिक्रमा कीं।"
+    },
+    {
+      "type": "dialogue",
+      "background": "kailash",
+      "left": {"id": "shiva", "mood": "serious"},
+      "right": {"id": "ganesha"},
+      "lines": [
+        {"speaker": "left", "text": "गणेश, तुमने संसार की परिक्रमा क्यों नहीं की?"},
+        {"speaker": "right", "text": "पिताजी, माता-पिता ही मेरा पूरा संसार हैं।", "mood": "blessing"}
+      ]
+    },
+    {
+      "type": "single_character",
+      "background": "temple",
+      "character": {"id": "shiva", "mood": "blessing"},
+      "caption": ["प्रथम पूज्य का वरदान"],
+      "narration": "प्रसन्न होकर शिव जी ने वरदान दिया कि हर शुभ काम से पहले गणेश जी की पूजा होगी।",
+      "sfx": [{"id": "damru", "at": 0.2}]
+    },
+    {
+      "type": "shloka_card",
+      "background": "temple",
+      "shloka": ["वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।", "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"],
+      "meaning": "हे गणेश, मेरे सभी कामों को सदा बिना विघ्न के पूरा करें।",
+      "source": "गणेश मंत्र",
+      "narration": "वक्रतुण्ड महाकाय, सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव, सर्वकार्येषु सर्वदा।",
+      "subtitles": false,
+      "sfx": [{"id": "temple_bell", "at": 0.3}]
+    },
+    {
+      "type": "moral_takeaway",
+      "background": "river_ghat",
+      "lines": ["माता-पिता का सम्मान", "सबसे बड़ा धर्म है"],
+      "narration": "आज की सीख: माता-पिता का सम्मान ही सबसे बड़ा धर्म है।"
+    },
+    {
+      "type": "outro_cta",
+      "background": "temple",
+      "cta": "कमेंट में जय श्री गणेश लिखें",
+      "character": {"id": "ganesha", "mood": "blessing"},
+      "narration": "ऐसी ही कथाओं के लिए फ़ॉलो करें सनातन सार।"
+    }
+  ]
+}

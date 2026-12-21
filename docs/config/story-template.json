@@ -1,0 +1,63 @@
+{
+  "watermark": {
+    "text": "सनातन सार",
+    "opacity": 0.55,
+    "size": 24,
+    "speed": 1
+  },
+  "meta": {
+    "title": "वीडियो का नाम"
+  },
+  "settings": {
+    "subtitles": true,
+    "keywords": ["धर्म", "कर्म"],
+    "sceneGap": 0.15,
+    "lineGap": 0.2,
+    "debugSafeZone": false
+  },
+  "bgm": {
+    "src": "audio/bgm/tanpura_drone.mp3",
+    "volume": 0.5,
+    "duckTo": 0.15
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "background": "temple",
+      "particles": "golden_dust",
+      "text": ["क्या आप जानते हैं", "ये रहस्य?"],
+      "highlight": "रहस्य",
+      "narration": "क्या आप जानते हैं ये रहस्य?",
+      "sfx": [{"id": "whoosh", "at": 0}]
+    },
+    {
+      "type": "single_character",
+      "background": "kailash",
+      "character": {"id": "shiva", "mood": "calm"},
+      "nameplate": "भगवान शिव",
+      "narration": "यहाँ कहानी की पहली बात।"
+    },
+    {
+      "type": "dialogue",
+      "background": "swarg",
+      "left": {"id": "vishnu", "mood": "blessing"},
+      "right": {"id": "narad", "mood": "serious"},
+      "lines": [
+        {"speaker": "right", "text": "नारायण नारायण! प्रभु, एक प्रश्न है।"},
+        {"speaker": "left", "text": "पूछो नारद।"}
+      ]
+    },
+    {
+      "type": "moral_takeaway",
+      "background": "river_ghat",
+      "lines": ["आज की सीख यहाँ लिखें।"],
+      "narration": "आज की सीख यहाँ लिखें।"
+    },
+    {
+      "type": "outro_cta",
+      "background": "temple",
+      "cta": "कमेंट में जय श्री राम लिखें",
+      "narration": "ऐसी ही कथाओं के लिए फ़ॉलो करें सनातन सार।"
+    }
+  ]
+}

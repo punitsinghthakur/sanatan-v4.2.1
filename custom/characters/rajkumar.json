@@ -1,0 +1,14 @@
+{
+  "name": "राजकुमार",
+  "desc": "युवा राजकुमार",
+  "category": "आम पात्र",
+  "gender": "male",
+  "age": "young",
+  "skin": "#f1c69a",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#1565c0",
+  "outfitBorder": "#f6c344",
+  "holdRight": "sword",
+  "aura": "none"
+}

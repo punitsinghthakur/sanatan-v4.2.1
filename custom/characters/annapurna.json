@@ -1,0 +1,15 @@
+{
+  "name": "माँ अन्नपूर्णा",
+  "desc": "अन्न की देवी",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "outfit": "saree",
+  "outfitColor": "#ff8f00",
+  "outfitBorder": "#c62828",
+  "jewelry": "heavy",
+  "holdLeft": "kalash",
+  "holdRight": "bless",
+  "aura": "divine"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "भगवान वामन",
+  "desc": "विष्णु का बटुक ब्राह्मण अवतार, छत्र और कमंडल",
+  "category": "अवतार",
+  "gender": "male",
+  "size": "child",
+  "skin": "#3f72cf",
+  "head": "bald",
+  "extras": [
+    "janeu",
+    "shikha"
+  ],
+  "outfit": "dhoti",
+  "outfitColor": "#ff8f1f",
+  "holdLeft": "chhatra",
+  "holdRight": "kamandalu",
+  "tilak": "u",
+  "aura": "divine"
+}

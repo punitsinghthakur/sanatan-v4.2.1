@@ -1,0 +1,14 @@
+{
+  "name": "सहदेव",
+  "desc": "सबसे छोटे पांडव, ज्ञानी",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#f1c69a",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#6a1b9a",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "book",
+  "holdRight": "sword",
+  "aura": "none"
+}

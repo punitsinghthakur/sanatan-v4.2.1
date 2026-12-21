@@ -1,0 +1,21 @@
+{
+  "name": "माँ चंद्रघंटा",
+  "desc": "नवदुर्गा 3, बाघ वाहन",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "extras": [
+    "moon"
+  ],
+  "arms": 4,
+  "outfit": "saree",
+  "outfitColor": "#ff6f00",
+  "outfitBorder": "#f6c344",
+  "holdUpperLeft": "sword",
+  "holdUpperRight": "trishul",
+  "holdLeft": "gada",
+  "holdRight": "bless",
+  "vahana": "tiger",
+  "aura": "divine"
+}

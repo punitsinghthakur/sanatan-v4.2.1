@@ -1,0 +1,15 @@
+{
+  "name": "भीम",
+  "desc": "महाबली पांडव, गदाधारी",
+  "category": "महाभारत",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#a86b3c",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "dhoti",
+  "outfitColor": "#c62828",
+  "outfitBorder": "#f6c344",
+  "holdRight": "gada",
+  "aura": "none"
+}

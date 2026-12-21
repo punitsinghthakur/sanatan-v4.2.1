@@ -1,0 +1,20 @@
+{
+  "name": "भगवान नरसिंह",
+  "desc": "विष्णु का अवतार — सिंह मुख, मानव शरीर",
+  "gender": "male",
+  "size": "giant",
+  "face": "lion",
+  "skin": "#e0a040",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "jewelry": "heavy",
+  "arms": 4,
+  "holdUpperLeft": "shankh",
+  "holdUpperRight": "chakra",
+  "holdLeft": "none",
+  "holdRight": "bless",
+  "aura": "divine",
+  "mood": "angry",
+  "category": "अवतार"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "विभीषण",
+  "desc": "रावण के धर्मात्मा भाई, राम भक्त",
+  "category": "रामायण",
+  "gender": "male",
+  "skin": "#8d6e63",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "dhoti",
+  "outfitColor": "#1565c0",
+  "outfitBorder": "#f6c344",
+  "tilak": "u",
+  "holdRight": "bless",
+  "aura": "calm"
+}

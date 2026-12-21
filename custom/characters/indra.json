@@ -1,0 +1,16 @@
+{
+  "name": "इंद्र देव",
+  "desc": "देवराज, वज्रधारी, ऐरावत हाथी",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#f2c185",
+  "head": "kirit",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "outfitBorder": "#c62828",
+  "jewelry": "heavy",
+  "holdLeft": "none",
+  "holdRight": "vajra",
+  "vahana": "elephant",
+  "aura": "divine"
+}

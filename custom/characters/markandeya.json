@@ -1,0 +1,18 @@
+{
+  "name": "मार्कंडेय",
+  "desc": "शिव भक्त, अमर बालक ऋषि",
+  "category": "ऋषि-मुनि",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "age": "young",
+  "skin": "#f1c69a",
+  "head": "bun",
+  "outfitColor": "#ff8f1f",
+  "extras": [
+    "rudraksha"
+  ],
+  "holdLeft": "mala",
+  "holdRight": "bless",
+  "tilak": "tripundra"
+}

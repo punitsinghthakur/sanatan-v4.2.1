@@ -1,0 +1,14 @@
+{
+  "name": "शत्रुघ्न",
+  "desc": "श्री राम के छोटे भाई",
+  "category": "रामायण",
+  "gender": "male",
+  "skin": "#f0c08e",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "outfitBorder": "#6a1b9a",
+  "sash": "#6a1b9a",
+  "holdLeft": "bow",
+  "aura": "calm"
+}

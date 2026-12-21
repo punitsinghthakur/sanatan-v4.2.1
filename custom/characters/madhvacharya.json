@@ -1,0 +1,17 @@
+{
+  "name": "मध्वाचार्य",
+  "desc": "द्वैत वेदांत के आचार्य",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "skin": "#f2c185",
+  "head": "bald",
+  "extras": [
+    "shikha"
+  ],
+  "outfitColor": "#ff8f1f",
+  "holdLeft": "danda",
+  "holdRight": "book",
+  "tilak": "u"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "युधिष्ठिर",
+  "desc": "धर्मराज, ज्येष्ठ पांडव",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "dhoti",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#f6c344",
+  "holdRight": "spear",
+  "aura": "calm"
+}

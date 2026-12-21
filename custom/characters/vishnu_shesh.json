@@ -1,0 +1,21 @@
+{
+  "name": "विष्णु जी (चतुर्भुज, गदाधारी)",
+  "desc": "विष्णु जी का गदा वाला रूप",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#3f72cf",
+  "arms": 4,
+  "head": "kirit",
+  "outfit": "dhoti",
+  "outfitColor": "#ffd21f",
+  "outfitBorder": "#d32f2f",
+  "jewelry": "heavy",
+  "extras": [
+    "garland"
+  ],
+  "holdLeft": "gada",
+  "holdRight": "lotus",
+  "holdUpperLeft": "shankh",
+  "holdUpperRight": "chakra",
+  "aura": "divine"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "यक्ष",
+  "desc": "वन और धन के रक्षक",
+  "category": "आम पात्र",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#7cb342",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "jewelry": "heavy",
+  "holdLeft": "kalash",
+  "holdRight": "gada",
+  "aura": "none"
+}

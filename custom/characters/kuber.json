@@ -1,0 +1,16 @@
+{
+  "name": "कुबेर",
+  "desc": "धन के देवता, यक्षराज",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "outfitBorder": "#2e7d32",
+  "jewelry": "heavy",
+  "holdLeft": "kalash",
+  "holdRight": "gada",
+  "aura": "divine"
+}

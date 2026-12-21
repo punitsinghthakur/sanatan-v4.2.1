@@ -1,0 +1,13 @@
+{
+  "name": "ताड़का",
+  "desc": "विश्वामित्र के यज्ञ में विघ्न डालने वाली राक्षसी",
+  "category": "असुर / राक्षस",
+  "gender": "female",
+  "size": "giant",
+  "skin": "#3e2723",
+  "head": "horns",
+  "outfit": "tiger_skin",
+  "holdRight": "gada",
+  "aura": "dark",
+  "mood": "angry"
+}

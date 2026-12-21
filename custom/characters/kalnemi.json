@@ -1,0 +1,17 @@
+{
+  "name": "कालनेमि",
+  "desc": "साधु वेश में राक्षस",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "jata",
+  "beard": "black",
+  "outfit": "robe",
+  "outfitColor": "#ff8f1f",
+  "extras": [
+    "rudraksha"
+  ],
+  "holdRight": "kamandalu",
+  "aura": "dark",
+  "mood": "serious"
+}

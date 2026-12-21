@@ -1,0 +1,20 @@
+{
+  "name": "दुर्वासा ऋषि",
+  "desc": "अपने क्रोध के लिए प्रसिद्ध",
+  "category": "ऋषि-मुनि",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "age": "old",
+  "skin": "#d9a06b",
+  "head": "jata",
+  "beard": "white",
+  "outfitColor": "#bf360c",
+  "extras": [
+    "rudraksha"
+  ],
+  "holdLeft": "kamandalu",
+  "holdRight": "danda",
+  "tilak": "tripundra",
+  "mood": "angry"
+}

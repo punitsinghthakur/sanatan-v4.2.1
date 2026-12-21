@@ -1,0 +1,15 @@
+{
+  "name": "केवट",
+  "desc": "श्री राम को नदी पार कराने वाला नाविक",
+  "category": "रामायण",
+  "gender": "male",
+  "skin": "#8d5524",
+  "head": "turban",
+  "headColor": "#fafafa",
+  "outfit": "dhoti",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#8d6e63",
+  "jewelry": "none",
+  "holdRight": "danda",
+  "aura": "none"
+}

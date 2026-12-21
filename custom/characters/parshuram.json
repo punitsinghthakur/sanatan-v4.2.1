@@ -1,0 +1,20 @@
+{
+  "name": "भगवान परशुराम",
+  "desc": "विष्णु के अवतार, फरसाधारी",
+  "category": "अवतार",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "jata",
+  "beard": "black",
+  "outfit": "dhoti",
+  "outfitColor": "#ff8f1f",
+  "extras": [
+    "janeu",
+    "rudraksha"
+  ],
+  "holdLeft": "bow",
+  "holdRight": "axe",
+  "tilak": "tripundra",
+  "aura": "divine",
+  "mood": "serious"
+}

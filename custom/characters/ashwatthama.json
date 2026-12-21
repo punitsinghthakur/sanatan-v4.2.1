@@ -1,0 +1,18 @@
+{
+  "name": "अश्वत्थामा",
+  "desc": "द्रोण पुत्र, मस्तक पर मणि",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "bun",
+  "hairColor": "#1d1a26",
+  "beard": "black",
+  "extras": [
+    "third_eye"
+  ],
+  "outfit": "armor",
+  "outfitColor": "#424242",
+  "holdRight": "sword",
+  "aura": "none",
+  "mood": "angry"
+}

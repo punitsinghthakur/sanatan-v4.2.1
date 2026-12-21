@@ -1,0 +1,15 @@
+{
+  "name": "शूर्पणखा",
+  "desc": "रावण की बहन",
+  "category": "रामायण",
+  "gender": "female",
+  "skin": "#6d4c41",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#4a148c",
+  "outfitBorder": "#b71c1c",
+  "jewelry": "heavy",
+  "holdRight": "none",
+  "aura": "dark",
+  "mood": "angry"
+}

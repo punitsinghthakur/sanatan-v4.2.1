@@ -1,0 +1,16 @@
+{
+  "name": "वानर सैनिक",
+  "desc": "राम सेना का वानर",
+  "category": "रामायण",
+  "gender": "male",
+  "face": "monkey",
+  "extras": [
+    "tail"
+  ],
+  "skin": "#b5773e",
+  "head": "hair",
+  "outfit": "dhoti",
+  "outfitColor": "#c62828",
+  "holdRight": "gada",
+  "aura": "none"
+}

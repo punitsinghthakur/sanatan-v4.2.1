@@ -1,0 +1,17 @@
+{
+  "name": "कार्तिकेय",
+  "desc": "शिव-पार्वती के पुत्र, देव सेनापति, मोर वाहन",
+  "gender": "male",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#c62828",
+  "outfitBorder": "#f6c344",
+  "sash": "#ff8f1f",
+  "jewelry": "heavy",
+  "holdLeft": "spear",
+  "holdRight": "bless",
+  "vahana": "peacock",
+  "aura": "divine",
+  "category": "देवता"
+}

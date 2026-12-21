@@ -1,0 +1,17 @@
+{
+  "name": "नचिकेता",
+  "desc": "यमराज से ज्ञान लेने वाला बालक",
+  "category": "ऋषि-मुनि",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "size": "child",
+  "skin": "#f1c69a",
+  "head": "bald",
+  "extras": [
+    "janeu",
+    "shikha"
+  ],
+  "outfitColor": "#ff8f1f",
+  "holdRight": "none"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "माँ स्कंदमाता",
+  "desc": "नवदुर्गा 5, सिंह वाहन",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "mukut",
+  "outfit": "saree",
+  "outfitColor": "#ffb300",
+  "outfitBorder": "#c62828",
+  "holdLeft": "lotus",
+  "holdRight": "bless",
+  "vahana": "lion",
+  "aura": "divine"
+}

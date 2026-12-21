@@ -1,0 +1,13 @@
+{
+  "name": "लव",
+  "desc": "श्री राम के पुत्र",
+  "category": "रामायण",
+  "gender": "male",
+  "size": "child",
+  "skin": "#4f83c9",
+  "head": "hair",
+  "outfit": "dhoti",
+  "outfitColor": "#ff8f1f",
+  "holdLeft": "bow",
+  "aura": "calm"
+}

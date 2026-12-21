@@ -1,0 +1,16 @@
+{
+  "name": "व्यापारी / सेठ",
+  "desc": "धनी व्यापारी",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#f2c185",
+  "head": "turban",
+  "headColor": "#c62828",
+  "beard": "mustache",
+  "outfit": "kurta",
+  "outfitColor": "#fafafa",
+  "jewelry": "heavy",
+  "holdLeft": "kalash",
+  "holdRight": "none",
+  "aura": "none"
+}

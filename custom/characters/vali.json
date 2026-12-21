@@ -1,0 +1,20 @@
+{
+  "name": "बाली",
+  "desc": "शक्तिशाली वानरराज",
+  "category": "रामायण",
+  "gender": "male",
+  "size": "giant",
+  "face": "monkey",
+  "extras": [
+    "tail",
+    "garland"
+  ],
+  "skin": "#8d5524",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "jewelry": "heavy",
+  "holdRight": "gada",
+  "aura": "none",
+  "mood": "angry"
+}

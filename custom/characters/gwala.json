@@ -1,0 +1,14 @@
+{
+  "name": "ग्वाला",
+  "desc": "गोकुल का ग्वाल बाल",
+  "category": "आम पात्र",
+  "gender": "male",
+  "size": "child",
+  "skin": "#a86b3c",
+  "head": "turban",
+  "headColor": "#ffcf1f",
+  "outfit": "dhoti",
+  "outfitColor": "#fafafa",
+  "holdRight": "danda",
+  "aura": "none"
+}

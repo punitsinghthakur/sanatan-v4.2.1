@@ -1,0 +1,31 @@
+{
+  "name": "sanatan-video",
+  "version": "4.2.1",
+  "description": "Script to 2D explainer reel video (Remotion)",
+  "scripts": {
+    "test": "node --test tests/voice.test.mjs",
+    "make": "node pipeline/make-video.mjs",
+    "prompt": "node pipeline/make-prompt.mjs",
+    "studio": "node pipeline/assets.mjs && remotion studio src/index.ts",
+    "render:sample": "node pipeline/assets.mjs && remotion render src/index.ts Video out/sample.mp4",
+    "render:demo": "remotion render src/index.ts Video out/all-scenes.mp4 --props=examples/all-scenes.json",
+    "gallery": "node pipeline/assets.mjs && remotion still src/index.ts CharacterGallery out/characters.png --frame=20 && remotion still src/index.ts BackgroundGallery out/backgrounds.png --frame=20 && remotion still src/index.ts IconGallery out/icons.png",
+    "typecheck": "tsc",
+    "assets": "node pipeline/assets.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.242",
+    "@remotion/cli": "4.0.242",
+    "@remotion/media-utils": "4.0.242",
+    "@remotion/renderer": "4.0.242",
+    "@remotion/transitions": "4.0.242",
+    "msedge-tts": "2.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

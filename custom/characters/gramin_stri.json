@@ -1,0 +1,14 @@
+{
+  "name": "गाँव की स्त्री",
+  "desc": "ग्रामीण महिला",
+  "category": "आम पात्र",
+  "gender": "female",
+  "skin": "#d9a06b",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#ff7043",
+  "outfitBorder": "#2e7d32",
+  "holdLeft": "kalash",
+  "holdRight": "none",
+  "aura": "none"
+}

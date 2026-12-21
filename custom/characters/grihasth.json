@@ -1,0 +1,14 @@
+{
+  "name": "गृहस्थ",
+  "desc": "घर का मुखिया / आम पुरुष",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "hair",
+  "beard": "mustache",
+  "outfit": "kurta",
+  "outfitColor": "#fff3e0",
+  "jewelry": "none",
+  "holdRight": "none",
+  "aura": "none"
+}

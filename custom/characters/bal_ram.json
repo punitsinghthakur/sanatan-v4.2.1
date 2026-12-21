@@ -1,0 +1,15 @@
+{
+  "name": "बाल राम",
+  "desc": "बालक श्री राम",
+  "category": "अवतार",
+  "gender": "male",
+  "size": "child",
+  "skin": "#4f83c9",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "outfitBorder": "#d32f2f",
+  "holdLeft": "bow",
+  "holdRight": "bless",
+  "aura": "divine"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "वृत्रासुर",
+  "desc": "इंद्र से युद्ध करने वाला असुर",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#33691e",
+  "head": "horns",
+  "outfit": "armor",
+  "outfitColor": "#1b5e20",
+  "holdRight": "gada",
+  "aura": "dark",
+  "mood": "angry"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "वायु देव",
+  "desc": "पवन देव, हनुमान जी के पिता",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#90caf9",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#e3f2fd",
+  "outfitBorder": "#1565c0",
+  "sash": "#1565c0",
+  "holdRight": "bless",
+  "aura": "divine"
+}

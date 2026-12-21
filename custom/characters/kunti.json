@@ -1,0 +1,13 @@
+{
+  "name": "माता कुंती",
+  "desc": "पांडवों की माता",
+  "category": "महाभारत",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#f6c344",
+  "holdRight": "bless",
+  "aura": "calm"
+}

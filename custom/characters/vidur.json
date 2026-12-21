@@ -1,0 +1,15 @@
+{
+  "name": "विदुर",
+  "desc": "हस्तिनापुर के नीतिज्ञ मंत्री",
+  "category": "महाभारत",
+  "gender": "male",
+  "age": "old",
+  "skin": "#d9a06b",
+  "head": "turban",
+  "headColor": "#fafafa",
+  "beard": "white",
+  "outfit": "robe",
+  "outfitColor": "#ffcc80",
+  "holdRight": "none",
+  "aura": "calm"
+}

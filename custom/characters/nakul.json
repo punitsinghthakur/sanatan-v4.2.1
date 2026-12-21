@@ -1,0 +1,13 @@
+{
+  "name": "नकुल",
+  "desc": "पांडव, सबसे सुंदर",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#f1c69a",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#2e7d32",
+  "outfitBorder": "#f6c344",
+  "holdRight": "sword",
+  "aura": "none"
+}

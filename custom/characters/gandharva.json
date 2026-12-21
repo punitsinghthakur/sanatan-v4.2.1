@@ -1,0 +1,14 @@
+{
+  "name": "गंधर्व",
+  "desc": "स्वर्ग के गायक",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#4fc3f7",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "veena",
+  "holdRight": "none",
+  "aura": "calm"
+}

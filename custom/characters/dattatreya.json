@@ -1,0 +1,20 @@
+{
+  "name": "भगवान दत्तात्रेय",
+  "desc": "त्रिमुखी, ब्रह्मा-विष्णु-महेश का संयुक्त रूप",
+  "category": "अवतार",
+  "gender": "male",
+  "heads": 3,
+  "arms": 4,
+  "skin": "#f2c185",
+  "head": "jata",
+  "outfit": "robe",
+  "outfitColor": "#ff8f1f",
+  "extras": [
+    "rudraksha"
+  ],
+  "holdLeft": "kamandalu",
+  "holdRight": "mala",
+  "holdUpperLeft": "shankh",
+  "holdUpperRight": "trishul",
+  "aura": "divine"
+}

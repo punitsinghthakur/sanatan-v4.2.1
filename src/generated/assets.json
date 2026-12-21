@@ -1,0 +1,3464 @@
+{
+  "characters": {
+    "abhimanyu": {
+      "kind": "custom",
+      "def": {
+        "name": "अभिमन्यु",
+        "desc": "अर्जुन पुत्र, चक्रव्यूह भेदी",
+        "category": "महाभारत",
+        "gender": "male",
+        "age": "young",
+        "skin": "#f1c69a",
+        "head": "mukut",
+        "outfit": "armor",
+        "outfitColor": "#1565c0",
+        "outfitBorder": "#f6c344",
+        "holdRight": "sword",
+        "aura": "none",
+        "mood": "serious"
+      }
+    },
+    "agastya": {
+      "kind": "custom",
+      "def": {
+        "name": "अगस्त्य मुनि",
+        "desc": "समुद्र पीने वाले महर्षि",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "size": "child",
+        "skin": "#d9a06b",
+        "head": "bun",
+        "beard": "long_white",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "kamandalu",
+        "holdRight": "bless"
+      }
+    },
+    "agni": {
+      "kind": "custom",
+      "def": {
+        "name": "अग्नि देव",
+        "desc": "अग्नि के देवता, ज्वाला जैसे केश",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#e65100",
+        "head": "bald",
+        "extras": [
+          "flames",
+          "janeu"
+        ],
+        "beard": "black",
+        "outfit": "dhoti",
+        "outfitColor": "#ffd54f",
+        "outfitBorder": "#bf360c",
+        "holdLeft": "spear",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "ahilya": {
+      "kind": "custom",
+      "def": {
+        "name": "अहिल्या",
+        "desc": "गौतम ऋषि की पत्नी",
+        "category": "रामायण",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#ff8f1f",
+        "jewelry": "light",
+        "holdRight": "none",
+        "aura": "calm"
+      }
+    },
+    "andhakasur": {
+      "kind": "custom",
+      "def": {
+        "name": "अंधकासुर",
+        "desc": "शिव से युद्ध करने वाला असुर",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "skin": "#263238",
+        "head": "horns",
+        "outfit": "armor",
+        "outfitColor": "#1a237e",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "angad": {
+      "kind": "custom",
+      "def": {
+        "name": "अंगद",
+        "desc": "बाली के पुत्र",
+        "category": "रामायण",
+        "gender": "male",
+        "face": "monkey",
+        "extras": [
+          "tail"
+        ],
+        "skin": "#c47a3a",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#ff8f1f",
+        "holdRight": "gada",
+        "aura": "none"
+      }
+    },
+    "annapurna": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ अन्नपूर्णा",
+        "desc": "अन्न की देवी",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "outfit": "saree",
+        "outfitColor": "#ff8f00",
+        "outfitBorder": "#c62828",
+        "jewelry": "heavy",
+        "holdLeft": "kalash",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "anusuya": {
+      "kind": "custom",
+      "def": {
+        "name": "माता अनसूया",
+        "desc": "पतिव्रता, अत्रि ऋषि की पत्नी",
+        "category": "ऋषि-मुनि",
+        "gender": "female",
+        "outfit": "saree",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfitColor": "#ff8f1f",
+        "outfitBorder": "#fafafa",
+        "jewelry": "none",
+        "holdLeft": "kamandalu",
+        "holdRight": "bless"
+      }
+    },
+    "apsara": {
+      "kind": "custom",
+      "def": {
+        "name": "अप्सरा",
+        "desc": "स्वर्ग की नर्तकी (रंभा, मेनका, उर्वशी)",
+        "category": "आम पात्र",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#ce93d8",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdLeft": "lotus",
+        "holdRight": "none",
+        "aura": "calm"
+      }
+    },
+    "arjun": {
+      "kind": "custom",
+      "def": {
+        "name": "अर्जुन",
+        "desc": "पांडव योद्धा, गांडीव धनुष",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#1565c0",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "bow",
+        "holdRight": "none",
+        "aura": "none",
+        "category": "महाभारत"
+      }
+    },
+    "arundhati": {
+      "kind": "custom",
+      "def": {
+        "name": "माता अरुंधती",
+        "desc": "वशिष्ठ की पत्नी",
+        "category": "ऋषि-मुनि",
+        "gender": "female",
+        "outfit": "saree",
+        "aura": "calm",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#ff8f1f",
+        "jewelry": "none",
+        "holdRight": "bless"
+      }
+    },
+    "ashwatthama": {
+      "kind": "custom",
+      "def": {
+        "name": "अश्वत्थामा",
+        "desc": "द्रोण पुत्र, मस्तक पर मणि",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "bun",
+        "hairColor": "#1d1a26",
+        "beard": "black",
+        "extras": [
+          "third_eye"
+        ],
+        "outfit": "armor",
+        "outfitColor": "#424242",
+        "holdRight": "sword",
+        "aura": "none",
+        "mood": "angry"
+      }
+    },
+    "atri": {
+      "kind": "custom",
+      "def": {
+        "name": "अत्रि ऋषि",
+        "desc": "सप्तर्षि, अनसूया के पति",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "bun",
+        "beard": "long_white",
+        "outfitColor": "#ffcc80",
+        "holdLeft": "kamandalu",
+        "holdRight": "bless"
+      }
+    },
+    "bakasur": {
+      "kind": "custom",
+      "def": {
+        "name": "बकासुर",
+        "desc": "भीम द्वारा मारा गया राक्षस",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#3e2723",
+        "head": "horns",
+        "beard": "mustache",
+        "outfit": "tiger_skin",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "bal_krishna": {
+      "kind": "custom",
+      "def": {
+        "name": "बाल कृष्ण",
+        "desc": "नटखट बालक कृष्ण, माखन की मटकी",
+        "category": "अवतार",
+        "gender": "male",
+        "size": "child",
+        "skin": "#3a6fd6",
+        "head": "mukut",
+        "extras": [
+          "peacock_feather"
+        ],
+        "outfit": "dhoti",
+        "outfitColor": "#ffd21f",
+        "outfitBorder": "#e53935",
+        "holdLeft": "kalash",
+        "holdRight": "flute",
+        "aura": "divine"
+      }
+    },
+    "bal_ram": {
+      "kind": "custom",
+      "def": {
+        "name": "बाल राम",
+        "desc": "बालक श्री राम",
+        "category": "अवतार",
+        "gender": "male",
+        "size": "child",
+        "skin": "#4f83c9",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "outfitBorder": "#d32f2f",
+        "holdLeft": "bow",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "balak": {
+      "kind": "custom",
+      "def": {
+        "name": "बालक",
+        "desc": "छोटा लड़का",
+        "category": "आम पात्र",
+        "gender": "male",
+        "size": "child",
+        "skin": "#d9a06b",
+        "head": "hair",
+        "outfit": "kurta",
+        "outfitColor": "#42a5f5",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "balika": {
+      "kind": "custom",
+      "def": {
+        "name": "बालिका",
+        "desc": "छोटी लड़की",
+        "category": "आम पात्र",
+        "gender": "female",
+        "size": "child",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#ec407a",
+        "outfitBorder": "#f6c344",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "balram": {
+      "kind": "custom",
+      "def": {
+        "name": "बलराम",
+        "desc": "कृष्ण के बड़े भाई, हलधर",
+        "category": "अवतार",
+        "gender": "male",
+        "skin": "#f5f5f5",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#1565c0",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdLeft": "hal",
+        "holdRight": "gada",
+        "aura": "divine"
+      }
+    },
+    "barbarik": {
+      "kind": "custom",
+      "def": {
+        "name": "बर्बरीक (खाटू श्याम)",
+        "desc": "तीन बाण धारी, शीश दानी",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#3f72cf",
+        "head": "mukut",
+        "outfit": "armor",
+        "outfitColor": "#1a237e",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "bow",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "bharadwaj": {
+      "kind": "custom",
+      "def": {
+        "name": "भरद्वाज ऋषि",
+        "desc": "प्रयाग के आश्रम वाले ऋषि",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "bun",
+        "beard": "long_white",
+        "outfitColor": "#fafafa",
+        "holdLeft": "book",
+        "holdRight": "bless"
+      }
+    },
+    "bharat": {
+      "kind": "custom",
+      "def": {
+        "name": "भरत",
+        "desc": "श्री राम के भाई, खड़ाऊँ के सेवक",
+        "category": "रामायण",
+        "gender": "male",
+        "skin": "#5b86c9",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "outfitBorder": "#2e7d32",
+        "sash": "#ff8f1f",
+        "holdLeft": "bow",
+        "holdRight": "bless",
+        "aura": "calm"
+      }
+    },
+    "bhasmasur": {
+      "kind": "custom",
+      "def": {
+        "name": "भस्मासुर",
+        "desc": "जिसके सिर पर हाथ रखे वो भस्म",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "skin": "#455a64",
+        "head": "jata",
+        "beard": "mustache",
+        "outfit": "tiger_skin",
+        "holdRight": "none",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "bhima": {
+      "kind": "custom",
+      "def": {
+        "name": "भीम",
+        "desc": "महाबली पांडव, गदाधारी",
+        "category": "महाभारत",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#a86b3c",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "dhoti",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "holdRight": "gada",
+        "aura": "none"
+      }
+    },
+    "bhishma": {
+      "kind": "custom",
+      "def": {
+        "name": "भीष्म पितामह",
+        "desc": "गंगा पुत्र, अटल प्रतिज्ञा",
+        "category": "महाभारत",
+        "gender": "male",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "beard": "long_white",
+        "outfit": "armor",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "bow",
+        "aura": "calm"
+      }
+    },
+    "bhrigu": {
+      "kind": "custom",
+      "def": {
+        "name": "भृगु ऋषि",
+        "desc": "सप्तर्षि",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "jata",
+        "beard": "long_white",
+        "outfitColor": "#fafafa",
+        "holdLeft": "kamandalu",
+        "holdRight": "mala"
+      }
+    },
+    "brahmachari": {
+      "kind": "custom",
+      "def": {
+        "name": "ब्रह्मचारी",
+        "desc": "गुरुकुल का शिष्य, दंड और जनेऊ",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "dhoti",
+        "aura": "calm",
+        "age": "young",
+        "skin": "#f1c69a",
+        "head": "bald",
+        "extras": [
+          "janeu",
+          "shikha"
+        ],
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "danda",
+        "holdRight": "none",
+        "tilak": "u"
+      }
+    },
+    "brahmacharini": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ ब्रह्मचारिणी",
+        "desc": "नवदुर्गा 2, तपस्विनी",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#ff8f1f",
+        "holdLeft": "kamandalu",
+        "holdRight": "mala",
+        "aura": "divine"
+      }
+    },
+    "brihaspati": {
+      "kind": "custom",
+      "def": {
+        "name": "बृहस्पति (देवगुरु)",
+        "desc": "देवताओं के गुरु",
+        "category": "देवता",
+        "gender": "male",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "bun",
+        "beard": "long_white",
+        "outfit": "robe",
+        "outfitColor": "#ffd600",
+        "holdLeft": "book",
+        "holdRight": "mala",
+        "tilak": "u",
+        "aura": "calm"
+      }
+    },
+    "chaitanya": {
+      "kind": "custom",
+      "def": {
+        "name": "चैतन्य महाप्रभु",
+        "desc": "हरि नाम संकीर्तन के प्रवर्तक",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "skin": "#f5c26b",
+        "head": "bald",
+        "extras": [
+          "shikha",
+          "garland"
+        ],
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "none",
+        "holdRight": "bless",
+        "tilak": "u"
+      }
+    },
+    "chandra": {
+      "kind": "custom",
+      "def": {
+        "name": "चंद्र देव",
+        "desc": "चंद्रमा के देवता",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#eceff1",
+        "head": "mukut",
+        "extras": [
+          "moon"
+        ],
+        "outfit": "dhoti",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#90caf9",
+        "holdLeft": "lotus",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "chandraghanta": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ चंद्रघंटा",
+        "desc": "नवदुर्गा 3, बाघ वाहन",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "extras": [
+          "moon"
+        ],
+        "arms": 4,
+        "outfit": "saree",
+        "outfitColor": "#ff6f00",
+        "outfitBorder": "#f6c344",
+        "holdUpperLeft": "sword",
+        "holdUpperRight": "trishul",
+        "holdLeft": "gada",
+        "holdRight": "bless",
+        "vahana": "tiger",
+        "aura": "divine"
+      }
+    },
+    "dadhichi": {
+      "kind": "custom",
+      "def": {
+        "name": "महर्षि दधीचि",
+        "desc": "अस्थि-दान करने वाले",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "jata",
+        "beard": "long_white",
+        "outfitColor": "#fafafa",
+        "holdLeft": "kamandalu",
+        "holdRight": "bless"
+      }
+    },
+    "dasharath": {
+      "kind": "custom",
+      "def": {
+        "name": "राजा दशरथ",
+        "desc": "अयोध्या के राजा, श्री राम के पिता",
+        "category": "रामायण",
+        "gender": "male",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "beard": "white",
+        "outfit": "robe",
+        "outfitColor": "#7b1fa2",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "dattatreya": {
+      "kind": "custom",
+      "def": {
+        "name": "भगवान दत्तात्रेय",
+        "desc": "त्रिमुखी, ब्रह्मा-विष्णु-महेश का संयुक्त रूप",
+        "category": "अवतार",
+        "gender": "male",
+        "heads": 3,
+        "arms": 4,
+        "skin": "#f2c185",
+        "head": "jata",
+        "outfit": "robe",
+        "outfitColor": "#ff8f1f",
+        "extras": [
+          "rudraksha"
+        ],
+        "holdLeft": "kamandalu",
+        "holdRight": "mala",
+        "holdUpperLeft": "shankh",
+        "holdUpperRight": "trishul",
+        "aura": "divine"
+      }
+    },
+    "devaki": {
+      "kind": "custom",
+      "def": {
+        "name": "माता देवकी",
+        "desc": "कृष्ण की जननी",
+        "category": "महाभारत",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#7b1fa2",
+        "outfitBorder": "#f6c344",
+        "holdRight": "bless",
+        "aura": "calm"
+      }
+    },
+    "dhanvantari": {
+      "kind": "custom",
+      "def": {
+        "name": "भगवान धन्वंतरि",
+        "desc": "आयुर्वेद के देवता, अमृत कलश",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#3f72cf",
+        "arms": 4,
+        "head": "kirit",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "outfitBorder": "#d32f2f",
+        "jewelry": "heavy",
+        "holdLeft": "kalash",
+        "holdRight": "bless",
+        "holdUpperLeft": "shankh",
+        "holdUpperRight": "chakra",
+        "aura": "divine"
+      }
+    },
+    "dhritarashtra": {
+      "kind": "custom",
+      "def": {
+        "name": "धृतराष्ट्र",
+        "desc": "हस्तिनापुर के नेत्रहीन राजा",
+        "category": "महाभारत",
+        "gender": "male",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "beard": "white",
+        "outfit": "robe",
+        "outfitColor": "#795548",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "dhruv": {
+      "kind": "custom",
+      "def": {
+        "name": "भक्त ध्रुव",
+        "desc": "बालक भक्त, ध्रुव तारा",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "size": "child",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfitColor": "#ffcf1f",
+        "holdLeft": "mala",
+        "holdRight": "bless",
+        "tilak": "u"
+      }
+    },
+    "dnyaneshwar": {
+      "kind": "custom",
+      "def": {
+        "name": "संत ज्ञानेश्वर",
+        "desc": "ज्ञानेश्वरी के रचयिता",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "young",
+        "skin": "#f2c185",
+        "head": "hair",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "book",
+        "holdRight": "bless",
+        "tilak": "u"
+      }
+    },
+    "doot": {
+      "kind": "custom",
+      "def": {
+        "name": "दूत",
+        "desc": "संदेशवाहक",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#2e7d32",
+        "outfit": "kurta",
+        "outfitColor": "#ffcf1f",
+        "holdLeft": "book",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "draupadi": {
+      "kind": "custom",
+      "def": {
+        "name": "द्रौपदी",
+        "desc": "पांडवों की पत्नी, यज्ञसेनी",
+        "category": "महाभारत",
+        "gender": "female",
+        "skin": "#c9895a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "dronacharya": {
+      "kind": "custom",
+      "def": {
+        "name": "द्रोणाचार्य",
+        "desc": "कौरव-पांडवों के गुरु",
+        "category": "महाभारत",
+        "gender": "male",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "bun",
+        "beard": "white",
+        "outfit": "armor",
+        "outfitColor": "#ff8f1f",
+        "extras": [
+          "janeu"
+        ],
+        "holdLeft": "bow",
+        "aura": "calm"
+      }
+    },
+    "dukandar": {
+      "kind": "custom",
+      "def": {
+        "name": "दुकानदार",
+        "desc": "दुकान का मालिक (व्यापार के नियम)",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#ff8f00",
+        "beard": "mustache",
+        "outfit": "kurta",
+        "outfitColor": "#fafafa",
+        "jewelry": "light",
+        "holdLeft": "book",
+        "holdRight": "none",
+        "tilak": "u",
+        "aura": "none"
+      }
+    },
+    "durvasa": {
+      "kind": "custom",
+      "def": {
+        "name": "दुर्वासा ऋषि",
+        "desc": "अपने क्रोध के लिए प्रसिद्ध",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "jata",
+        "beard": "white",
+        "outfitColor": "#bf360c",
+        "extras": [
+          "rudraksha"
+        ],
+        "holdLeft": "kamandalu",
+        "holdRight": "danda",
+        "tilak": "tripundra",
+        "mood": "angry"
+      }
+    },
+    "duryodhan": {
+      "kind": "custom",
+      "def": {
+        "name": "दुर्योधन",
+        "desc": "कौरवों में ज्येष्ठ, गदाधारी",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#212121",
+        "outfitBorder": "#f6c344",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "dushasan": {
+      "kind": "custom",
+      "def": {
+        "name": "दुःशासन",
+        "desc": "दुर्योधन का भाई",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#a86b3c",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#4e342e",
+        "holdRight": "sword",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "ekalavya": {
+      "kind": "custom",
+      "def": {
+        "name": "एकलव्य",
+        "desc": "गुरु भक्त धनुर्धर",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#8d5524",
+        "head": "hair",
+        "outfit": "dhoti",
+        "outfitColor": "#795548",
+        "jewelry": "none",
+        "holdLeft": "bow",
+        "aura": "none"
+      }
+    },
+    "gandhari": {
+      "kind": "custom",
+      "def": {
+        "name": "गांधारी",
+        "desc": "आँखों पर पट्टी बाँधे रानी",
+        "category": "महाभारत",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "extras": [
+          "blindfold"
+        ],
+        "outfit": "saree",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#795548",
+        "holdRight": "none",
+        "aura": "calm"
+      }
+    },
+    "gandharva": {
+      "kind": "custom",
+      "def": {
+        "name": "गंधर्व",
+        "desc": "स्वर्ग के गायक",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#4fc3f7",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "veena",
+        "holdRight": "none",
+        "aura": "calm"
+      }
+    },
+    "ganga": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ गंगा",
+        "desc": "पवित्र नदी देवी, कलश",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#e3f2fd",
+        "outfitBorder": "#1565c0",
+        "holdLeft": "kalash",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "garuda": {
+      "kind": "custom",
+      "def": {
+        "name": "गरुड़ देव",
+        "desc": "विष्णु जी के वाहन, पक्षीराज",
+        "category": "देवता",
+        "gender": "male",
+        "face": "bird",
+        "skin": "#ffcc80",
+        "head": "mukut",
+        "extras": [
+          "wings"
+        ],
+        "outfit": "dhoti",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "gautam_rishi": {
+      "kind": "custom",
+      "def": {
+        "name": "गौतम ऋषि",
+        "desc": "सप्तर्षि, अहिल्या के पति",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "jata",
+        "beard": "long_white",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "kamandalu",
+        "holdRight": "mala"
+      }
+    },
+    "gayatri": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ गायत्री",
+        "desc": "वेदमाता, हंस वाहन",
+        "category": "देवी",
+        "gender": "female",
+        "heads": 3,
+        "skin": "#f2c185",
+        "head": "mukut",
+        "outfit": "saree",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "book",
+        "holdRight": "bless",
+        "vahana": "swan",
+        "aura": "divine"
+      }
+    },
+    "gopi": {
+      "kind": "custom",
+      "def": {
+        "name": "गोपी",
+        "desc": "वृंदावन की गोपी",
+        "category": "आम पात्र",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#ab47bc",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "kalash",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "grahak": {
+      "kind": "custom",
+      "def": {
+        "name": "ग्राहक",
+        "desc": "दुकान पर आया ग्राहक",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#c98b5a",
+        "head": "hair",
+        "outfit": "kurta",
+        "outfitColor": "#42a5f5",
+        "jewelry": "none",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "gramin_stri": {
+      "kind": "custom",
+      "def": {
+        "name": "गाँव की स्त्री",
+        "desc": "ग्रामीण महिला",
+        "category": "आम पात्र",
+        "gender": "female",
+        "skin": "#d9a06b",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#ff7043",
+        "outfitBorder": "#2e7d32",
+        "holdLeft": "kalash",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "grihasth": {
+      "kind": "custom",
+      "def": {
+        "name": "गृहस्थ",
+        "desc": "घर का मुखिया / आम पुरुष",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "hair",
+        "beard": "mustache",
+        "outfit": "kurta",
+        "outfitColor": "#fff3e0",
+        "jewelry": "none",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "grihini": {
+      "kind": "custom",
+      "def": {
+        "name": "गृहिणी",
+        "desc": "घर की स्त्री (घर के नियम वाले वीडियो)",
+        "category": "आम पात्र",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#e65100",
+        "outfitBorder": "#f6c344",
+        "jewelry": "light",
+        "holdLeft": "none",
+        "holdRight": "bless",
+        "aura": "none"
+      }
+    },
+    "gwala": {
+      "kind": "custom",
+      "def": {
+        "name": "ग्वाला",
+        "desc": "गोकुल का ग्वाल बाल",
+        "category": "आम पात्र",
+        "gender": "male",
+        "size": "child",
+        "skin": "#a86b3c",
+        "head": "turban",
+        "headColor": "#ffcf1f",
+        "outfit": "dhoti",
+        "outfitColor": "#fafafa",
+        "holdRight": "danda",
+        "aura": "none"
+      }
+    },
+    "hiranyakashipu": {
+      "kind": "custom",
+      "def": {
+        "name": "हिरण्यकशिपु",
+        "desc": "असुरराज, प्रह्लाद का पिता",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#6d4c41",
+        "head": "mukut",
+        "headColor": "#b8860b",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#4a148c",
+        "jewelry": "heavy",
+        "holdRight": "sword",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "hiranyaksha": {
+      "kind": "custom",
+      "def": {
+        "name": "हिरण्याक्ष",
+        "desc": "पृथ्वी को छिपाने वाला असुर",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#4e342e",
+        "head": "horns",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#311b92",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "holika": {
+      "kind": "custom",
+      "def": {
+        "name": "होलिका",
+        "desc": "हिरण्यकशिपु की बहन",
+        "category": "असुर / राक्षस",
+        "gender": "female",
+        "skin": "#6d4c41",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#bf360c",
+        "outfitBorder": "#212121",
+        "jewelry": "heavy",
+        "holdRight": "none",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "indra": {
+      "kind": "custom",
+      "def": {
+        "name": "इंद्र देव",
+        "desc": "देवराज, वज्रधारी, ऐरावत हाथी",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#f2c185",
+        "head": "kirit",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "outfitBorder": "#c62828",
+        "jewelry": "heavy",
+        "holdLeft": "none",
+        "holdRight": "vajra",
+        "vahana": "elephant",
+        "aura": "divine"
+      }
+    },
+    "jambavan": {
+      "kind": "custom",
+      "def": {
+        "name": "जाम्बवान",
+        "desc": "वृद्ध रीछराज",
+        "category": "रामायण",
+        "gender": "male",
+        "age": "old",
+        "face": "bear",
+        "skin": "#4e342e",
+        "head": "hair",
+        "hairColor": "#3e2723",
+        "outfit": "dhoti",
+        "outfitColor": "#8d6e63",
+        "holdRight": "gada",
+        "aura": "calm"
+      }
+    },
+    "jarasandh": {
+      "kind": "custom",
+      "def": {
+        "name": "जरासंध",
+        "desc": "मगध नरेश",
+        "category": "महाभारत",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#a86b3c",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#3e2723",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "jatayu": {
+      "kind": "custom",
+      "def": {
+        "name": "जटायु",
+        "desc": "वीर गिद्धराज",
+        "category": "रामायण",
+        "gender": "male",
+        "age": "old",
+        "face": "bird",
+        "extras": [
+          "wings"
+        ],
+        "skin": "#bcaaa4",
+        "head": "bald",
+        "outfit": "dhoti",
+        "outfitColor": "#8d6e63",
+        "aura": "none"
+      }
+    },
+    "kabir": {
+      "kind": "custom",
+      "def": {
+        "name": "संत कबीर",
+        "desc": "दोहों वाले संत कवि",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#a86b3c",
+        "head": "turban",
+        "headColor": "#fafafa",
+        "beard": "white",
+        "outfitColor": "#fafafa",
+        "holdLeft": "mala",
+        "holdRight": "none",
+        "tilak": "none"
+      }
+    },
+    "kaikeyi": {
+      "kind": "custom",
+      "def": {
+        "name": "रानी कैकेयी",
+        "desc": "भरत की माता",
+        "category": "रामायण",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#6a1b9a",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdRight": "none",
+        "aura": "none",
+        "mood": "serious"
+      }
+    },
+    "kali": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ काली",
+        "desc": "उग्र रूप, खड्ग, मुंडमाला",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#263238",
+        "head": "mukut",
+        "arms": 4,
+        "extras": [
+          "tongue_out",
+          "skull_garland",
+          "third_eye"
+        ],
+        "outfit": "dhoti",
+        "outfitColor": "#b71c1c",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdUpperLeft": "sword",
+        "holdUpperRight": "trishul",
+        "holdLeft": "pasha",
+        "holdRight": "bless",
+        "aura": "divine",
+        "mood": "angry"
+      }
+    },
+    "kalki": {
+      "kind": "custom",
+      "def": {
+        "name": "भगवान कल्कि",
+        "desc": "कलियुग के अंत के अवतार, श्वेत अश्व",
+        "category": "अवतार",
+        "gender": "male",
+        "skin": "#3f72cf",
+        "head": "mukut",
+        "outfit": "armor",
+        "outfitColor": "#eceff1",
+        "outfitBorder": "#f6c344",
+        "holdRight": "sword",
+        "vahana": "horse",
+        "aura": "divine",
+        "mood": "serious"
+      }
+    },
+    "kalnemi": {
+      "kind": "custom",
+      "def": {
+        "name": "कालनेमि",
+        "desc": "साधु वेश में राक्षस",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "jata",
+        "beard": "black",
+        "outfit": "robe",
+        "outfitColor": "#ff8f1f",
+        "extras": [
+          "rudraksha"
+        ],
+        "holdRight": "kamandalu",
+        "aura": "dark",
+        "mood": "serious"
+      }
+    },
+    "kalratri": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ कालरात्रि",
+        "desc": "नवदुर्गा 7, उग्र रूप",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#212121",
+        "head": "hair",
+        "arms": 4,
+        "extras": [
+          "third_eye"
+        ],
+        "outfit": "saree",
+        "outfitColor": "#4e342e",
+        "outfitBorder": "#f6c344",
+        "holdUpperLeft": "sword",
+        "holdUpperRight": "vajra",
+        "holdLeft": "none",
+        "holdRight": "bless",
+        "aura": "divine",
+        "mood": "angry"
+      }
+    },
+    "kamdev": {
+      "kind": "custom",
+      "def": {
+        "name": "कामदेव",
+        "desc": "प्रेम के देवता, पुष्प धनुष",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#f1c69a",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#e91e63",
+        "outfitBorder": "#f6c344",
+        "extras": [
+          "garland"
+        ],
+        "holdLeft": "bow",
+        "aura": "divine"
+      }
+    },
+    "kans": {
+      "kind": "custom",
+      "def": {
+        "name": "कंस",
+        "desc": "मथुरा का अत्याचारी राजा",
+        "gender": "male",
+        "skin": "#b07850",
+        "head": "turban",
+        "headColor": "#4a148c",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#4a148c",
+        "jewelry": "heavy",
+        "holdRight": "sword",
+        "aura": "dark",
+        "mood": "angry",
+        "category": "महाभारत"
+      }
+    },
+    "kapil_muni": {
+      "kind": "custom",
+      "def": {
+        "name": "कपिल मुनि",
+        "desc": "सांख्य दर्शन के प्रवर्तक",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "jata",
+        "beard": "long_white",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "kamandalu",
+        "holdRight": "bless"
+      }
+    },
+    "karna": {
+      "kind": "custom",
+      "def": {
+        "name": "कर्ण",
+        "desc": "सूर्य पुत्र, कवच-कुंडल, दानवीर",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "outfit": "armor",
+        "outfitColor": "#ffb300",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdLeft": "bow",
+        "aura": "divine",
+        "mood": "serious"
+      }
+    },
+    "kartikeya": {
+      "kind": "custom",
+      "def": {
+        "name": "कार्तिकेय",
+        "desc": "शिव-पार्वती के पुत्र, देव सेनापति, मोर वाहन",
+        "gender": "male",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "sash": "#ff8f1f",
+        "jewelry": "heavy",
+        "holdLeft": "spear",
+        "holdRight": "bless",
+        "vahana": "peacock",
+        "aura": "divine",
+        "category": "देवता"
+      }
+    },
+    "kashyap": {
+      "kind": "custom",
+      "def": {
+        "name": "कश्यप ऋषि",
+        "desc": "देवताओं और असुरों के पिता",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "bun",
+        "beard": "long_white",
+        "outfitColor": "#ffcc80",
+        "holdLeft": "book",
+        "holdRight": "bless"
+      }
+    },
+    "katyayani": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ कात्यायनी",
+        "desc": "नवदुर्गा 6, खड्ग, सिंह वाहन",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "arms": 4,
+        "outfit": "saree",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "holdUpperLeft": "sword",
+        "holdUpperRight": "lotus",
+        "holdLeft": "none",
+        "holdRight": "bless",
+        "vahana": "lion",
+        "aura": "divine"
+      }
+    },
+    "kaushalya": {
+      "kind": "custom",
+      "def": {
+        "name": "माता कौशल्या",
+        "desc": "श्री राम की माता",
+        "category": "रामायण",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#ffb300",
+        "outfitBorder": "#c62828",
+        "jewelry": "heavy",
+        "holdRight": "bless",
+        "aura": "calm"
+      }
+    },
+    "kevat": {
+      "kind": "custom",
+      "def": {
+        "name": "केवट",
+        "desc": "श्री राम को नदी पार कराने वाला नाविक",
+        "category": "रामायण",
+        "gender": "male",
+        "skin": "#8d5524",
+        "head": "turban",
+        "headColor": "#fafafa",
+        "outfit": "dhoti",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#8d6e63",
+        "jewelry": "none",
+        "holdRight": "danda",
+        "aura": "none"
+      }
+    },
+    "kisan": {
+      "kind": "custom",
+      "def": {
+        "name": "किसान",
+        "desc": "गाँव का किसान",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#a86b3c",
+        "head": "turban",
+        "headColor": "#fafafa",
+        "beard": "mustache",
+        "outfit": "dhoti",
+        "outfitColor": "#fafafa",
+        "jewelry": "none",
+        "holdRight": "hal",
+        "aura": "none"
+      }
+    },
+    "kuber": {
+      "kind": "custom",
+      "def": {
+        "name": "कुबेर",
+        "desc": "धन के देवता, यक्षराज",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "outfitBorder": "#2e7d32",
+        "jewelry": "heavy",
+        "holdLeft": "kalash",
+        "holdRight": "gada",
+        "aura": "divine"
+      }
+    },
+    "kumbhkaran": {
+      "kind": "custom",
+      "def": {
+        "name": "कुंभकर्ण",
+        "desc": "रावण का विशाल भाई, छह महीने सोने वाला",
+        "category": "रामायण",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#5d4037",
+        "head": "mukut",
+        "headColor": "#b8860b",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#4e342e",
+        "jewelry": "heavy",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "kunti": {
+      "kind": "custom",
+      "def": {
+        "name": "माता कुंती",
+        "desc": "पांडवों की माता",
+        "category": "महाभारत",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#f6c344",
+        "holdRight": "bless",
+        "aura": "calm"
+      }
+    },
+    "kush": {
+      "kind": "custom",
+      "def": {
+        "name": "कुश",
+        "desc": "श्री राम के पुत्र",
+        "category": "रामायण",
+        "gender": "male",
+        "size": "child",
+        "skin": "#4f83c9",
+        "head": "hair",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "holdLeft": "bow",
+        "aura": "calm"
+      }
+    },
+    "kushmanda": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ कूष्मांडा",
+        "desc": "नवदुर्गा 4, अष्टभुजा, सिंह वाहन",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "arms": 8,
+        "extraHolds": [
+          "bow",
+          "chakra",
+          "kalash",
+          "lotus"
+        ],
+        "outfit": "saree",
+        "outfitColor": "#2e7d32",
+        "outfitBorder": "#f6c344",
+        "holdUpperLeft": "gada",
+        "holdUpperRight": "mala",
+        "holdLeft": "kamandalu",
+        "holdRight": "bless",
+        "vahana": "lion",
+        "aura": "divine"
+      }
+    },
+    "lakshman": {
+      "kind": "custom",
+      "def": {
+        "name": "लक्ष्मण",
+        "desc": "श्री राम के छोटे भाई",
+        "gender": "male",
+        "skin": "#f0c08e",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "outfitBorder": "#2e7d32",
+        "sash": "#2e7d32",
+        "holdLeft": "bow",
+        "holdRight": "none",
+        "aura": "divine",
+        "category": "रामायण"
+      }
+    },
+    "luv": {
+      "kind": "custom",
+      "def": {
+        "name": "लव",
+        "desc": "श्री राम के पुत्र",
+        "category": "रामायण",
+        "gender": "male",
+        "size": "child",
+        "skin": "#4f83c9",
+        "head": "hair",
+        "outfit": "dhoti",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "bow",
+        "aura": "calm"
+      }
+    },
+    "madhu_kaitabh": {
+      "kind": "custom",
+      "def": {
+        "name": "मधु-कैटभ",
+        "desc": "विष्णु से लड़ने वाले दो असुर",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#3e2723",
+        "head": "horns",
+        "beard": "black",
+        "outfit": "tiger_skin",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "madhvacharya": {
+      "kind": "custom",
+      "def": {
+        "name": "मध्वाचार्य",
+        "desc": "द्वैत वेदांत के आचार्य",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "skin": "#f2c185",
+        "head": "bald",
+        "extras": [
+          "shikha"
+        ],
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "danda",
+        "holdRight": "book",
+        "tilak": "u"
+      }
+    },
+    "mahagauri": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ महागौरी",
+        "desc": "नवदुर्गा 8, श्वेत वस्त्र, नंदी",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#fdf3e7",
+        "head": "mukut",
+        "outfit": "saree",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "damaru",
+        "holdRight": "trishul",
+        "vahana": "nandi",
+        "aura": "divine"
+      }
+    },
+    "mahishasur": {
+      "kind": "custom",
+      "def": {
+        "name": "महिषासुर",
+        "desc": "भैंसे का रूप धरने वाला असुर",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#424242",
+        "head": "horns",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#212121",
+        "holdRight": "sword",
+        "vahana": "buffalo",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "mandodari": {
+      "kind": "custom",
+      "def": {
+        "name": "मंदोदरी",
+        "desc": "रावण की पत्नी, लंका की रानी",
+        "category": "रामायण",
+        "gender": "female",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "outfit": "saree",
+        "outfitColor": "#880e4f",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdRight": "none",
+        "aura": "none",
+        "mood": "serious"
+      }
+    },
+    "manthara": {
+      "kind": "custom",
+      "def": {
+        "name": "मंथरा",
+        "desc": "कैकेयी की दासी",
+        "category": "रामायण",
+        "gender": "female",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#5d4037",
+        "outfitBorder": "#8d6e63",
+        "jewelry": "none",
+        "holdRight": "none",
+        "aura": "none",
+        "mood": "angry"
+      }
+    },
+    "mareech": {
+      "kind": "custom",
+      "def": {
+        "name": "मारीच",
+        "desc": "स्वर्ण मृग बनने वाला राक्षस",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "skin": "#6d4c41",
+        "head": "hair",
+        "beard": "mustache",
+        "outfit": "dhoti",
+        "outfitColor": "#ffb300",
+        "holdRight": "none",
+        "aura": "dark",
+        "mood": "serious"
+      }
+    },
+    "markandeya": {
+      "kind": "custom",
+      "def": {
+        "name": "मार्कंडेय",
+        "desc": "शिव भक्त, अमर बालक ऋषि",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "young",
+        "skin": "#f1c69a",
+        "head": "bun",
+        "outfitColor": "#ff8f1f",
+        "extras": [
+          "rudraksha"
+        ],
+        "holdLeft": "mala",
+        "holdRight": "bless",
+        "tilak": "tripundra"
+      }
+    },
+    "meghnad": {
+      "kind": "custom",
+      "def": {
+        "name": "मेघनाद (इंद्रजीत)",
+        "desc": "रावण पुत्र, मायावी योद्धा",
+        "category": "रामायण",
+        "gender": "male",
+        "skin": "#6d4c41",
+        "head": "mukut",
+        "headColor": "#b8860b",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#4a148c",
+        "holdLeft": "bow",
+        "holdRight": "sword",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "mirabai": {
+      "kind": "custom",
+      "def": {
+        "name": "मीराबाई",
+        "desc": "कृष्ण भक्त कवयित्री, इकतारा",
+        "category": "आचार्य और संत",
+        "gender": "female",
+        "outfit": "saree",
+        "aura": "calm",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#ff8f1f",
+        "jewelry": "none",
+        "holdLeft": "veena",
+        "holdRight": "none",
+        "tilak": "u"
+      }
+    },
+    "naag": {
+      "kind": "custom",
+      "def": {
+        "name": "नाग देवता / नाग पुरुष",
+        "desc": "नाग लोक का निवासी",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#66bb6a",
+        "head": "mukut",
+        "extras": [
+          "snake"
+        ],
+        "outfit": "dhoti",
+        "outfitColor": "#1b5e20",
+        "outfitBorder": "#f6c344",
+        "holdRight": "bless",
+        "aura": "calm"
+      }
+    },
+    "nachiketa": {
+      "kind": "custom",
+      "def": {
+        "name": "नचिकेता",
+        "desc": "यमराज से ज्ञान लेने वाला बालक",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "size": "child",
+        "skin": "#f1c69a",
+        "head": "bald",
+        "extras": [
+          "janeu",
+          "shikha"
+        ],
+        "outfitColor": "#ff8f1f",
+        "holdRight": "none"
+      }
+    },
+    "nakul": {
+      "kind": "custom",
+      "def": {
+        "name": "नकुल",
+        "desc": "पांडव, सबसे सुंदर",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#f1c69a",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#2e7d32",
+        "outfitBorder": "#f6c344",
+        "holdRight": "sword",
+        "aura": "none"
+      }
+    },
+    "nal_neel": {
+      "kind": "custom",
+      "def": {
+        "name": "नल-नील",
+        "desc": "सेतु बनाने वाले वानर",
+        "category": "रामायण",
+        "gender": "male",
+        "face": "monkey",
+        "extras": [
+          "tail"
+        ],
+        "skin": "#b0703a",
+        "head": "hair",
+        "outfit": "dhoti",
+        "outfitColor": "#795548",
+        "holdRight": "axe",
+        "aura": "none"
+      }
+    },
+    "nand_baba": {
+      "kind": "custom",
+      "def": {
+        "name": "नंद बाबा",
+        "desc": "गोकुल के मुखिया",
+        "category": "महाभारत",
+        "gender": "male",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#ff8f00",
+        "beard": "white",
+        "outfit": "kurta",
+        "outfitColor": "#fafafa",
+        "holdRight": "danda",
+        "aura": "calm"
+      }
+    },
+    "narad": {
+      "kind": "custom",
+      "def": {
+        "name": "नारद मुनि",
+        "desc": "देवर्षि, वीणा लिए, नारायण-नारायण",
+        "gender": "male",
+        "skin": "#f2c9a0",
+        "head": "bun",
+        "hairColor": "#2b2b2b",
+        "beard": "black",
+        "outfit": "robe",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#ff8f1f",
+        "tilak": "u",
+        "holdLeft": "veena",
+        "holdRight": "mala",
+        "aura": "calm",
+        "category": "ऋषि-मुनि"
+      }
+    },
+    "narasimha": {
+      "kind": "custom",
+      "def": {
+        "name": "भगवान नरसिंह",
+        "desc": "विष्णु का अवतार — सिंह मुख, मानव शरीर",
+        "gender": "male",
+        "size": "giant",
+        "face": "lion",
+        "skin": "#e0a040",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "jewelry": "heavy",
+        "arms": 4,
+        "holdUpperLeft": "shankh",
+        "holdUpperRight": "chakra",
+        "holdLeft": "none",
+        "holdRight": "bless",
+        "aura": "divine",
+        "mood": "angry",
+        "category": "अवतार"
+      }
+    },
+    "nishumbh": {
+      "kind": "custom",
+      "def": {
+        "name": "निशुंभ",
+        "desc": "शुंभ का भाई",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "skin": "#6d4c41",
+        "head": "mukut",
+        "headColor": "#b8860b",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#311b92",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "pandit": {
+      "kind": "custom",
+      "def": {
+        "name": "पंडित जी",
+        "desc": "पूजा कराने वाले पुरोहित",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "dhoti",
+        "aura": "calm",
+        "skin": "#d9a06b",
+        "head": "bald",
+        "extras": [
+          "janeu",
+          "shikha"
+        ],
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#ff8f1f",
+        "holdLeft": "book",
+        "holdRight": "diya",
+        "tilak": "u"
+      }
+    },
+    "parashar": {
+      "kind": "custom",
+      "def": {
+        "name": "पराशर ऋषि",
+        "desc": "वेद व्यास के पिता",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "bun",
+        "beard": "white",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "book",
+        "holdRight": "mala"
+      }
+    },
+    "parshuram": {
+      "kind": "custom",
+      "def": {
+        "name": "भगवान परशुराम",
+        "desc": "विष्णु के अवतार, फरसाधारी",
+        "category": "अवतार",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "jata",
+        "beard": "black",
+        "outfit": "dhoti",
+        "outfitColor": "#ff8f1f",
+        "extras": [
+          "janeu",
+          "rudraksha"
+        ],
+        "holdLeft": "bow",
+        "holdRight": "axe",
+        "tilak": "tripundra",
+        "aura": "divine",
+        "mood": "serious"
+      }
+    },
+    "prahlad": {
+      "kind": "custom",
+      "def": {
+        "name": "भक्त प्रह्लाद",
+        "desc": "विष्णु भक्त बालक",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "size": "child",
+        "skin": "#f2c9a0",
+        "head": "hair",
+        "outfitColor": "#ffcf1f",
+        "holdLeft": "mala",
+        "holdRight": "bless",
+        "tilak": "u"
+      }
+    },
+    "pujari": {
+      "kind": "custom",
+      "def": {
+        "name": "पुजारी जी",
+        "desc": "मंदिर के पुजारी, आरती का दीया",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "bald",
+        "extras": [
+          "janeu",
+          "shikha"
+        ],
+        "outfit": "dhoti",
+        "outfitColor": "#ff8f1f",
+        "outfitBorder": "#c62828",
+        "jewelry": "none",
+        "holdLeft": "none",
+        "holdRight": "diya",
+        "tilak": "u",
+        "aura": "calm"
+      }
+    },
+    "putana": {
+      "kind": "custom",
+      "def": {
+        "name": "पूतना",
+        "desc": "बाल कृष्ण को मारने आई राक्षसी",
+        "category": "असुर / राक्षस",
+        "gender": "female",
+        "skin": "#4e342e",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#311b92",
+        "outfitBorder": "#880e4f",
+        "holdRight": "none",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "radha": {
+      "kind": "custom",
+      "def": {
+        "name": "राधा रानी",
+        "desc": "श्री कृष्ण की प्रिय",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#ec407a",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdLeft": "lotus",
+        "holdRight": "none",
+        "aura": "divine"
+      }
+    },
+    "raja": {
+      "kind": "custom",
+      "def": {
+        "name": "राजा",
+        "desc": "कोई भी राजा",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "robe",
+        "outfitColor": "#7b1fa2",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdRight": "sword",
+        "aura": "none"
+      }
+    },
+    "raja_bali": {
+      "kind": "custom",
+      "def": {
+        "name": "राजा बलि (महाबली)",
+        "desc": "दानवीर असुर राजा",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "outfitBorder": "#c62828",
+        "jewelry": "heavy",
+        "holdRight": "kamandalu",
+        "aura": "calm"
+      }
+    },
+    "rajkumar": {
+      "kind": "custom",
+      "def": {
+        "name": "राजकुमार",
+        "desc": "युवा राजकुमार",
+        "category": "आम पात्र",
+        "gender": "male",
+        "age": "young",
+        "skin": "#f1c69a",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#1565c0",
+        "outfitBorder": "#f6c344",
+        "holdRight": "sword",
+        "aura": "none"
+      }
+    },
+    "rajkumari": {
+      "kind": "custom",
+      "def": {
+        "name": "राजकुमारी",
+        "desc": "युवा राजकुमारी",
+        "category": "आम पात्र",
+        "gender": "female",
+        "age": "young",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#ec407a",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "rakshas_sainik": {
+      "kind": "custom",
+      "def": {
+        "name": "राक्षस सैनिक",
+        "desc": "असुर सेना का सिपाही",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "skin": "#4e342e",
+        "head": "horns",
+        "outfit": "armor",
+        "outfitColor": "#3e2723",
+        "holdRight": "spear",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "raktabeej": {
+      "kind": "custom",
+      "def": {
+        "name": "रक्तबीज",
+        "desc": "हर बूँद से नया असुर",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "skin": "#8e2a2a",
+        "head": "horns",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#3e2723",
+        "holdRight": "sword",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "ramakrishna": {
+      "kind": "custom",
+      "def": {
+        "name": "रामकृष्ण परमहंस",
+        "desc": "माँ काली के भक्त",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "dhoti",
+        "aura": "calm",
+        "skin": "#d9a06b",
+        "head": "hair",
+        "beard": "black",
+        "outfitColor": "#fafafa",
+        "holdRight": "bless",
+        "tilak": "none"
+      }
+    },
+    "ramanujacharya": {
+      "kind": "custom",
+      "def": {
+        "name": "रामानुजाचार्य",
+        "desc": "विशिष्टाद्वैत के आचार्य",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "skin": "#d9a06b",
+        "head": "bald",
+        "extras": [
+          "shikha"
+        ],
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "danda",
+        "holdRight": "bless",
+        "tilak": "u"
+      }
+    },
+    "rani": {
+      "kind": "custom",
+      "def": {
+        "name": "रानी",
+        "desc": "कोई भी रानी",
+        "category": "आम पात्र",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#880e4f",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "ravidas": {
+      "kind": "custom",
+      "def": {
+        "name": "संत रविदास",
+        "desc": "भक्ति काल के संत",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#a86b3c",
+        "head": "turban",
+        "headColor": "#ff8f1f",
+        "beard": "white",
+        "outfitColor": "#ffcc80",
+        "holdLeft": "mala",
+        "holdRight": "bless"
+      }
+    },
+    "rukmini": {
+      "kind": "custom",
+      "def": {
+        "name": "माता रुक्मिणी",
+        "desc": "श्री कृष्ण की पटरानी",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "mukut",
+        "outfit": "saree",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdLeft": "lotus",
+        "aura": "divine"
+      }
+    },
+    "sadhu": {
+      "kind": "custom",
+      "def": {
+        "name": "साधु",
+        "desc": "घूमने वाले संन्यासी",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#a86b3c",
+        "head": "jata",
+        "beard": "white",
+        "outfitColor": "#ff8f1f",
+        "extras": [
+          "rudraksha"
+        ],
+        "holdLeft": "danda",
+        "holdRight": "kamandalu",
+        "tilak": "tripundra"
+      }
+    },
+    "sahdev": {
+      "kind": "custom",
+      "def": {
+        "name": "सहदेव",
+        "desc": "सबसे छोटे पांडव, ज्ञानी",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#f1c69a",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#6a1b9a",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "book",
+        "holdRight": "sword",
+        "aura": "none"
+      }
+    },
+    "sainik": {
+      "kind": "custom",
+      "def": {
+        "name": "सैनिक",
+        "desc": "सिपाही, भाला लिए",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#a86b3c",
+        "head": "turban",
+        "headColor": "#b71c1c",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#795548",
+        "holdRight": "spear",
+        "aura": "none"
+      }
+    },
+    "samarth_ramdas": {
+      "kind": "custom",
+      "def": {
+        "name": "समर्थ रामदास",
+        "desc": "हनुमान भक्त संत",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "skin": "#d9a06b",
+        "head": "jata",
+        "beard": "black",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "danda",
+        "holdRight": "mala",
+        "tilak": "u"
+      }
+    },
+    "sandipani": {
+      "kind": "custom",
+      "def": {
+        "name": "सांदीपनि मुनि",
+        "desc": "श्री कृष्ण के गुरु",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "bun",
+        "beard": "white",
+        "outfitColor": "#ffcc80",
+        "holdLeft": "book",
+        "holdRight": "bless"
+      }
+    },
+    "sanjay": {
+      "kind": "custom",
+      "def": {
+        "name": "संजय",
+        "desc": "धृतराष्ट्र के सारथी, दिव्य दृष्टि",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#ff8f00",
+        "beard": "mustache",
+        "outfit": "kurta",
+        "outfitColor": "#ffcf1f",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "santoshi_maa": {
+      "kind": "custom",
+      "def": {
+        "name": "संतोषी माता",
+        "desc": "संतोष की देवी",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "arms": 4,
+        "outfit": "saree",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdUpperLeft": "sword",
+        "holdUpperRight": "trishul",
+        "holdLeft": "kalash",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "senapati": {
+      "kind": "custom",
+      "def": {
+        "name": "सेनापति",
+        "desc": "सेना का प्रमुख",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#a86b3c",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#b71c1c",
+        "holdRight": "sword",
+        "aura": "none",
+        "mood": "serious"
+      }
+    },
+    "shabari": {
+      "kind": "custom",
+      "def": {
+        "name": "माता शबरी",
+        "desc": "राम भक्त वृद्धा, जूठे बेर",
+        "category": "रामायण",
+        "gender": "female",
+        "age": "old",
+        "skin": "#a86b3c",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#795548",
+        "outfitBorder": "#a1887f",
+        "jewelry": "none",
+        "holdLeft": "mala",
+        "holdRight": "none",
+        "aura": "calm"
+      }
+    },
+    "shailputri": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ शैलपुत्री",
+        "desc": "नवदुर्गा 1, नंदी वाहन",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "mukut",
+        "extras": [
+          "moon"
+        ],
+        "outfit": "saree",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "lotus",
+        "holdRight": "trishul",
+        "vahana": "nandi",
+        "aura": "divine"
+      }
+    },
+    "shakuni": {
+      "kind": "custom",
+      "def": {
+        "name": "शकुनि",
+        "desc": "गांधार नरेश, कपटी मामा",
+        "category": "महाभारत",
+        "gender": "male",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#4a148c",
+        "beard": "black",
+        "outfit": "robe",
+        "outfitColor": "#311b92",
+        "outfitBorder": "#f6c344",
+        "holdRight": "none",
+        "aura": "dark",
+        "mood": "serious"
+      }
+    },
+    "shani": {
+      "kind": "custom",
+      "def": {
+        "name": "शनि देव",
+        "desc": "न्याय के देवता, सूर्य पुत्र",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#263238",
+        "head": "mukut",
+        "headColor": "#9e9e9e",
+        "outfit": "dhoti",
+        "outfitColor": "#1a237e",
+        "outfitBorder": "#90a4ae",
+        "holdLeft": "trishul",
+        "holdRight": "sword",
+        "aura": "divine",
+        "mood": "serious"
+      }
+    },
+    "shankaracharya": {
+      "kind": "custom",
+      "def": {
+        "name": "आदि शंकराचार्य",
+        "desc": "अद्वैत वेदांत के आचार्य, दंड-कमंडल",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "young",
+        "skin": "#f2c185",
+        "head": "bald",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "danda",
+        "holdRight": "kamandalu",
+        "tilak": "tripundra"
+      }
+    },
+    "shatrughan": {
+      "kind": "custom",
+      "def": {
+        "name": "शत्रुघ्न",
+        "desc": "श्री राम के छोटे भाई",
+        "category": "रामायण",
+        "gender": "male",
+        "skin": "#f0c08e",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "outfitBorder": "#6a1b9a",
+        "sash": "#6a1b9a",
+        "holdLeft": "bow",
+        "aura": "calm"
+      }
+    },
+    "shishupal": {
+      "kind": "custom",
+      "def": {
+        "name": "शिशुपाल",
+        "desc": "चेदि नरेश",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#4e342e",
+        "holdRight": "sword",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "shukdev": {
+      "kind": "custom",
+      "def": {
+        "name": "शुकदेव",
+        "desc": "बाल ब्रह्मज्ञानी, भागवत वक्ता",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "young",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "book",
+        "holdRight": "bless"
+      }
+    },
+    "shukracharya": {
+      "kind": "custom",
+      "def": {
+        "name": "शुक्राचार्य",
+        "desc": "असुरों के गुरु",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "age": "old",
+        "skin": "#f5e6d3",
+        "head": "bun",
+        "beard": "long_white",
+        "outfit": "robe",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#7b1fa2",
+        "holdLeft": "book",
+        "holdRight": "kamandalu",
+        "aura": "calm"
+      }
+    },
+    "shumbh": {
+      "kind": "custom",
+      "def": {
+        "name": "शुंभ",
+        "desc": "असुर भाई (दुर्गा सप्तशती)",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "skin": "#5d4037",
+        "head": "mukut",
+        "headColor": "#b8860b",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#4a148c",
+        "holdRight": "sword",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "siddhidatri": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ सिद्धिदात्री",
+        "desc": "नवदुर्गा 9, कमल पर विराजमान",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "arms": 4,
+        "outfit": "saree",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "holdUpperLeft": "shankh",
+        "holdUpperRight": "chakra",
+        "holdLeft": "lotus",
+        "holdRight": "gada",
+        "aura": "divine"
+      }
+    },
+    "skandamata": {
+      "kind": "custom",
+      "def": {
+        "name": "माँ स्कंदमाता",
+        "desc": "नवदुर्गा 5, सिंह वाहन",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "mukut",
+        "outfit": "saree",
+        "outfitColor": "#ffb300",
+        "outfitBorder": "#c62828",
+        "holdLeft": "lotus",
+        "holdRight": "bless",
+        "vahana": "lion",
+        "aura": "divine"
+      }
+    },
+    "sudama": {
+      "kind": "custom",
+      "def": {
+        "name": "सुदामा",
+        "desc": "श्री कृष्ण के निर्धन ब्राह्मण मित्र",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "bald",
+        "extras": [
+          "janeu",
+          "shikha"
+        ],
+        "outfit": "dhoti",
+        "outfitColor": "#eeeeee",
+        "jewelry": "none",
+        "holdRight": "none",
+        "tilak": "u",
+        "aura": "calm"
+      }
+    },
+    "sugriv": {
+      "kind": "custom",
+      "def": {
+        "name": "वानरराज सुग्रीव",
+        "desc": "किष्किंधा के राजा",
+        "category": "रामायण",
+        "gender": "male",
+        "face": "monkey",
+        "extras": [
+          "tail"
+        ],
+        "skin": "#a1662f",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#c62828",
+        "outfitBorder": "#f6c344",
+        "holdRight": "gada",
+        "aura": "none"
+      }
+    },
+    "sumitra": {
+      "kind": "custom",
+      "def": {
+        "name": "रानी सुमित्रा",
+        "desc": "लक्ष्मण-शत्रुघ्न की माता",
+        "category": "रामायण",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#2e7d32",
+        "outfitBorder": "#f6c344",
+        "holdRight": "bless",
+        "aura": "calm"
+      }
+    },
+    "surdas": {
+      "kind": "custom",
+      "def": {
+        "name": "संत सूरदास",
+        "desc": "कृष्ण भक्त कवि",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "bald",
+        "beard": "white",
+        "outfitColor": "#fafafa",
+        "holdLeft": "veena",
+        "holdRight": "none",
+        "tilak": "u"
+      }
+    },
+    "surpanakha": {
+      "kind": "custom",
+      "def": {
+        "name": "शूर्पणखा",
+        "desc": "रावण की बहन",
+        "category": "रामायण",
+        "gender": "female",
+        "skin": "#6d4c41",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#4a148c",
+        "outfitBorder": "#b71c1c",
+        "jewelry": "heavy",
+        "holdRight": "none",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "surya": {
+      "kind": "custom",
+      "def": {
+        "name": "सूर्य देव",
+        "desc": "सूर्य, सात घोड़ों के रथ वाले",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#ffb300",
+        "head": "kirit",
+        "outfit": "dhoti",
+        "outfitColor": "#ff6f00",
+        "outfitBorder": "#f6c344",
+        "jewelry": "heavy",
+        "holdLeft": "lotus",
+        "holdRight": "lotus",
+        "vahana": "horse",
+        "aura": "divine"
+      }
+    },
+    "tadaka": {
+      "kind": "custom",
+      "def": {
+        "name": "ताड़का",
+        "desc": "विश्वामित्र के यज्ञ में विघ्न डालने वाली राक्षसी",
+        "category": "असुर / राक्षस",
+        "gender": "female",
+        "size": "giant",
+        "skin": "#3e2723",
+        "head": "horns",
+        "outfit": "tiger_skin",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "tarakasur": {
+      "kind": "custom",
+      "def": {
+        "name": "तारकासुर",
+        "desc": "कार्तिकेय द्वारा मारा गया असुर",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#37474f",
+        "head": "horns",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#212121",
+        "holdRight": "trishul",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "tukaram": {
+      "kind": "custom",
+      "def": {
+        "name": "संत तुकाराम",
+        "desc": "विट्ठल भक्त, अभंग",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#fafafa",
+        "beard": "black",
+        "outfitColor": "#fafafa",
+        "holdLeft": "veena",
+        "holdRight": "none",
+        "tilak": "u"
+      }
+    },
+    "tulsi_devi": {
+      "kind": "custom",
+      "def": {
+        "name": "तुलसी माता",
+        "desc": "पवित्र तुलसी देवी",
+        "category": "देवी",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "tiara",
+        "outfit": "saree",
+        "outfitColor": "#43a047",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "lotus",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "tulsidas": {
+      "kind": "custom",
+      "def": {
+        "name": "गोस्वामी तुलसीदास",
+        "desc": "रामचरितमानस के रचयिता",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "bald",
+        "beard": "white",
+        "outfitColor": "#fafafa",
+        "holdLeft": "book",
+        "holdRight": "mala",
+        "tilak": "u"
+      }
+    },
+    "vali": {
+      "kind": "custom",
+      "def": {
+        "name": "बाली",
+        "desc": "शक्तिशाली वानरराज",
+        "category": "रामायण",
+        "gender": "male",
+        "size": "giant",
+        "face": "monkey",
+        "extras": [
+          "tail",
+          "garland"
+        ],
+        "skin": "#8d5524",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "jewelry": "heavy",
+        "holdRight": "gada",
+        "aura": "none",
+        "mood": "angry"
+      }
+    },
+    "vallabhacharya": {
+      "kind": "custom",
+      "def": {
+        "name": "वल्लभाचार्य",
+        "desc": "पुष्टिमार्ग के प्रवर्तक",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "skin": "#f2c185",
+        "head": "bald",
+        "beard": "black",
+        "outfitColor": "#fafafa",
+        "holdLeft": "book",
+        "holdRight": "bless",
+        "tilak": "u"
+      }
+    },
+    "valmiki": {
+      "kind": "custom",
+      "def": {
+        "name": "महर्षि वाल्मीकि",
+        "desc": "रामायण के रचयिता",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "bun",
+        "beard": "long_white",
+        "outfitColor": "#fafafa",
+        "holdLeft": "book",
+        "holdRight": "mala"
+      }
+    },
+    "vamana": {
+      "kind": "custom",
+      "def": {
+        "name": "भगवान वामन",
+        "desc": "विष्णु का बटुक ब्राह्मण अवतार, छत्र और कमंडल",
+        "category": "अवतार",
+        "gender": "male",
+        "size": "child",
+        "skin": "#3f72cf",
+        "head": "bald",
+        "extras": [
+          "janeu",
+          "shikha"
+        ],
+        "outfit": "dhoti",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "chhatra",
+        "holdRight": "kamandalu",
+        "tilak": "u",
+        "aura": "divine"
+      }
+    },
+    "vanar_sainik": {
+      "kind": "custom",
+      "def": {
+        "name": "वानर सैनिक",
+        "desc": "राम सेना का वानर",
+        "category": "रामायण",
+        "gender": "male",
+        "face": "monkey",
+        "extras": [
+          "tail"
+        ],
+        "skin": "#b5773e",
+        "head": "hair",
+        "outfit": "dhoti",
+        "outfitColor": "#c62828",
+        "holdRight": "gada",
+        "aura": "none"
+      }
+    },
+    "varaha": {
+      "kind": "custom",
+      "def": {
+        "name": "भगवान वराह",
+        "desc": "विष्णु का वराह (सूअर मुख) अवतार",
+        "category": "अवतार",
+        "gender": "male",
+        "face": "boar",
+        "size": "giant",
+        "skin": "#78909c",
+        "arms": 4,
+        "head": "kirit",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "outfitBorder": "#d32f2f",
+        "jewelry": "heavy",
+        "holdLeft": "gada",
+        "holdRight": "bless",
+        "holdUpperLeft": "shankh",
+        "holdUpperRight": "chakra",
+        "aura": "divine"
+      }
+    },
+    "varun": {
+      "kind": "custom",
+      "def": {
+        "name": "वरुण देव",
+        "desc": "जल और समुद्र के देवता, पाश",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#26a69a",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#0277bd",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "pasha",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "vashishtha": {
+      "kind": "custom",
+      "def": {
+        "name": "वशिष्ठ",
+        "desc": "रघुवंश के कुलगुरु",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "bun",
+        "beard": "long_white",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#ff8f1f",
+        "holdLeft": "book",
+        "holdRight": "bless"
+      }
+    },
+    "vastu_acharya": {
+      "kind": "custom",
+      "def": {
+        "name": "वास्तु आचार्य",
+        "desc": "वास्तु / ज्योतिष बताने वाले पंडित",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#fafafa",
+        "beard": "white",
+        "outfit": "kurta",
+        "outfitColor": "#ffcc80",
+        "extras": [
+          "janeu"
+        ],
+        "holdLeft": "book",
+        "holdRight": "bless",
+        "tilak": "tripundra",
+        "aura": "calm"
+      }
+    },
+    "vasudev": {
+      "kind": "custom",
+      "def": {
+        "name": "वासुदेव",
+        "desc": "कृष्ण के पिता",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#ffcf1f",
+        "beard": "mustache",
+        "outfit": "kurta",
+        "outfitColor": "#ffcf1f",
+        "holdRight": "none",
+        "aura": "calm"
+      }
+    },
+    "vayu": {
+      "kind": "custom",
+      "def": {
+        "name": "वायु देव",
+        "desc": "पवन देव, हनुमान जी के पिता",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#90caf9",
+        "head": "mukut",
+        "outfit": "dhoti",
+        "outfitColor": "#e3f2fd",
+        "outfitBorder": "#1565c0",
+        "sash": "#1565c0",
+        "holdRight": "bless",
+        "aura": "divine"
+      }
+    },
+    "ved_vyas": {
+      "kind": "custom",
+      "def": {
+        "name": "वेद व्यास",
+        "desc": "महाभारत और पुराणों के रचयिता",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#6d4c41",
+        "head": "jata",
+        "beard": "long_white",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "book",
+        "holdRight": "bless"
+      }
+    },
+    "vibhishan": {
+      "kind": "custom",
+      "def": {
+        "name": "विभीषण",
+        "desc": "रावण के धर्मात्मा भाई, राम भक्त",
+        "category": "रामायण",
+        "gender": "male",
+        "skin": "#8d6e63",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "dhoti",
+        "outfitColor": "#1565c0",
+        "outfitBorder": "#f6c344",
+        "tilak": "u",
+        "holdRight": "bless",
+        "aura": "calm"
+      }
+    },
+    "vidur": {
+      "kind": "custom",
+      "def": {
+        "name": "विदुर",
+        "desc": "हस्तिनापुर के नीतिज्ञ मंत्री",
+        "category": "महाभारत",
+        "gender": "male",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#fafafa",
+        "beard": "white",
+        "outfit": "robe",
+        "outfitColor": "#ffcc80",
+        "holdRight": "none",
+        "aura": "calm"
+      }
+    },
+    "vishnu_shesh": {
+      "kind": "custom",
+      "def": {
+        "name": "विष्णु जी (चतुर्भुज, गदाधारी)",
+        "desc": "विष्णु जी का गदा वाला रूप",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#3f72cf",
+        "arms": 4,
+        "head": "kirit",
+        "outfit": "dhoti",
+        "outfitColor": "#ffd21f",
+        "outfitBorder": "#d32f2f",
+        "jewelry": "heavy",
+        "extras": [
+          "garland"
+        ],
+        "holdLeft": "gada",
+        "holdRight": "lotus",
+        "holdUpperLeft": "shankh",
+        "holdUpperRight": "chakra",
+        "aura": "divine"
+      }
+    },
+    "vishwakarma": {
+      "kind": "custom",
+      "def": {
+        "name": "विश्वकर्मा",
+        "desc": "देवताओं के शिल्पी",
+        "category": "देवता",
+        "gender": "male",
+        "age": "old",
+        "skin": "#f2c185",
+        "head": "mukut",
+        "beard": "long_white",
+        "outfit": "dhoti",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#f6c344",
+        "holdLeft": "book",
+        "holdRight": "axe",
+        "vahana": "swan",
+        "aura": "divine"
+      }
+    },
+    "vishwamitra": {
+      "kind": "custom",
+      "def": {
+        "name": "विश्वामित्र",
+        "desc": "राजर्षि से ब्रह्मर्षि, राम के गुरु",
+        "category": "ऋषि-मुनि",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "jata",
+        "beard": "long_white",
+        "outfitColor": "#ff8f1f",
+        "extras": [
+          "rudraksha"
+        ],
+        "holdLeft": "kamandalu",
+        "holdRight": "bless",
+        "tilak": "tripundra"
+      }
+    },
+    "vivekananda": {
+      "kind": "custom",
+      "def": {
+        "name": "स्वामी विवेकानंद",
+        "desc": "भगवा पगड़ी, वेदांत प्रचारक",
+        "category": "आचार्य और संत",
+        "gender": "male",
+        "outfit": "robe",
+        "aura": "calm",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#ff8f1f",
+        "outfitColor": "#ff8f1f",
+        "holdLeft": "none",
+        "holdRight": "none",
+        "tilak": "none"
+      }
+    },
+    "vriddh": {
+      "kind": "custom",
+      "def": {
+        "name": "वृद्ध पुरुष",
+        "desc": "बूढ़े बाबा",
+        "category": "आम पात्र",
+        "gender": "male",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "turban",
+        "headColor": "#fafafa",
+        "beard": "white",
+        "outfit": "kurta",
+        "outfitColor": "#fafafa",
+        "holdRight": "danda",
+        "aura": "none"
+      }
+    },
+    "vriddha": {
+      "kind": "custom",
+      "def": {
+        "name": "वृद्ध स्त्री",
+        "desc": "बूढ़ी अम्मा",
+        "category": "आम पात्र",
+        "gender": "female",
+        "age": "old",
+        "skin": "#d9a06b",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#8d6e63",
+        "jewelry": "none",
+        "holdRight": "danda",
+        "aura": "none"
+      }
+    },
+    "vritrasur": {
+      "kind": "custom",
+      "def": {
+        "name": "वृत्रासुर",
+        "desc": "इंद्र से युद्ध करने वाला असुर",
+        "category": "असुर / राक्षस",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#33691e",
+        "head": "horns",
+        "outfit": "armor",
+        "outfitColor": "#1b5e20",
+        "holdRight": "gada",
+        "aura": "dark",
+        "mood": "angry"
+      }
+    },
+    "vyapari": {
+      "kind": "custom",
+      "def": {
+        "name": "व्यापारी / सेठ",
+        "desc": "धनी व्यापारी",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#f2c185",
+        "head": "turban",
+        "headColor": "#c62828",
+        "beard": "mustache",
+        "outfit": "kurta",
+        "outfitColor": "#fafafa",
+        "jewelry": "heavy",
+        "holdLeft": "kalash",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "vyapari_stri": {
+      "kind": "custom",
+      "def": {
+        "name": "व्यापारी स्त्री",
+        "desc": "दुकान/व्यापार चलाने वाली स्त्री",
+        "category": "आम पात्र",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#00897b",
+        "outfitBorder": "#f6c344",
+        "jewelry": "light",
+        "holdLeft": "book",
+        "holdRight": "none",
+        "aura": "none"
+      }
+    },
+    "yaksha": {
+      "kind": "custom",
+      "def": {
+        "name": "यक्ष",
+        "desc": "वन और धन के रक्षक",
+        "category": "आम पात्र",
+        "gender": "male",
+        "size": "giant",
+        "skin": "#7cb342",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "dhoti",
+        "outfitColor": "#ffcf1f",
+        "jewelry": "heavy",
+        "holdLeft": "kalash",
+        "holdRight": "gada",
+        "aura": "none"
+      }
+    },
+    "yamdoot": {
+      "kind": "custom",
+      "def": {
+        "name": "यमदूत",
+        "desc": "यमराज के दूत",
+        "category": "आम पात्र",
+        "gender": "male",
+        "skin": "#263238",
+        "head": "horns",
+        "outfit": "armor",
+        "outfitColor": "#212121",
+        "holdRight": "pasha",
+        "aura": "dark",
+        "mood": "serious"
+      }
+    },
+    "yamraj": {
+      "kind": "custom",
+      "def": {
+        "name": "यमराज",
+        "desc": "मृत्यु और धर्म के देवता, भैंसा वाहन",
+        "category": "देवता",
+        "gender": "male",
+        "skin": "#37474f",
+        "head": "mukut",
+        "headColor": "#b8860b",
+        "beard": "mustache",
+        "outfit": "armor",
+        "outfitColor": "#b71c1c",
+        "holdLeft": "gada",
+        "holdRight": "pasha",
+        "vahana": "buffalo",
+        "aura": "dark",
+        "mood": "serious"
+      }
+    },
+    "yashoda": {
+      "kind": "custom",
+      "def": {
+        "name": "माता यशोदा",
+        "desc": "कृष्ण की पालक माता",
+        "category": "महाभारत",
+        "gender": "female",
+        "skin": "#f1c69a",
+        "head": "hair",
+        "outfit": "saree",
+        "outfitColor": "#ff8f00",
+        "outfitBorder": "#c62828",
+        "holdLeft": "kalash",
+        "holdRight": "bless",
+        "aura": "calm"
+      }
+    },
+    "yudhishthir": {
+      "kind": "custom",
+      "def": {
+        "name": "युधिष्ठिर",
+        "desc": "धर्मराज, ज्येष्ठ पांडव",
+        "category": "महाभारत",
+        "gender": "male",
+        "skin": "#d9a06b",
+        "head": "mukut",
+        "beard": "mustache",
+        "outfit": "dhoti",
+        "outfitColor": "#fafafa",
+        "outfitBorder": "#f6c344",
+        "holdRight": "spear",
+        "aura": "calm"
+      }
+    }
+  },
+  "backgrounds": {}
+}

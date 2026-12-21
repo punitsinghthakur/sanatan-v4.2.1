@@ -1,0 +1,15 @@
+{
+  "name": "अभिमन्यु",
+  "desc": "अर्जुन पुत्र, चक्रव्यूह भेदी",
+  "category": "महाभारत",
+  "gender": "male",
+  "age": "young",
+  "skin": "#f1c69a",
+  "head": "mukut",
+  "outfit": "armor",
+  "outfitColor": "#1565c0",
+  "outfitBorder": "#f6c344",
+  "holdRight": "sword",
+  "aura": "none",
+  "mood": "serious"
+}

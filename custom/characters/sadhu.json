@@ -1,0 +1,19 @@
+{
+  "name": "साधु",
+  "desc": "घूमने वाले संन्यासी",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "age": "old",
+  "skin": "#a86b3c",
+  "head": "jata",
+  "beard": "white",
+  "outfitColor": "#ff8f1f",
+  "extras": [
+    "rudraksha"
+  ],
+  "holdLeft": "danda",
+  "holdRight": "kamandalu",
+  "tilak": "tripundra"
+}

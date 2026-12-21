@@ -1,0 +1,14 @@
+{
+  "name": "बर्बरीक (खाटू श्याम)",
+  "desc": "तीन बाण धारी, शीश दानी",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#3f72cf",
+  "head": "mukut",
+  "outfit": "armor",
+  "outfitColor": "#1a237e",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "bow",
+  "holdRight": "bless",
+  "aura": "divine"
+}

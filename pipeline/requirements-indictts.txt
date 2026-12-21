@@ -1,0 +1,3 @@
+# AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) — Python 3.9–3.11
+TTS==0.22.0
+soundfile

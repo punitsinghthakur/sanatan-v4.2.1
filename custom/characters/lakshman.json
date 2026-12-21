@@ -1,0 +1,15 @@
+{
+  "name": "लक्ष्मण",
+  "desc": "श्री राम के छोटे भाई",
+  "gender": "male",
+  "skin": "#f0c08e",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "outfitBorder": "#2e7d32",
+  "sash": "#2e7d32",
+  "holdLeft": "bow",
+  "holdRight": "none",
+  "aura": "divine",
+  "category": "रामायण"
+}

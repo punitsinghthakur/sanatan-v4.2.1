@@ -1,0 +1,17 @@
+{
+  "name": "नारद मुनि",
+  "desc": "देवर्षि, वीणा लिए, नारायण-नारायण",
+  "gender": "male",
+  "skin": "#f2c9a0",
+  "head": "bun",
+  "hairColor": "#2b2b2b",
+  "beard": "black",
+  "outfit": "robe",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#ff8f1f",
+  "tilak": "u",
+  "holdLeft": "veena",
+  "holdRight": "mala",
+  "aura": "calm",
+  "category": "ऋषि-मुनि"
+}

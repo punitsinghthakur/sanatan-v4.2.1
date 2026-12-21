@@ -1,0 +1,14 @@
+{
+  "name": "माँ ब्रह्मचारिणी",
+  "desc": "नवदुर्गा 2, तपस्विनी",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#ff8f1f",
+  "holdLeft": "kamandalu",
+  "holdRight": "mala",
+  "aura": "divine"
+}

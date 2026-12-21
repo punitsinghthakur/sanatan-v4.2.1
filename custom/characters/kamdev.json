@@ -1,0 +1,16 @@
+{
+  "name": "कामदेव",
+  "desc": "प्रेम के देवता, पुष्प धनुष",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#f1c69a",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#e91e63",
+  "outfitBorder": "#f6c344",
+  "extras": [
+    "garland"
+  ],
+  "holdLeft": "bow",
+  "aura": "divine"
+}

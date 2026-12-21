@@ -1,0 +1,19 @@
+{
+  "name": "पंडित जी",
+  "desc": "पूजा कराने वाले पुरोहित",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "outfit": "dhoti",
+  "aura": "calm",
+  "skin": "#d9a06b",
+  "head": "bald",
+  "extras": [
+    "janeu",
+    "shikha"
+  ],
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#ff8f1f",
+  "holdLeft": "book",
+  "holdRight": "diya",
+  "tilak": "u"
+}

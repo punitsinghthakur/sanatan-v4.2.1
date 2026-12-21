@@ -1,0 +1,14 @@
+{
+  "name": "रानी",
+  "desc": "कोई भी रानी",
+  "category": "आम पात्र",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "tiara",
+  "outfit": "saree",
+  "outfitColor": "#880e4f",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdRight": "none",
+  "aura": "none"
+}

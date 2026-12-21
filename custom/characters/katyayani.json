@@ -1,0 +1,18 @@
+{
+  "name": "माँ कात्यायनी",
+  "desc": "नवदुर्गा 6, खड्ग, सिंह वाहन",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "arms": 4,
+  "outfit": "saree",
+  "outfitColor": "#c62828",
+  "outfitBorder": "#f6c344",
+  "holdUpperLeft": "sword",
+  "holdUpperRight": "lotus",
+  "holdLeft": "none",
+  "holdRight": "bless",
+  "vahana": "lion",
+  "aura": "divine"
+}

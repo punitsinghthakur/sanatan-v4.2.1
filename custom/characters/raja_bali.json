@@ -1,0 +1,15 @@
+{
+  "name": "राजा बलि (महाबली)",
+  "desc": "दानवीर असुर राजा",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "outfitBorder": "#c62828",
+  "jewelry": "heavy",
+  "holdRight": "kamandalu",
+  "aura": "calm"
+}

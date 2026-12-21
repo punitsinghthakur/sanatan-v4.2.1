@@ -1,0 +1,16 @@
+{
+  "name": "महिषासुर",
+  "desc": "भैंसे का रूप धरने वाला असुर",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#424242",
+  "head": "horns",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#212121",
+  "holdRight": "sword",
+  "vahana": "buffalo",
+  "aura": "dark",
+  "mood": "angry"
+}

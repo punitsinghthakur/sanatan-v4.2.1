@@ -1,0 +1,15 @@
+{
+  "name": "नंद बाबा",
+  "desc": "गोकुल के मुखिया",
+  "category": "महाभारत",
+  "gender": "male",
+  "age": "old",
+  "skin": "#d9a06b",
+  "head": "turban",
+  "headColor": "#ff8f00",
+  "beard": "white",
+  "outfit": "kurta",
+  "outfitColor": "#fafafa",
+  "holdRight": "danda",
+  "aura": "calm"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "शुक्राचार्य",
+  "desc": "असुरों के गुरु",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "age": "old",
+  "skin": "#f5e6d3",
+  "head": "bun",
+  "beard": "long_white",
+  "outfit": "robe",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#7b1fa2",
+  "holdLeft": "book",
+  "holdRight": "kamandalu",
+  "aura": "calm"
+}

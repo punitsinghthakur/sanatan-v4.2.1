@@ -1,0 +1,185 @@
+# ============================================================
+#  फ़ोन से वीडियो बनाना:
+#  stories/ फ़ोल्डर में नई फ़ाइल डालते ही यह अपने आप चलता है,
+#  आवाज़ बनाता है, 1080×1920 वीडियो रेंडर करता है और
+#  "Releases" में MP4 डाल देता है (फ़ोन पर सीधे डाउनलोड)।
+#
+#  हाथ से चलाना: Actions → "Make video" → Run workflow → फ़ाइल का रास्ता
+# ============================================================
+name: Make video
+
+on:
+  push:
+    paths:
+      - 'stories/**'
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'कौन सी फ़ाइल (जैसे stories/ganesh.json)'
+        required: true
+      voice:
+        description: 'आवाज़'
+        type: choice
+        options: [edge, parler, piper, indicf5, indictts, none]
+        default: edge
+      watermark:
+        description: 'वॉटरमार्क (खाली = channel.config.json वाला, off = बंद)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-video-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # Python 3.11 पक्का करो — GitHub की नई मशीन में 3.14 है, जिस पर Parler के
+      # पैकेज (tokenizers) नहीं बनते। 3.11 पर सब तैयार wheels मिलते हैं।
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Chrome के लिए ज़रूरी लाइब्रेरी
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libdbus-1-dev libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+
+      - name: npm install
+        run: npm ci
+
+      - name: आवाज़ के लिए Python edge-tts
+        run: python3 -m pip install --upgrade edge-tts
+
+      # ---- लोकल आवाज़ें (सिर्फ़ voice = parler / piper / indicf5 / indictts चुनने पर) ----
+      - name: लोकल मॉडल cache
+        if: contains(fromJSON('["parler","piper","indicf5","indictts"]'), github.event.inputs.voice || vars.VOICE_ENGINE)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/sanatan-voices
+            ~/.local/share/tts
+          key: local-voice-${{ github.event.inputs.voice || vars.VOICE_ENGINE }}-v1
+      - name: लोकल आवाज़ इंस्टॉल
+        if: contains(fromJSON('["parler","piper","indicf5","indictts"]'), github.event.inputs.voice || vars.VOICE_ENGINE)
+        # इंस्टॉल फ़ेल हो तब भी पूरा काम न रुके — वीडियो Edge आवाज़ से बन जाएगा
+        continue-on-error: true
+        env:
+          ENGINE: ${{ github.event.inputs.voice || vars.VOICE_ENGINE }}
+        run: |
+          # GitHub मशीन पर जगह बनाओ
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+          python3 -m pip install --upgrade pip
+          if [ "$ENGINE" != "piper" ]; then
+            python3 -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          fi
+          python3 -m pip install -r pipeline/requirements-$ENGINE.txt
+
+      - name: Remotion का Chrome
+        run: npx remotion browser ensure
+
+      - name: कौन सी कहानियाँ बनानी हैं
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "${{ github.event.inputs.story }}" > stories.txt
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+              # पहली बार push: stories/ की सारी फ़ाइलें
+              git ls-files 'stories/*' > stories.txt
+            else
+              git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- 'stories/' > stories.txt
+            fi
+          fi
+          grep -E '\.(json|txt|md)$' stories.txt > list.txt || true
+          echo "कहानियाँ:"; cat list.txt
+          echo "count=$(wc -l < list.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: वीडियो बनाओ
+        if: steps.pick.outputs.count != '0'
+        env:
+          RENDER_CONCURRENCY: 4
+          VOICE: ${{ github.event.inputs.voice || vars.VOICE_ENGINE || 'edge' }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          WM: ${{ github.event.inputs.watermark }}
+        run: |
+          : > notes.md
+          WMARGS=()
+          [ -n "$WM" ] && WMARGS=(--watermark "$WM")
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            echo "::group::$f"
+            if [[ " parler piper indicf5 indictts " == *" $VOICE "* ]]; then
+              if node pipeline/make-video.mjs "$f" "${WMARGS[@]}" --voice "$VOICE" 2>&1 | tee local.log; [ ${PIPESTATUS[0]} -eq 0 ]; then
+                echo "- ✅ $f (लोकल आवाज़: $VOICE)" >> notes.md
+              else
+                PERR=$(grep -E "Error|error|NO_PARLER|NO_ENGINE|नहीं" local.log | tail -3 | tr '\n' ' ' | cut -c1-500)
+                echo "::warning::$VOICE नहीं चला: $PERR"
+                node pipeline/make-video.mjs "$f" "${WMARGS[@]}" && echo "- ⚠️ $f ($VOICE नहीं चला, Edge आवाज़ से बना) — कारण: $PERR" >> notes.md || echo "- ❌ $f" >> notes.md
+              fi
+            elif [ "$VOICE" = "none" ]; then
+              node pipeline/make-video.mjs "$f" "${WMARGS[@]}" --no-voice && echo "- ✅ $f (बिना आवाज़)" >> notes.md || echo "- ❌ $f" >> notes.md
+            elif node pipeline/make-video.mjs "$f" "${WMARGS[@]}" 2>&1 | tee run.log; [ ${PIPESTATUS[0]} -eq 0 ]; then
+              echo "- ✅ $f" >> notes.md
+            else
+              ERR=$(grep -m1 "आवाज़ नहीं बन पाई" run.log | cut -c1-400)
+              echo "::warning::$f — आवाज़ के साथ नहीं बना: $ERR"
+              node pipeline/make-video.mjs "$f" "${WMARGS[@]}" --no-voice && echo "- ⚠️ $f (आवाज़ नहीं बन पाई, बिना आवाज़ के बना — थोड़ी देर बाद Run workflow से दोबारा चलाएँ) — कारण: $ERR" >> notes.md || echo "- ❌ $f (नहीं बना, Actions का log देखें)" >> notes.md
+            fi
+            echo "::endgroup::"
+          done < list.txt
+          cat notes.md
+          ls -la out || true
+
+      - name: Release में डालो (फ़ोन से डाउनलोड के लिए)
+        if: steps.pick.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          files=(out/*.mp4 out/*.script.json)
+          if [ ${#files[@]} -eq 0 ]; then echo "कोई वीडियो नहीं बना"; exit 1; fi
+          TAG="video-$(date -u +%Y%m%d-%H%M%S)-${{ github.run_number }}"
+          NAMES=$(ls out/*.mp4 | xargs -n1 basename | sed 's/\.mp4$//' | paste -sd ', ' -)
+          if [ -f out/new-characters.txt ]; then
+            echo "" >> notes.md
+            echo "🆕 नए पात्र लाइब्रेरी में जुड़े: $(sort -u out/new-characters.txt | paste -sd ', ' -)" >> notes.md
+          fi
+          gh release create "$TAG" "${files[@]}" --title "🎬 $NAMES" --notes-file notes.md
+
+      - name: नए पात्र repo में सेव करो (अगली बार Gemini की सूची में रहें)
+        if: steps.pick.outputs.count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add custom/characters PROMPT_FOR_GEMINI.md docs/prompts/01_PROMPT_FOR_GEMINI.md src/generated/assets.json
+          if git diff --cached --quiet; then echo "कोई नया पात्र नहीं"; exit 0; fi
+          git commit -m "नए पात्र जोड़े: $(sort -u out/new-characters.txt 2>/dev/null | paste -sd ', ' -)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Artifact (backup)
+        if: always() && steps.pick.outputs.count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_number }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 7

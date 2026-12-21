@@ -1,0 +1,15 @@
+{
+  "name": "स्वामी विवेकानंद",
+  "desc": "भगवा पगड़ी, वेदांत प्रचारक",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "skin": "#d9a06b",
+  "head": "turban",
+  "headColor": "#ff8f1f",
+  "outfitColor": "#ff8f1f",
+  "holdLeft": "none",
+  "holdRight": "none",
+  "tilak": "none"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "द्रोणाचार्य",
+  "desc": "कौरव-पांडवों के गुरु",
+  "category": "महाभारत",
+  "gender": "male",
+  "age": "old",
+  "skin": "#d9a06b",
+  "head": "bun",
+  "beard": "white",
+  "outfit": "armor",
+  "outfitColor": "#ff8f1f",
+  "extras": [
+    "janeu"
+  ],
+  "holdLeft": "bow",
+  "aura": "calm"
+}

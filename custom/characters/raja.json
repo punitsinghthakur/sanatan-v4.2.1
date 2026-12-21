@@ -1,0 +1,15 @@
+{
+  "name": "राजा",
+  "desc": "कोई भी राजा",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "robe",
+  "outfitColor": "#7b1fa2",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdRight": "sword",
+  "aura": "none"
+}

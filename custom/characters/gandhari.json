@@ -1,0 +1,16 @@
+{
+  "name": "गांधारी",
+  "desc": "आँखों पर पट्टी बाँधे रानी",
+  "category": "महाभारत",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "tiara",
+  "extras": [
+    "blindfold"
+  ],
+  "outfit": "saree",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#795548",
+  "holdRight": "none",
+  "aura": "calm"
+}

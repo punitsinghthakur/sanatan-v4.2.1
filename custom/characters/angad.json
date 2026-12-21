@@ -1,0 +1,16 @@
+{
+  "name": "अंगद",
+  "desc": "बाली के पुत्र",
+  "category": "रामायण",
+  "gender": "male",
+  "face": "monkey",
+  "extras": [
+    "tail"
+  ],
+  "skin": "#c47a3a",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#ff8f1f",
+  "holdRight": "gada",
+  "aura": "none"
+}

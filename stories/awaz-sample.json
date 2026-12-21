@@ -1,0 +1,12 @@
+{
+  "meta": {"title": "आवाज़ का नमूना"},
+  "scenes": [
+    {
+      "type": "single_character",
+      "background": "temple",
+      "character": {"id": "rishi", "mood": "calm"},
+      "nameplate": "कथावाचक",
+      "narration": "बहुत समय पहले की बात है। हिमालय की गोद में एक छोटा सा आश्रम था, जहाँ एक तपस्वी ऋषि रहते थे।"
+    }
+  ]
+}

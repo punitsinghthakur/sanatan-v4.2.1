@@ -1,0 +1,17 @@
+{
+  "name": "कुंभकर्ण",
+  "desc": "रावण का विशाल भाई, छह महीने सोने वाला",
+  "category": "रामायण",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#5d4037",
+  "head": "mukut",
+  "headColor": "#b8860b",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#4e342e",
+  "jewelry": "heavy",
+  "holdRight": "gada",
+  "aura": "dark",
+  "mood": "angry"
+}
