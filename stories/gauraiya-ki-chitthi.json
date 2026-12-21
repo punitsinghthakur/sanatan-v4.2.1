@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "गौरैया ले गई भगवान की चिट्ठी",
+    "description": "सनातन सार के लिए एक मौलिक कल्पित कथा।"
+  },
+  "settings": {
+    "narrator": "male",
+    "subtitles": true,
+    "lineGap": 0.24,
+    "sceneGap": 0.18,
+    "keywords": ["गौरैया", "चिट्ठी", "अम्मा", "आँगन", "जवाब"]
+  },
+  "bgm": {"src": "audio/bgm/tanpura_drone.mp3", "volume": 0.32, "duckTo": 0.09},
+  "scenes": [
+    {
+      "type": "hook",
+      "background": "temple",
+      "character": {"id": "sparrow"},
+      "text": ["भगवान की चिट्ठी", "ले उड़ी गौरैया!"],
+      "highlight": "गौरैया",
+      "narration": "अम्मा की चिट्ठी भगवान तक पहुँचने से पहले ही एक गौरैया ले उड़ी!",
+      "sfx": [{"id": "whoosh", "at": 0.18, "volume": 0.32}]
+    },
+    {
+      "type": "single_character",
+      "background": "angan",
+      "camera": "slowZoomOut",
+      "transition": "smoke_fade",
+      "character": {"id": "vriddha", "mood": "serious"},
+      "nameplate": "गौरी अम्मा",
+      "caption": ["उसी सुबह"],
+      "narration": "गौरी अम्मा के आँगन में कभी मोहल्ले भर के बच्चे कहानी सुनने आते थे। अब सब बड़े होकर शहर जा चुके थे।"
+    },
+    {
+      "type": "dialogue",
+      "background": "mandir_andar",
+      "transition": "light_wipe",
+      "left": {"id": "vriddha", "label": "गौरी अम्मा"},
+      "right": {"id": "pujari", "label": "पुजारी जी"},
+      "lines": [
+        {"speaker": "left", "text": "पंडित जी, कान्हा को ये चिट्ठी पढ़कर सुना देना।"},
+        {"speaker": "right", "text": "अम्मा, बस एक ही लाइन?"}
+      ],
+      "sfx": [{"id": "temple_bell", "at": 0, "volume": 0.24}]
+    },
+    {
+      "type": "title",
+      "background": "puja_ghar",
+      "transition": "cut",
+      "title": ["कान्हा, मेरे आँगन में", "फिर से शोर कर दो।"],
+      "subtitle": "गौरी अम्मा की चिट्ठी",
+      "character": {"id": "bal_krishna"},
+      "voiceProfile": "female",
+      "subtitles": false,
+      "narration": "कान्हा, मेरे आँगन में फिर से शोर कर दो।"
+    },
+    {
+      "type": "single_character",
+      "background": "aakash",
+      "camera": "panRight",
+      "transition": "cut",
+      "character": {"id": "sparrow"},
+      "nameplate": "गौरैया",
+      "narration": "तभी हवा चली। पर्ची सीढ़ियों पर गिरी। एक गौरैया उसे चोंच में दबाकर सीधे अम्मा के घर की ओर उड़ गई।"
+    },
+    {
+      "type": "dialogue",
+      "background": "ghar_dwar",
+      "left": {"id": "balika", "label": "चुटकी"},
+      "right": {"id": "vriddha", "label": "गौरी अम्मा"},
+      "lines": [
+        {"speaker": "left", "text": "अम्मा, वो देखो! रोशनदान में आपकी चिट्ठी है।"},
+        {"speaker": "right", "text": "अरे, ये तो इसका घोंसला है!"},
+        {"speaker": "left", "text": "मैं निकाल दूँ?"},
+        {"speaker": "right", "text": "रहने दे बिटिया। मेरी चिट्ठी से इसका घर बन रहा है।"}
+      ]
+    },
+    {
+      "type": "single_character",
+      "background": "angan",
+      "transition": "golden_flash",
+      "camera": "slowZoomIn",
+      "character": {"id": "sparrow"},
+      "nameplate": "कुछ दिन बाद",
+      "narration": "एक सुबह अम्मा की नींद खुली, तो रोशनदान से चीं चीं की आवाज़ आ रही थी। घोंसले में तीन नन्हे बच्चे थे।"
+    },
+    {
+      "type": "dialogue",
+      "background": "angan",
+      "transition": "cut",
+      "left": {"id": "balika", "label": "चुटकी"},
+      "right": {"id": "vriddha", "label": "गौरी अम्मा"},
+      "lines": [
+        {"speaker": "left", "text": "अम्मा, इन्हें भी कहानी सुनाओगी?"},
+        {"speaker": "right", "text": "हाँ, पर ये तीनों तो बीच में बोलेंगे।"},
+        {"speaker": "left", "text": "तो मैं भी बोलूँगी!"},
+        {"speaker": "right", "text": "अरे, तू ही तो चौथी है!", "mood": "blessing"}
+      ]
+    },
+    {
+      "type": "single_character",
+      "background": "puja_ghar",
+      "transition": "smoke_fade",
+      "character": {"id": "vriddha", "mood": "calm", "speaking": true},
+      "nameplate": "गौरी अम्मा",
+      "voiceProfile": "female",
+      "narration": "कान्हा, तेरी डाक भी निराली है। चिट्ठी मेरी छत पर रखी, और जवाब मेरे आँगन में भेज दिया।",
+      "sfx": [{"id": "temple_bell", "at": 0.12, "volume": 0.2}]
+    },
+    {
+      "type": "outro_cta",
+      "background": "gaon",
+      "character": {"id": "sparrow"},
+      "cta": "आप किससे कहानी सुनते थे?",
+      "narration": "बचपन में आपको कहानी कौन सुनाता था?"
+    }
+  ]
+}
