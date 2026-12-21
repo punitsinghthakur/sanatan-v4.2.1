@@ -53,7 +53,7 @@ export function plan(script, engine, genderOf, root) {
     }
     if (!['male','female'].includes(p.gender)) throw Error(name+' invalid gender');
     const opts = options(engine,p,root);
-    const key = hash(JSON.stringify([2,engine,text,config,opts]));
+    const key = hash(JSON.stringify([engine === 'indictts' ? 3 : 2,engine,text,config,opts]));
     jobs.push({target,name,text,opts,key});
   }
   script.scenes.forEach((scene,i)=>{

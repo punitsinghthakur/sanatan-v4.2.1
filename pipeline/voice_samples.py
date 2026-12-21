@@ -6,6 +6,7 @@ GitHub पर "Voice samples" workflow इसे चलाता है; PC प�
 जो इंजन इंस्टॉल नहीं है या फ़ेल हो, वह छोड़ दिया जाता है और README.txt में कारण लिखा जाता है।
 """
 import asyncio
+import array
 import os
 import subprocess
 import sys
@@ -27,20 +28,27 @@ report = []
 
 def to_mp3(wav, name):
     mp3 = os.path.join(OUT, name + ".mp3")
-    try:
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-b:a", "128k", mp3], check=True)
-        os.remove(wav)
-        return mp3
-    except Exception:
-        return wav
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-b:a", "128k", mp3], check=True)
+    os.remove(wav)
+    return mp3
 
 
 def ok(name, t0):
+    path = os.path.join(OUT, name + ".mp3")
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-xerror", "-i", path, "-ac", "1",
+                                   "-ar", "16000", "-f", "s16le", "-"])
+    samples = array.array("h", raw)
+    if len(samples) < 1600 or max(map(abs, samples)) < 32:
+        raise ValueError("Empty, silent or truncated audio")
     report.append(f"✅ {name}  ({time.time() - t0:.0f} सेकंड में बना)")
     print(report[-1], flush=True)
 
 
 def fail(name, e):
+    for ext in (".mp3", ".wav"):
+        path = os.path.join(OUT, name + ext)
+        if os.path.isfile(path):
+            os.remove(path)
     report.append(f"❌ {name} — {str(e).splitlines()[0][:300] if str(e) else type(e).__name__}")
     print(report[-1], flush=True)
     traceback.print_exc()
@@ -174,3 +182,7 @@ with open(rp, "a", encoding="utf-8") as f:
         f.write("सबमें एक ही लाइन:\n" + TEXT + "\n\n")
     f.write("\n".join(report) + "\n")
 print("\n".join(report))
+
+expected = {"edge": 2, "parler": len(PARLER), "piper": 3, "indicf5": 2, "indictts": 2}
+if not ONLY or not ONLY.issubset(expected) or sum(x.startswith("✅") for x in report) != sum(expected.get(e, 0) for e in ONLY):
+    sys.exit(1)

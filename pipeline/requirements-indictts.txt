@@ -1,3 +1,5 @@
-# AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) — Python 3.9–3.11
+-r requirements-speech.txt
 TTS==0.22.0
-soundfile
+spacy==3.7.5
+pandas==1.5.3
+scipy==1.13.1

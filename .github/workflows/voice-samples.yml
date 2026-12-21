@@ -28,57 +28,57 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
-      - name: जगह बनाओ
+      - name: Audio tools
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
-          df -h / | tail -1
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
 
-      - name: मॉडल cache
-        uses: actions/cache@v4
+      - name: Cache public Hindi checkpoint
+        uses: actions/cache@v5
         with:
-          path: |
-            ~/.cache/huggingface
-            ~/.cache/sanatan-voices
-            ~/.local/share/tts
-          key: voice-samples-v2
+          path: ~/.cache/sanatan-voices/indictts
+          key: indictts-hi-97837585b45e-v422
 
-      - name: नमूने बनाओ (हर इंजन अलग environment में)
+      - name: Generate and verify all requested voices
+        id: generate
         env:
-          SAMPLE_TEXT: ${{ github.event.inputs.text }}
-          ENGINES: ${{ github.event.inputs.engines }}
+          SAMPLE_TEXT: ${{ inputs.text }}
+          ENGINES: ${{ inputs.engines }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: |
-          [ -z "$SAMPLE_TEXT" ] && unset SAMPLE_TEXT
-          [ -z "$ENGINES" ] && ENGINES="edge,parler,piper,indicf5,indictts"
-          mkdir -p out/voice-samples
-          for E in $(echo "$ENGINES" | tr ',' ' '); do
-            echo "::group::$E"
-            python -m venv "/tmp/venv-$E"
-            P="/tmp/venv-$E/bin/python"
-            $P -m pip install -q --upgrade pip
-            $P -m pip install -q edge-tts soundfile huggingface_hub
-            case "$E" in
-              parler)   $P -m pip install torch --index-url https://download.pytorch.org/whl/cpu && $P -m pip install -r pipeline/requirements-parler.txt ;;
-              piper)    $P -m pip install -r pipeline/requirements-piper.txt ;;
-              indicf5)  $P -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu && $P -m pip install -r pipeline/requirements-indicf5.txt ;;
-              indictts) $P -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu && $P -m pip install -r pipeline/requirements-indictts.txt ;;
-            esac || echo "❌ $E (पूरा इंजन) — पैकेज इंस्टॉल नहीं हुए, log देखें" >> out/voice-samples/README.txt
-            ONLY="$E" $P pipeline/voice_samples.py out/voice-samples || true
-            rm -rf "/tmp/venv-$E"
-            echo "::endgroup::"
-          done
-          ls -la out/voice-samples
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: bash pipeline/sample-run.sh
 
-      - name: Release में डालो
-        if: always()
+      - name: Keep samples and failure report
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            out/voice-samples/*.mp3
+            out/voice-samples/README.txt
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Release available MP3 files
+        if: always() && !cancelled()
         env:
           GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.generate.outcome }}
         run: |
-          TAG="voice-samples-${{ github.run_number }}"
-          gh release create "$TAG" out/voice-samples/* --title "🎙️ आवाज़ों के नमूने #${{ github.run_number }}" --notes-file out/voice-samples/README.txt
+          shopt -s nullglob
+          files=(out/voice-samples/*.mp3)
+          if (( ${#files[@]} == 0 )); then echo 'No MP3 files. Check job summary.'; exit 1; fi
+          tag="voice-samples-${{ github.run_number }}"
+          if (( GITHUB_RUN_ATTEMPT > 1 )); then tag="$tag-attempt-$GITHUB_RUN_ATTEMPT"; fi
+          title="🎙️ आवाज़ों के नमूने #${{ github.run_number }}"
+          if [[ "$RESULT" != success ]]; then title="$title (अधूरा)"; fi
+          gh release create "$tag" "${files[@]}" out/voice-samples/README.txt --target "$GITHUB_SHA" --title "$title" --notes-file out/voice-samples/README.txt

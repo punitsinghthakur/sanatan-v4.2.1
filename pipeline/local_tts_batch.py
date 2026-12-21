@@ -147,12 +147,22 @@ def indictts_files():
     import zipfile
 
     base = os.path.join(CACHE, "indictts")
-    if not glob.glob(os.path.join(base, "**", "fastpitch", "best_model.pth"), recursive=True):
+    if not all(glob.glob(os.path.join(base, "**", component, "best_model.pth"), recursive=True)
+               for component in ("fastpitch", "hifigan")):
         os.makedirs(base, exist_ok=True)
         z = os.path.join(base, "hi.zip")
         log("Indic-TTS हिंदी मॉडल डाउनलोड हो रहा है...")
         urllib.request.urlretrieve(INDICTTS_URL, z)
-        zipfile.ZipFile(z).extractall(base)
+        if not os.getenv("INDICTTS_URL"):
+            import hashlib
+            with open(z, "rb") as stream:
+                digest = hashlib.sha256()
+                for chunk in iter(lambda: stream.read(1024*1024), b""):
+                    digest.update(chunk)
+            if digest.hexdigest() != "97837585b45ebe9454845fe98004a01f8311692016ec5b14bfbc046bda6b1203":
+                raise ValueError("Unexpected Indic-TTS hi.zip content, check the upstream release")
+        with zipfile.ZipFile(z) as archive:
+            archive.extractall(base)
         os.remove(z)
     fp = glob.glob(os.path.join(base, "**", "fastpitch", "best_model.pth"), recursive=True)[0]
     hg = glob.glob(os.path.join(base, "**", "hifigan", "best_model.pth"), recursive=True)[0]
@@ -195,7 +205,8 @@ def run_indictts(jobs):
 
     for i, j in enumerate(jobs, 1):
         t = time.time()
-        wav = syn.tts(j["text"], speaker_name=j.get("speaker") or pick(j.get("gender", "male")))
+        speech_text = j["text"].replace("॥", ".").replace("।", ".")
+        wav = syn.tts(speech_text, speaker_name=j.get("speaker") or pick(j.get("gender", "male")))
         syn.save_wav(wav, j["out"])
         log(f"[{i}/{len(jobs)}] {os.path.basename(j['out'])} ({time.time() - t:.0f}s)")
 
