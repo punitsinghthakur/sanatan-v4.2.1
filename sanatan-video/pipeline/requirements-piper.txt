@@ -1,0 +1,4 @@
+# Piper (तेज़, हल्की लोकल हिंदी आवाज़) — pip install -r pipeline/requirements-piper.txt
+piper-tts
+huggingface_hub
+soundfile

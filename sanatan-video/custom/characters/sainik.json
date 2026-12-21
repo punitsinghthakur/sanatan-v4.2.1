@@ -1,0 +1,14 @@
+{
+  "name": "सैनिक",
+  "desc": "सिपाही, भाला लिए",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#a86b3c",
+  "head": "turban",
+  "headColor": "#b71c1c",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#795548",
+  "holdRight": "spear",
+  "aura": "none"
+}

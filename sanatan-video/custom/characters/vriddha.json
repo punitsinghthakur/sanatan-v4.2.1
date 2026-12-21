@@ -1,0 +1,15 @@
+{
+  "name": "वृद्ध स्त्री",
+  "desc": "बूढ़ी अम्मा",
+  "category": "आम पात्र",
+  "gender": "female",
+  "age": "old",
+  "skin": "#d9a06b",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#8d6e63",
+  "jewelry": "none",
+  "holdRight": "danda",
+  "aura": "none"
+}

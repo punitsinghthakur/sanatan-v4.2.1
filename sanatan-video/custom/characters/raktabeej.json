@@ -1,0 +1,14 @@
+{
+  "name": "रक्तबीज",
+  "desc": "हर बूँद से नया असुर",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "skin": "#8e2a2a",
+  "head": "horns",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#3e2723",
+  "holdRight": "sword",
+  "aura": "dark",
+  "mood": "angry"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "विश्वामित्र",
+  "desc": "राजर्षि से ब्रह्मर्षि, राम के गुरु",
+  "category": "ऋषि-मुनि",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "age": "old",
+  "skin": "#d9a06b",
+  "head": "jata",
+  "beard": "long_white",
+  "outfitColor": "#ff8f1f",
+  "extras": [
+    "rudraksha"
+  ],
+  "holdLeft": "kamandalu",
+  "holdRight": "bless",
+  "tilak": "tripundra"
+}

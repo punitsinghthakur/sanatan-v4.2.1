@@ -1,0 +1,17 @@
+{
+  "name": "हिरण्यकशिपु",
+  "desc": "असुरराज, प्रह्लाद का पिता",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#6d4c41",
+  "head": "mukut",
+  "headColor": "#b8860b",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#4a148c",
+  "jewelry": "heavy",
+  "holdRight": "sword",
+  "aura": "dark",
+  "mood": "angry"
+}

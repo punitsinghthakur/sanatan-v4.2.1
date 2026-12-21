@@ -1,0 +1,17 @@
+{
+  "name": "चंद्र देव",
+  "desc": "चंद्रमा के देवता",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#eceff1",
+  "head": "mukut",
+  "extras": [
+    "moon"
+  ],
+  "outfit": "dhoti",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#90caf9",
+  "holdLeft": "lotus",
+  "holdRight": "bless",
+  "aura": "divine"
+}

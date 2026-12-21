@@ -1,0 +1,15 @@
+{
+  "name": "हिरण्याक्ष",
+  "desc": "पृथ्वी को छिपाने वाला असुर",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#4e342e",
+  "head": "horns",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#311b92",
+  "holdRight": "gada",
+  "aura": "dark",
+  "mood": "angry"
+}

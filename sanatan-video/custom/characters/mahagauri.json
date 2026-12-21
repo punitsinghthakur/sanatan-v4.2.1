@@ -1,0 +1,15 @@
+{
+  "name": "माँ महागौरी",
+  "desc": "नवदुर्गा 8, श्वेत वस्त्र, नंदी",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#fdf3e7",
+  "head": "mukut",
+  "outfit": "saree",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "damaru",
+  "holdRight": "trishul",
+  "vahana": "nandi",
+  "aura": "divine"
+}

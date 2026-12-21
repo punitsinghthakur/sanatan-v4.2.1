@@ -1,0 +1,15 @@
+{
+  "name": "वृद्ध पुरुष",
+  "desc": "बूढ़े बाबा",
+  "category": "आम पात्र",
+  "gender": "male",
+  "age": "old",
+  "skin": "#d9a06b",
+  "head": "turban",
+  "headColor": "#fafafa",
+  "beard": "white",
+  "outfit": "kurta",
+  "outfitColor": "#fafafa",
+  "holdRight": "danda",
+  "aura": "none"
+}

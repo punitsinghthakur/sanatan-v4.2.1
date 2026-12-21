@@ -1,0 +1,13 @@
+{
+  "name": "यमदूत",
+  "desc": "यमराज के दूत",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#263238",
+  "head": "horns",
+  "outfit": "armor",
+  "outfitColor": "#212121",
+  "holdRight": "pasha",
+  "aura": "dark",
+  "mood": "serious"
+}

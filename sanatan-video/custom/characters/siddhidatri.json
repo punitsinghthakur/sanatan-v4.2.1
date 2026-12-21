@@ -1,0 +1,17 @@
+{
+  "name": "माँ सिद्धिदात्री",
+  "desc": "नवदुर्गा 9, कमल पर विराजमान",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "arms": 4,
+  "outfit": "saree",
+  "outfitColor": "#c62828",
+  "outfitBorder": "#f6c344",
+  "holdUpperLeft": "shankh",
+  "holdUpperRight": "chakra",
+  "holdLeft": "lotus",
+  "holdRight": "gada",
+  "aura": "divine"
+}

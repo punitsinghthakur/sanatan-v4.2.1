@@ -1,0 +1,15 @@
+{
+  "name": "भीष्म पितामह",
+  "desc": "गंगा पुत्र, अटल प्रतिज्ञा",
+  "category": "महाभारत",
+  "gender": "male",
+  "age": "old",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "beard": "long_white",
+  "outfit": "armor",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "bow",
+  "aura": "calm"
+}

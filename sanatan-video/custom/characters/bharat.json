@@ -1,0 +1,15 @@
+{
+  "name": "भरत",
+  "desc": "श्री राम के भाई, खड़ाऊँ के सेवक",
+  "category": "रामायण",
+  "gender": "male",
+  "skin": "#5b86c9",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "outfitBorder": "#2e7d32",
+  "sash": "#ff8f1f",
+  "holdLeft": "bow",
+  "holdRight": "bless",
+  "aura": "calm"
+}

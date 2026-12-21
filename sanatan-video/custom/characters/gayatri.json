@@ -1,0 +1,16 @@
+{
+  "name": "माँ गायत्री",
+  "desc": "वेदमाता, हंस वाहन",
+  "category": "देवी",
+  "gender": "female",
+  "heads": 3,
+  "skin": "#f2c185",
+  "head": "mukut",
+  "outfit": "saree",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "book",
+  "holdRight": "bless",
+  "vahana": "swan",
+  "aura": "divine"
+}

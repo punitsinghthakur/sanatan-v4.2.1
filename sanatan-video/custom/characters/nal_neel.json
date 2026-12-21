@@ -1,0 +1,16 @@
+{
+  "name": "नल-नील",
+  "desc": "सेतु बनाने वाले वानर",
+  "category": "रामायण",
+  "gender": "male",
+  "face": "monkey",
+  "extras": [
+    "tail"
+  ],
+  "skin": "#b0703a",
+  "head": "hair",
+  "outfit": "dhoti",
+  "outfitColor": "#795548",
+  "holdRight": "axe",
+  "aura": "none"
+}

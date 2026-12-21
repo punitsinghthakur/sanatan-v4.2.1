@@ -1,0 +1,15 @@
+{
+  "name": "जाम्बवान",
+  "desc": "वृद्ध रीछराज",
+  "category": "रामायण",
+  "gender": "male",
+  "age": "old",
+  "face": "bear",
+  "skin": "#4e342e",
+  "head": "hair",
+  "hairColor": "#3e2723",
+  "outfit": "dhoti",
+  "outfitColor": "#8d6e63",
+  "holdRight": "gada",
+  "aura": "calm"
+}

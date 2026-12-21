@@ -1,0 +1,14 @@
+{
+  "name": "तुलसी माता",
+  "desc": "पवित्र तुलसी देवी",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "tiara",
+  "outfit": "saree",
+  "outfitColor": "#43a047",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "lotus",
+  "holdRight": "bless",
+  "aura": "divine"
+}

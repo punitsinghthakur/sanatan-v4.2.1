@@ -1,0 +1,14 @@
+{
+  "name": "दुःशासन",
+  "desc": "दुर्योधन का भाई",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#a86b3c",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#4e342e",
+  "holdRight": "sword",
+  "aura": "dark",
+  "mood": "angry"
+}

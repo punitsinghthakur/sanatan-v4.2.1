@@ -1,0 +1,11 @@
+{
+  "meta": {"title": "v4 डेमो — नए पात्र और बैकग्राउंड"},
+  "scenes": [
+    {"type": "hook", "background": "lanka", "text": ["कुंभकर्ण", "छह महीने क्यों सोता था?"], "highlight": "कुंभकर्ण", "character": {"id": "kumbhkaran"}, "narration": "क्या आप जानते हैं कुंभकर्ण छह महीने क्यों सोता था?"},
+    {"type": "single_character", "background": "indra_sabha", "character": {"id": "indra"}, "narration": "देवराज इंद्र अपने दरबार में विराजमान थे।"},
+    {"type": "dialogue", "background": "narak", "left": {"id": "yamraj"}, "right": {"id": "nachiketa"}, "lines": [{"speaker": "right", "text": "हे यमराज, मृत्यु का रहस्य क्या है?"}, {"speaker": "left", "text": "बालक, तुम्हारी जिज्ञासा प्रशंसनीय है।"}]},
+    {"type": "vs_battle", "background": "himalaya", "left": {"id": "kushmanda"}, "right": {"id": "mahishasur"}, "narration": "माँ और महिषासुर का महायुद्ध।"},
+    {"type": "single_character", "background": "aakash", "character": {"id": "garuda"}, "narration": "आकाश में उड़ते गरुड़ देव।"},
+    {"type": "single_character", "background": "gaon", "character": {"id": "shankaracharya"}, "caption": ["अद्वैत के आचार्य"], "narration": "आदि शंकराचार्य ने पूरे भारत की यात्रा की।"}
+  ]
+}

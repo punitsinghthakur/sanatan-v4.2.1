@@ -1,0 +1,16 @@
+{
+  "name": "धृतराष्ट्र",
+  "desc": "हस्तिनापुर के नेत्रहीन राजा",
+  "category": "महाभारत",
+  "gender": "male",
+  "age": "old",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "beard": "white",
+  "outfit": "robe",
+  "outfitColor": "#795548",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdRight": "none",
+  "aura": "none"
+}

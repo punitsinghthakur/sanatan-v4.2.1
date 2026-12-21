@@ -1,0 +1,15 @@
+{
+  "name": "जरासंध",
+  "desc": "मगध नरेश",
+  "category": "महाभारत",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#a86b3c",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#3e2723",
+  "holdRight": "gada",
+  "aura": "dark",
+  "mood": "angry"
+}

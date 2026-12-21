@@ -1,0 +1,13 @@
+{
+  "name": "राक्षस सैनिक",
+  "desc": "असुर सेना का सिपाही",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "skin": "#4e342e",
+  "head": "horns",
+  "outfit": "armor",
+  "outfitColor": "#3e2723",
+  "holdRight": "spear",
+  "aura": "dark",
+  "mood": "angry"
+}

@@ -1,0 +1,27 @@
+{
+  "_help": "पूरे चैनल की डिफ़ॉल्ट सेटिंग। हर story की JSON में settings / bgm लिखकर इन्हें उस वीडियो के लिए बदला जा सकता है।",
+  "channel": {
+    "name": "सनातन सार",
+    "handle": "@sanatan.saar"
+  },
+  "watermark": {
+    "enabled": true,
+    "text": "सनातन सार",
+    "opacity": 0.55,
+    "size": 24,
+    "speed": 1
+  },
+  "bgm": {
+    "src": "audio/bgm/tanpura_drone.mp3",
+    "volume": 0.5,
+    "duckTo": 0.15
+  },
+  "settings": {
+    "narrator": "male",
+    "voiceProfiles": {},
+    "subtitles": true,
+    "sceneGap": 0.15,
+    "lineGap": 0.2,
+    "debugSafeZone": false
+  }
+}

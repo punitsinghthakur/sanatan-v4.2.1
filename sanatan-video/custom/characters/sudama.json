@@ -1,0 +1,18 @@
+{
+  "name": "सुदामा",
+  "desc": "श्री कृष्ण के निर्धन ब्राह्मण मित्र",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "bald",
+  "extras": [
+    "janeu",
+    "shikha"
+  ],
+  "outfit": "dhoti",
+  "outfitColor": "#eeeeee",
+  "jewelry": "none",
+  "holdRight": "none",
+  "tilak": "u",
+  "aura": "calm"
+}

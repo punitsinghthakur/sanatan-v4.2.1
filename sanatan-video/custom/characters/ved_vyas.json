@@ -1,0 +1,15 @@
+{
+  "name": "वेद व्यास",
+  "desc": "महाभारत और पुराणों के रचयिता",
+  "category": "ऋषि-मुनि",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "age": "old",
+  "skin": "#6d4c41",
+  "head": "jata",
+  "beard": "long_white",
+  "outfitColor": "#ff8f1f",
+  "holdLeft": "book",
+  "holdRight": "bless"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "संत रविदास",
+  "desc": "भक्ति काल के संत",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "age": "old",
+  "skin": "#a86b3c",
+  "head": "turban",
+  "headColor": "#ff8f1f",
+  "beard": "white",
+  "outfitColor": "#ffcc80",
+  "holdLeft": "mala",
+  "holdRight": "bless"
+}

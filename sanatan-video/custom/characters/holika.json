@@ -1,0 +1,15 @@
+{
+  "name": "होलिका",
+  "desc": "हिरण्यकशिपु की बहन",
+  "category": "असुर / राक्षस",
+  "gender": "female",
+  "skin": "#6d4c41",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#bf360c",
+  "outfitBorder": "#212121",
+  "jewelry": "heavy",
+  "holdRight": "none",
+  "aura": "dark",
+  "mood": "angry"
+}

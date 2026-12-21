@@ -1,0 +1,15 @@
+{
+  "name": "किसान",
+  "desc": "गाँव का किसान",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#a86b3c",
+  "head": "turban",
+  "headColor": "#fafafa",
+  "beard": "mustache",
+  "outfit": "dhoti",
+  "outfitColor": "#fafafa",
+  "jewelry": "none",
+  "holdRight": "hal",
+  "aura": "none"
+}

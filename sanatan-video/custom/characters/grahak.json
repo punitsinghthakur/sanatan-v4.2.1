@@ -1,0 +1,13 @@
+{
+  "name": "ग्राहक",
+  "desc": "दुकान पर आया ग्राहक",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#c98b5a",
+  "head": "hair",
+  "outfit": "kurta",
+  "outfitColor": "#42a5f5",
+  "jewelry": "none",
+  "holdRight": "none",
+  "aura": "none"
+}

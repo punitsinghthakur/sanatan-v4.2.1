@@ -1,0 +1,18 @@
+{
+  "name": "बाल कृष्ण",
+  "desc": "नटखट बालक कृष्ण, माखन की मटकी",
+  "category": "अवतार",
+  "gender": "male",
+  "size": "child",
+  "skin": "#3a6fd6",
+  "head": "mukut",
+  "extras": [
+    "peacock_feather"
+  ],
+  "outfit": "dhoti",
+  "outfitColor": "#ffd21f",
+  "outfitBorder": "#e53935",
+  "holdLeft": "kalash",
+  "holdRight": "flute",
+  "aura": "divine"
+}

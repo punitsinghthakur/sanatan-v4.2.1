@@ -1,0 +1,16 @@
+{
+  "name": "जटायु",
+  "desc": "वीर गिद्धराज",
+  "category": "रामायण",
+  "gender": "male",
+  "age": "old",
+  "face": "bird",
+  "extras": [
+    "wings"
+  ],
+  "skin": "#bcaaa4",
+  "head": "bald",
+  "outfit": "dhoti",
+  "outfitColor": "#8d6e63",
+  "aura": "none"
+}

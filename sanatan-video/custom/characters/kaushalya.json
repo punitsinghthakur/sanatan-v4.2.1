@@ -1,0 +1,14 @@
+{
+  "name": "माता कौशल्या",
+  "desc": "श्री राम की माता",
+  "category": "रामायण",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "tiara",
+  "outfit": "saree",
+  "outfitColor": "#ffb300",
+  "outfitBorder": "#c62828",
+  "jewelry": "heavy",
+  "holdRight": "bless",
+  "aura": "calm"
+}

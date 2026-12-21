@@ -1,0 +1,15 @@
+{
+  "name": "कर्ण",
+  "desc": "सूर्य पुत्र, कवच-कुंडल, दानवीर",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "outfit": "armor",
+  "outfitColor": "#ffb300",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdLeft": "bow",
+  "aura": "divine",
+  "mood": "serious"
+}

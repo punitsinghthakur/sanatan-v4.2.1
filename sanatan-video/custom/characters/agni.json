@@ -1,0 +1,19 @@
+{
+  "name": "अग्नि देव",
+  "desc": "अग्नि के देवता, ज्वाला जैसे केश",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#e65100",
+  "head": "bald",
+  "extras": [
+    "flames",
+    "janeu"
+  ],
+  "beard": "black",
+  "outfit": "dhoti",
+  "outfitColor": "#ffd54f",
+  "outfitBorder": "#bf360c",
+  "holdLeft": "spear",
+  "holdRight": "bless",
+  "aura": "divine"
+}

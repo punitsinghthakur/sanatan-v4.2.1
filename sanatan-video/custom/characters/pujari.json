@@ -1,0 +1,20 @@
+{
+  "name": "पुजारी जी",
+  "desc": "मंदिर के पुजारी, आरती का दीया",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "bald",
+  "extras": [
+    "janeu",
+    "shikha"
+  ],
+  "outfit": "dhoti",
+  "outfitColor": "#ff8f1f",
+  "outfitBorder": "#c62828",
+  "jewelry": "none",
+  "holdLeft": "none",
+  "holdRight": "diya",
+  "tilak": "u",
+  "aura": "calm"
+}

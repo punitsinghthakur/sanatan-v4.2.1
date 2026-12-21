@@ -1,0 +1,14 @@
+{
+  "name": "मारीच",
+  "desc": "स्वर्ण मृग बनने वाला राक्षस",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "skin": "#6d4c41",
+  "head": "hair",
+  "beard": "mustache",
+  "outfit": "dhoti",
+  "outfitColor": "#ffb300",
+  "holdRight": "none",
+  "aura": "dark",
+  "mood": "serious"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "मेघनाद (इंद्रजीत)",
+  "desc": "रावण पुत्र, मायावी योद्धा",
+  "category": "रामायण",
+  "gender": "male",
+  "skin": "#6d4c41",
+  "head": "mukut",
+  "headColor": "#b8860b",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#4a148c",
+  "holdLeft": "bow",
+  "holdRight": "sword",
+  "aura": "dark",
+  "mood": "angry"
+}

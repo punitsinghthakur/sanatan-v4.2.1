@@ -1,0 +1,17 @@
+{
+  "name": "वानरराज सुग्रीव",
+  "desc": "किष्किंधा के राजा",
+  "category": "रामायण",
+  "gender": "male",
+  "face": "monkey",
+  "extras": [
+    "tail"
+  ],
+  "skin": "#a1662f",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#c62828",
+  "outfitBorder": "#f6c344",
+  "holdRight": "gada",
+  "aura": "none"
+}

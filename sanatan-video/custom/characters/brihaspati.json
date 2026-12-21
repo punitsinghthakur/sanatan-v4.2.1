@@ -1,0 +1,16 @@
+{
+  "name": "बृहस्पति (देवगुरु)",
+  "desc": "देवताओं के गुरु",
+  "category": "देवता",
+  "gender": "male",
+  "age": "old",
+  "skin": "#f2c185",
+  "head": "bun",
+  "beard": "long_white",
+  "outfit": "robe",
+  "outfitColor": "#ffd600",
+  "holdLeft": "book",
+  "holdRight": "mala",
+  "tilak": "u",
+  "aura": "calm"
+}

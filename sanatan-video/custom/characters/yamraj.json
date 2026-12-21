@@ -1,0 +1,17 @@
+{
+  "name": "यमराज",
+  "desc": "मृत्यु और धर्म के देवता, भैंसा वाहन",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#37474f",
+  "head": "mukut",
+  "headColor": "#b8860b",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#b71c1c",
+  "holdLeft": "gada",
+  "holdRight": "pasha",
+  "vahana": "buffalo",
+  "aura": "dark",
+  "mood": "serious"
+}

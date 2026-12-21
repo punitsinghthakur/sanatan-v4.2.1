@@ -1,0 +1,15 @@
+{
+  "name": "आदि शंकराचार्य",
+  "desc": "अद्वैत वेदांत के आचार्य, दंड-कमंडल",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "age": "young",
+  "skin": "#f2c185",
+  "head": "bald",
+  "outfitColor": "#ff8f1f",
+  "holdLeft": "danda",
+  "holdRight": "kamandalu",
+  "tilak": "tripundra"
+}

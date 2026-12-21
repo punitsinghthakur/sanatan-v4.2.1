@@ -1,0 +1,13 @@
+{
+  "name": "बालक",
+  "desc": "छोटा लड़का",
+  "category": "आम पात्र",
+  "gender": "male",
+  "size": "child",
+  "skin": "#d9a06b",
+  "head": "hair",
+  "outfit": "kurta",
+  "outfitColor": "#42a5f5",
+  "holdRight": "none",
+  "aura": "none"
+}

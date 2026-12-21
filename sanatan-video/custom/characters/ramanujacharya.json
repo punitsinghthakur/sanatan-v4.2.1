@@ -1,0 +1,17 @@
+{
+  "name": "रामानुजाचार्य",
+  "desc": "विशिष्टाद्वैत के आचार्य",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "skin": "#d9a06b",
+  "head": "bald",
+  "extras": [
+    "shikha"
+  ],
+  "outfitColor": "#ff8f1f",
+  "holdLeft": "danda",
+  "holdRight": "bless",
+  "tilak": "u"
+}

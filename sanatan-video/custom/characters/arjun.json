@@ -1,0 +1,15 @@
+{
+  "name": "अर्जुन",
+  "desc": "पांडव योद्धा, गांडीव धनुष",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#1565c0",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "bow",
+  "holdRight": "none",
+  "aura": "none",
+  "category": "महाभारत"
+}

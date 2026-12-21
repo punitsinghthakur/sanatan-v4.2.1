@@ -1,0 +1,15 @@
+{
+  "name": "भगवान कल्कि",
+  "desc": "कलियुग के अंत के अवतार, श्वेत अश्व",
+  "category": "अवतार",
+  "gender": "male",
+  "skin": "#3f72cf",
+  "head": "mukut",
+  "outfit": "armor",
+  "outfitColor": "#eceff1",
+  "outfitBorder": "#f6c344",
+  "holdRight": "sword",
+  "vahana": "horse",
+  "aura": "divine",
+  "mood": "serious"
+}

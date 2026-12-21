@@ -1,0 +1,17 @@
+ज़रूर! यह रहा आपकी स्क्रिप्ट का JSON:
+
+```json
+{
+  "meta": {"title": "शिव और दैत्य"},
+  "scenes": [
+    {"type": "hook", "background": "night", "text": ["दैत्य को", "किसने हराया?"], "highlight": "दैत्य", "narration": "क्या आप जानते हैं उस दैत्य को किसने हराया?"},
+    {"type": "single_character", "background": "kailash", "character": {"id": "shiv", "mood": "calm"}, "caption": ["महादेव"], "narration": "कैलाश पर महादेव ध्यान में लीन थे।"},
+    {"type": "dialogue", "background": "patal", "left": "shiva", "right": {"id": "asura", "mood": "angry"}, "lines": [{"speaker": "right", "text": "मुझे कोई नहीं हरा सकता!"}, {"speaker": "left", "text": "अहंकार ही तुम्हारा अंत है।", "mood": "serious"}]},
+    {"type": "versus", "background": "patal", "left": "shiva", "right": "asura", "narration": "फिर हुआ महायुद्ध।",},
+    {"type": "moral_takeaway", "background": "heaven", "lines": ["अहंकार हमेशा हारता है"], "narration": "आज की सीख: अहंकार हमेशा हारता है।"},
+    {"type": "outro_cta", "background": "temple", "cta": "कमेंट में हर हर महादेव लिखें", "narration": "ऐसी ही कथाओं के लिए फ़ॉलो करें सनातन सार।", "sfx": ["shankh", "conch_big"]}
+  ]
+}
+```
+
+आशा है यह मदद करेगा!

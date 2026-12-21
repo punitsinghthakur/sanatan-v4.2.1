@@ -1,0 +1,15 @@
+{
+  "name": "व्यापारी स्त्री",
+  "desc": "दुकान/व्यापार चलाने वाली स्त्री",
+  "category": "आम पात्र",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#00897b",
+  "outfitBorder": "#f6c344",
+  "jewelry": "light",
+  "holdLeft": "book",
+  "holdRight": "none",
+  "aura": "none"
+}

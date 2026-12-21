@@ -1,0 +1,17 @@
+{
+  "name": "शकुनि",
+  "desc": "गांधार नरेश, कपटी मामा",
+  "category": "महाभारत",
+  "gender": "male",
+  "age": "old",
+  "skin": "#d9a06b",
+  "head": "turban",
+  "headColor": "#4a148c",
+  "beard": "black",
+  "outfit": "robe",
+  "outfitColor": "#311b92",
+  "outfitBorder": "#f6c344",
+  "holdRight": "none",
+  "aura": "dark",
+  "mood": "serious"
+}

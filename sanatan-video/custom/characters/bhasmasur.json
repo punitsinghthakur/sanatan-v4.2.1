@@ -1,0 +1,13 @@
+{
+  "name": "भस्मासुर",
+  "desc": "जिसके सिर पर हाथ रखे वो भस्म",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "skin": "#455a64",
+  "head": "jata",
+  "beard": "mustache",
+  "outfit": "tiger_skin",
+  "holdRight": "none",
+  "aura": "dark",
+  "mood": "angry"
+}

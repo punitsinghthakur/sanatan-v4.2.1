@@ -1,0 +1,17 @@
+{
+  "name": "संत कबीर",
+  "desc": "दोहों वाले संत कवि",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "age": "old",
+  "skin": "#a86b3c",
+  "head": "turban",
+  "headColor": "#fafafa",
+  "beard": "white",
+  "outfitColor": "#fafafa",
+  "holdLeft": "mala",
+  "holdRight": "none",
+  "tilak": "none"
+}

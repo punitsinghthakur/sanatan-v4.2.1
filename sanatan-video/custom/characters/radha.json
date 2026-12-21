@@ -1,0 +1,15 @@
+{
+  "name": "राधा रानी",
+  "desc": "श्री कृष्ण की प्रिय",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "tiara",
+  "outfit": "saree",
+  "outfitColor": "#ec407a",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdLeft": "lotus",
+  "holdRight": "none",
+  "aura": "divine"
+}

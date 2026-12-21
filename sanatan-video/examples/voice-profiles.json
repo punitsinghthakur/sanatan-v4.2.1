@@ -1,0 +1,18 @@
+{
+  "meta":{"title":"सच्ची भक्ति"},
+  "settings":{
+    "narrator":"female",
+    "voiceProfiles":{
+      "rishi":{"gender":"male","rate":"-12%","slow":1.09},
+      "female_devotee":{"gender":"female","rate":"-4%","slow":1.0}
+    }
+  },
+  "scenes":[
+    {"type":"hook","background":"temple","text":["सच्ची भक्ति","क्या है?"],"narration":"सच्ची भक्ति क्या है?"},
+    {"type":"dialogue","background":"temple","left":{"id":"female_devotee"},"right":{"id":"rishi"},
+      "lines":[
+        {"speaker":"left","text":"गुरुदेव, मैं भगवान को क्या अर्पित करूँ?"},
+        {"speaker":"right","text":"बेटी, प्रेम से दिया एक फूल भी बहुत है।"}
+      ]}
+  ]
+}

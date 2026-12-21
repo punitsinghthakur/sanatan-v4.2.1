@@ -1,0 +1,15 @@
+{
+  "name": "दुर्योधन",
+  "desc": "कौरवों में ज्येष्ठ, गदाधारी",
+  "category": "महाभारत",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#212121",
+  "outfitBorder": "#f6c344",
+  "holdRight": "gada",
+  "aura": "dark",
+  "mood": "angry"
+}

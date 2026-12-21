@@ -1,0 +1,6 @@
+# लोकल कथावाचक आवाज़ (Indic Parler-TTS) के लिए
+# pip install -r pipeline/requirements-parler.txt
+# Python 3.10 या 3.11 इस्तेमाल करें — 3.13/3.14 पर tokenizers पैकेज नहीं बनता
+git+https://github.com/huggingface/parler-tts.git
+torch
+soundfile

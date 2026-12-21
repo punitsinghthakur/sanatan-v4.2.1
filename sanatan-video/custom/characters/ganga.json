@@ -1,0 +1,14 @@
+{
+  "name": "माँ गंगा",
+  "desc": "पवित्र नदी देवी, कलश",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "tiara",
+  "outfit": "saree",
+  "outfitColor": "#e3f2fd",
+  "outfitBorder": "#1565c0",
+  "holdLeft": "kalash",
+  "holdRight": "bless",
+  "aura": "divine"
+}

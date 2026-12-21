@@ -1,0 +1,16 @@
+{
+  "name": "सूर्य देव",
+  "desc": "सूर्य, सात घोड़ों के रथ वाले",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#ffb300",
+  "head": "kirit",
+  "outfit": "dhoti",
+  "outfitColor": "#ff6f00",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdLeft": "lotus",
+  "holdRight": "lotus",
+  "vahana": "horse",
+  "aura": "divine"
+}

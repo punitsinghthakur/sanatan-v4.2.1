@@ -1,0 +1,14 @@
+{
+  "name": "द्रौपदी",
+  "desc": "पांडवों की पत्नी, यज्ञसेनी",
+  "category": "महाभारत",
+  "gender": "female",
+  "skin": "#c9895a",
+  "head": "tiara",
+  "outfit": "saree",
+  "outfitColor": "#c62828",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdRight": "none",
+  "aura": "none"
+}

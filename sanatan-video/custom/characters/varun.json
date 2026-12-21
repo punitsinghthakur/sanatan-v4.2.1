@@ -1,0 +1,14 @@
+{
+  "name": "वरुण देव",
+  "desc": "जल और समुद्र के देवता, पाश",
+  "category": "देवता",
+  "gender": "male",
+  "skin": "#26a69a",
+  "head": "mukut",
+  "outfit": "dhoti",
+  "outfitColor": "#0277bd",
+  "outfitBorder": "#f6c344",
+  "holdLeft": "pasha",
+  "holdRight": "bless",
+  "aura": "divine"
+}

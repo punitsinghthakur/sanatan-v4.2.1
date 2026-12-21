@@ -1,0 +1,14 @@
+{
+  "name": "दूत",
+  "desc": "संदेशवाहक",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#d9a06b",
+  "head": "turban",
+  "headColor": "#2e7d32",
+  "outfit": "kurta",
+  "outfitColor": "#ffcf1f",
+  "holdLeft": "book",
+  "holdRight": "none",
+  "aura": "none"
+}

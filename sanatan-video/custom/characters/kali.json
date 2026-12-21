@@ -1,0 +1,24 @@
+{
+  "name": "माँ काली",
+  "desc": "उग्र रूप, खड्ग, मुंडमाला",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#263238",
+  "head": "mukut",
+  "arms": 4,
+  "extras": [
+    "tongue_out",
+    "skull_garland",
+    "third_eye"
+  ],
+  "outfit": "dhoti",
+  "outfitColor": "#b71c1c",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdUpperLeft": "sword",
+  "holdUpperRight": "trishul",
+  "holdLeft": "pasha",
+  "holdRight": "bless",
+  "aura": "divine",
+  "mood": "angry"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "ब्रह्मचारी",
+  "desc": "गुरुकुल का शिष्य, दंड और जनेऊ",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "outfit": "dhoti",
+  "aura": "calm",
+  "age": "young",
+  "skin": "#f1c69a",
+  "head": "bald",
+  "extras": [
+    "janeu",
+    "shikha"
+  ],
+  "outfitColor": "#ff8f1f",
+  "holdLeft": "danda",
+  "holdRight": "none",
+  "tilak": "u"
+}

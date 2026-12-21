@@ -1,0 +1,20 @@
+{
+  "name": "वास्तु आचार्य",
+  "desc": "वास्तु / ज्योतिष बताने वाले पंडित",
+  "category": "आचार्य और संत",
+  "gender": "male",
+  "age": "old",
+  "skin": "#d9a06b",
+  "head": "turban",
+  "headColor": "#fafafa",
+  "beard": "white",
+  "outfit": "kurta",
+  "outfitColor": "#ffcc80",
+  "extras": [
+    "janeu"
+  ],
+  "holdLeft": "book",
+  "holdRight": "bless",
+  "tilak": "tripundra",
+  "aura": "calm"
+}

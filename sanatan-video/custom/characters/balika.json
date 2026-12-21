@@ -1,0 +1,14 @@
+{
+  "name": "बालिका",
+  "desc": "छोटी लड़की",
+  "category": "आम पात्र",
+  "gender": "female",
+  "size": "child",
+  "skin": "#f1c69a",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#ec407a",
+  "outfitBorder": "#f6c344",
+  "holdRight": "none",
+  "aura": "none"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "माता यशोदा",
+  "desc": "कृष्ण की पालक माता",
+  "category": "महाभारत",
+  "gender": "female",
+  "skin": "#f1c69a",
+  "head": "hair",
+  "outfit": "saree",
+  "outfitColor": "#ff8f00",
+  "outfitBorder": "#c62828",
+  "holdLeft": "kalash",
+  "holdRight": "bless",
+  "aura": "calm"
+}

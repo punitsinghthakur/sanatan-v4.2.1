@@ -1,0 +1,15 @@
+{
+  "name": "तारकासुर",
+  "desc": "कार्तिकेय द्वारा मारा गया असुर",
+  "category": "असुर / राक्षस",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#37474f",
+  "head": "horns",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#212121",
+  "holdRight": "trishul",
+  "aura": "dark",
+  "mood": "angry"
+}

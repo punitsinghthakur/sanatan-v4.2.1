@@ -1,0 +1,20 @@
+{
+  "name": "भगवान वराह",
+  "desc": "विष्णु का वराह (सूअर मुख) अवतार",
+  "category": "अवतार",
+  "gender": "male",
+  "face": "boar",
+  "size": "giant",
+  "skin": "#78909c",
+  "arms": 4,
+  "head": "kirit",
+  "outfit": "dhoti",
+  "outfitColor": "#ffcf1f",
+  "outfitBorder": "#d32f2f",
+  "jewelry": "heavy",
+  "holdLeft": "gada",
+  "holdRight": "bless",
+  "holdUpperLeft": "shankh",
+  "holdUpperRight": "chakra",
+  "aura": "divine"
+}

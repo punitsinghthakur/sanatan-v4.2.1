@@ -1,0 +1,16 @@
+{
+  "name": "वशिष्ठ",
+  "desc": "रघुवंश के कुलगुरु",
+  "category": "ऋषि-मुनि",
+  "gender": "male",
+  "outfit": "robe",
+  "aura": "calm",
+  "age": "old",
+  "skin": "#f2c185",
+  "head": "bun",
+  "beard": "long_white",
+  "outfitColor": "#fafafa",
+  "outfitBorder": "#ff8f1f",
+  "holdLeft": "book",
+  "holdRight": "bless"
+}

@@ -1,0 +1,84 @@
+{
+  "meta": {"title": "सब टेम्पलेट का डेमो"},
+  "settings": {"debugSafeZone": false, "subtitles": true},
+  "bgm": {"src": "audio/bgm/tanpura_drone.mp3"},
+  "scenes": [
+    {
+      "type": "hook",
+      "background": "night_city",
+      "text": ["रावण के", "दस सिर क्यों थे?"],
+      "highlight": "दस",
+      "character": {"id": "ravana"},
+      "narration": "क्या आप जानते हैं रावण के दस सिर क्यों थे?",
+      "sfx": [{"id": "whoosh"}]
+    },
+    {
+      "type": "title",
+      "background": "temple",
+      "title": ["हनुमान जी", "की शक्ति"],
+      "subtitle": "एक अद्भुत कथा",
+      "character": {"id": "hanuman", "mood": "blessing"},
+      "narration": "आज जानिए हनुमान जी की अद्भुत शक्ति की कथा।",
+      "sfx": [{"id": "temple_bell", "at": 0.2}]
+    },
+    {
+      "type": "single_character",
+      "background": "kailash",
+      "character": {"id": "shiva", "mood": "calm", "speaking": true},
+      "caption": ["ध्यान में लीन"],
+      "narration": "कैलाश पर महादेव गहरे ध्यान में लीन थे।",
+      "sfx": [{"id": "damru", "at": 0.1}]
+    },
+    {
+      "type": "single_character",
+      "background": "yagya_sthal",
+      "character": {"id": "devi", "devi": {"preset": "durga"}, "mood": "angry"},
+      "caption": ["शक्ति का रूप"],
+      "narration": "माँ दुर्गा शक्ति का साक्षात रूप हैं।"
+    },
+    {
+      "type": "dialogue",
+      "background": "gurukul",
+      "left": {"id": "rishi"},
+      "right": {"id": "male_devotee", "label": "शिष्य"},
+      "lines": [
+        {"speaker": "right", "text": "गुरुदेव, सच्चा ज्ञान क्या है?"},
+        {"speaker": "left", "text": "जो अहंकार मिटा दे, वही सच्चा ज्ञान है।", "mood": "blessing"}
+      ]
+    },
+    {
+      "type": "vs_battle",
+      "background": "patal",
+      "left": {"id": "vishnu", "mood": "serious"},
+      "right": {"id": "daitya"},
+      "rightLabel": "हिरण्याक्ष",
+      "narration": "भगवान विष्णु और दैत्य हिरण्याक्ष का महायुद्ध।"
+    },
+    {
+      "type": "dos_donts",
+      "background": "river_ghat",
+      "title": "पूजा के नियम",
+      "dos": ["स्नान करके पूजा करें", "मन शांत रखें"],
+      "donts": ["क्रोध में पूजा न करें"],
+      "narration": "पूजा से पहले स्नान करें, मन शांत रखें, और क्रोध में पूजा न करें।"
+    },
+    {
+      "type": "single_character",
+      "background": "ksheer_sagar",
+      "character": {"id": "devi", "devi": {"preset": "lakshmi"}, "mood": "blessing"},
+      "narration": "क्षीर सागर से प्रकट हुईं माता लक्ष्मी।"
+    },
+    {
+      "type": "moral_takeaway",
+      "background": "swarg",
+      "lines": ["अहंकार का अंत", "निश्चित है"],
+      "narration": "आज की सीख: अहंकार का अंत निश्चित है।"
+    },
+    {
+      "type": "outro_cta",
+      "background": "swarg",
+      "character": {"id": "devi", "devi": {"preset": "sita"}},
+      "narration": "ऐसी ही कथाओं के लिए फ़ॉलो करें सनातन सार।"
+    }
+  ]
+}

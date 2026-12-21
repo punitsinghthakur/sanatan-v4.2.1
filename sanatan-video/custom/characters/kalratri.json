@@ -1,0 +1,21 @@
+{
+  "name": "माँ कालरात्रि",
+  "desc": "नवदुर्गा 7, उग्र रूप",
+  "category": "देवी",
+  "gender": "female",
+  "skin": "#212121",
+  "head": "hair",
+  "arms": 4,
+  "extras": [
+    "third_eye"
+  ],
+  "outfit": "saree",
+  "outfitColor": "#4e342e",
+  "outfitBorder": "#f6c344",
+  "holdUpperLeft": "sword",
+  "holdUpperRight": "vajra",
+  "holdLeft": "none",
+  "holdRight": "bless",
+  "aura": "divine",
+  "mood": "angry"
+}

@@ -1,0 +1,331 @@
+{
+  "_note": "Gemini प्रॉम्प्ट और पाइपलाइन की जाँच इसी सूची से होती है। नई चीज़ जोड़ें तो यहाँ भी जोड़ें और npm run prompt चलाएँ।",
+  "characters": {
+    "ram": {
+      "desc": "श्री राम — धनुष-बाण",
+      "gender": "male"
+    },
+    "krishna": {
+      "desc": "श्री कृष्ण — मोर पंख, बाँसुरी (बोलते समय बाँसुरी नीचे)",
+      "gender": "male"
+    },
+    "vishnu": {
+      "desc": "विष्णु जी — चार भुजाएँ, घूमता सुदर्शन चक्र",
+      "gender": "male"
+    },
+    "shiva": {
+      "desc": "शिव जी — जटा, चंद्रमा, त्रिशूल, नाग",
+      "gender": "male"
+    },
+    "hanuman": {
+      "desc": "हनुमान जी — गदा, पूँछ",
+      "gender": "male"
+    },
+    "ganesha": {
+      "desc": "गणेश जी — गज मुख, मोदक, मूषक",
+      "gender": "male"
+    },
+    "brahma": {
+      "desc": "ब्रह्मा जी — कई मुख, वेद",
+      "gender": "male"
+    },
+    "devi": {
+      "desc": "देवी टेम्पलेट — devi.preset से: sita, parvati, lakshmi, durga, saraswati",
+      "gender": "female"
+    },
+    "ravana": {
+      "desc": "रावण — दस सिर, चमकती आँखें",
+      "gender": "male"
+    },
+    "daitya": {
+      "desc": "दैत्य / असुर / राक्षस (label में नाम, जैसे हिरण्याक्ष, महिषासुर)",
+      "gender": "male"
+    },
+    "rishi": {
+      "desc": "ऋषि / मुनि / गुरु",
+      "gender": "male"
+    },
+    "male_devotee": {
+      "desc": "पुरुष भक्त / आम इंसान / अर्जुन, शिष्य, राजा जैसे पात्र (label के साथ)",
+      "gender": "male"
+    },
+    "female_devotee": {
+      "desc": "स्त्री भक्त / आम स्त्री",
+      "gender": "female"
+    }
+  },
+  "deviPresets": [
+    "sita",
+    "parvati",
+    "lakshmi",
+    "durga",
+    "saraswati"
+  ],
+  "moods": [
+    "calm",
+    "angry",
+    "serious",
+    "blessing"
+  ],
+  "backgrounds": {
+    "temple": "मंदिर",
+    "swarg": "स्वर्ग / देवलोक",
+    "forest": "वन / जंगल",
+    "kailash": "कैलाश पर्वत",
+    "ksheer_sagar": "क्षीर सागर / समुद्र",
+    "palace": "राजमहल / दरबार",
+    "battlefield": "युद्धभूमि (कुरुक्षेत्र, लंका युद्ध)",
+    "night_city": "रात / नगर (अयोध्या, लंका)",
+    "old_cave": "गुफा",
+    "patal": "पाताल लोक (असुर)",
+    "river_ghat": "गंगा घाट / नदी किनारा / तपस्या",
+    "gurukul": "गुरुकुल / आश्रम",
+    "cosmos": "ब्रह्मांड / विराट रूप / सृष्टि",
+    "yagya_sthal": "यज्ञ स्थल / हवन",
+    "narak": "नरक / यमलोक — आग के कुंड, ज़ंजीरें, यम द्वार",
+    "gaon": "गाँव — खेत, झोपड़ियाँ, कुआँ, पेड़",
+    "mahal": "राजमहल बाहर से — गुंबद, मेहराब, आँगन",
+    "ayodhya": "अयोध्या नगरी — मंदिर-घर, सरयू, महल द्वार, दीये",
+    "lanka": "स्वर्ण लंका — सोने का नगर, समुद्र किनारा",
+    "dwarka": "द्वारका — समुद्र किनारे सफ़ेद महल",
+    "vrindavan": "वृंदावन — यमुना, कदंब, गायें, फूल",
+    "himalaya": "हिमालय (दिन) — बर्फ़ीले पहाड़, देवदार",
+    "indra_sabha": "इंद्र सभा / देव दरबार — सिंहासन, सुनहरे खंभे, बादल",
+    "aakash": "आकाश — बादल, उड़ान, पुष्पक विमान जैसे दृश्य",
+    "samudra": "समुद्र / राम सेतु — लहरें, तैरते पत्थर, तट",
+    "ghar_baithak": "घर की बैठक — सोफ़ा, खिड़की, दीवार घड़ी (घर के नियम, वास्तु)",
+    "puja_ghar": "घर का पूजा घर — लकड़ी का मंदिर, कलश, दीये, रंगोली",
+    "rasoi": "रसोई — चूल्हा, बर्तन, अलमारी (रसोई के नियम)",
+    "shayan_kaksh": "शयन कक्ष — पलंग, आईना, रात की खिड़की",
+    "ghar_dwar": "घर का मुख्य द्वार — दरवाज़ा, तोरण, स्वस्तिक, रंगोली (वास्तु)",
+    "angan": "आँगन — तुलसी चौरा, दीया",
+    "dukan": "दुकान — शुभ लाभ बोर्ड, सामान, तराज़ू, गल्ला (व्यापार के नियम)",
+    "karyalay": "ऑफ़िस / व्यापार — मेज़, लैपटॉप, बही खाता, ग्राफ़",
+    "bazaar": "बाज़ार — ठेले और दुकानें",
+    "mandir_andar": "मंदिर के अंदर — गर्भगृह का द्वार, घंटियाँ, खंभे, दीये (मंदिर के नियम)"
+  },
+  "cameras": [
+    "static",
+    "slowZoomIn",
+    "slowZoomOut",
+    "panLeft",
+    "panRight"
+  ],
+  "particles": [
+    "incense_smoke",
+    "golden_dust",
+    "snow",
+    "sparks",
+    "falling_leaves",
+    "divine_rays",
+    "none"
+  ],
+  "transitions": [
+    "golden_flash",
+    "smoke_fade",
+    "light_wipe",
+    "cut"
+  ],
+  "sfx": [
+    "temple_bell",
+    "shankh",
+    "damru",
+    "whoosh"
+  ],
+  "sceneTypes": {
+    "hook": "पहले 3 सेकंड, ध्यान खींचने वाला सवाल। fields: text (1–3 छोटी लाइनें), highlight (एक ख़ास शब्द), character (वैकल्पिक)",
+    "title": "शीर्षक। fields: title (1–2 लाइनें), subtitle (वैकल्पिक), character (वैकल्पिक)",
+    "single_character": "एक पात्र + नाम की पट्टी। fields: character, nameplate (वैकल्पिक), caption (वैकल्पिक 1–2 छोटी लाइनें)",
+    "dialogue": "दो पात्रों की बातचीत, जो बोले वो उभरे। fields: left, right, lines [{speaker: left|right, text, mood?}]",
+    "vs_battle": "आमने-सामने टक्कर। fields: left, right, leftLabel?, rightLabel?",
+    "dos_donts": "सही / ग़लत लिस्ट। fields: title?, dos [..], donts [..] — हर बिंदु टेक्स्ट या {\"text\": \"...\", \"icon\": \"jhadu\"}",
+    "shloka_card": "श्लोक / दोहा। fields: shloka [मूल पंक्तियाँ], meaning (अर्थ), source (ग्रंथ)",
+    "moral_takeaway": "आख़िरी सीख। fields: heading? (डिफ़ॉल्ट 'आज की सीख'), lines (1–2 लाइनें)",
+    "outro_cta": "सनातन सार फ़ॉलो कार्ड। fields: cta? (जैसे 'कमेंट में जय श्री राम लिखें'), character?",
+    "mistake_card": "'ये 5 गलतियाँ मत करना' जैसे वीडियो में हर गलती/नियम का कार्ड — बड़ा नंबर, चित्र, ✗/✓। fields: number, title (छोटा), detail? (1 छोटी लाइन), icon? (नीचे की सूची से), verdict? ('wrong' डिफ़ॉल्ट / 'right'), label? (जैसे 'नियम 3'), character?"
+  },
+  "builder": {
+    "_note": "नया पात्र बनाने के विकल्प (script.json के 'characters' में या custom/characters/<id>.json में)। रंग: '#rrggbb' या अंग्रेज़ी नाम।",
+    "gender": [
+      "male",
+      "female"
+    ],
+    "size": [
+      "child",
+      "adult",
+      "giant"
+    ],
+    "face": [
+      "human",
+      "monkey",
+      "lion",
+      "boar",
+      "bird",
+      "bear"
+    ],
+    "head": [
+      "mukut",
+      "kirit",
+      "tiara",
+      "turban",
+      "jata",
+      "hair",
+      "bun",
+      "bald",
+      "horns"
+    ],
+    "beard": [
+      "none",
+      "mustache",
+      "black",
+      "white",
+      "long_white"
+    ],
+    "outfit": [
+      "dhoti",
+      "saree",
+      "armor",
+      "robe",
+      "kurta",
+      "tiger_skin"
+    ],
+    "jewelry": [
+      "none",
+      "light",
+      "heavy"
+    ],
+    "tilak": [
+      "u",
+      "tripundra",
+      "dot",
+      "none"
+    ],
+    "arms": [
+      2,
+      4,
+      8
+    ],
+    "items": [
+      "none",
+      "bless",
+      "bow",
+      "spear",
+      "sword",
+      "gada",
+      "axe",
+      "trishul",
+      "chakra",
+      "shankh",
+      "flute",
+      "lotus",
+      "veena",
+      "book",
+      "kalash",
+      "mala",
+      "kamandalu",
+      "vajra",
+      "pasha",
+      "danda",
+      "damaru",
+      "chhatra",
+      "hal",
+      "diya"
+    ],
+    "extras": [
+      "peacock_feather",
+      "moon",
+      "snake",
+      "rudraksha",
+      "garland",
+      "tail",
+      "skull_garland",
+      "tongue_out",
+      "wings",
+      "blindfold",
+      "third_eye",
+      "janeu",
+      "shikha",
+      "flames"
+    ],
+    "vahana": [
+      "none",
+      "peacock",
+      "mouse",
+      "nandi",
+      "lion",
+      "swan",
+      "tiger",
+      "elephant",
+      "buffalo",
+      "horse",
+      "owl"
+    ],
+    "aura": [
+      "divine",
+      "dark",
+      "calm",
+      "none"
+    ],
+    "colorFields": [
+      "skin",
+      "headColor",
+      "hairColor",
+      "outfitColor",
+      "outfitBorder",
+      "topColor",
+      "sash"
+    ],
+    "textFields": [
+      "name",
+      "desc",
+      "category"
+    ],
+    "itemFields": [
+      "holdLeft",
+      "holdRight",
+      "holdUpperLeft",
+      "holdUpperRight"
+    ],
+    "heads": [
+      1,
+      3
+    ],
+    "age": [
+      "young",
+      "adult",
+      "old"
+    ]
+  },
+  "icons": {
+    "tulsi": "तुलसी",
+    "diya": "दीया",
+    "ghanta": "घंटी",
+    "kalash": "कलश",
+    "jhadu": "झाड़ू",
+    "juta": "जूते / चप्पल",
+    "aaina": "आईना",
+    "ghadi": "घड़ी",
+    "tijori": "तिजोरी",
+    "sikke": "सिक्के / धन",
+    "note": "नोट / पैसे",
+    "tala": "ताला",
+    "chabi": "चाबी",
+    "darwaza": "दरवाज़ा",
+    "kachra": "कूड़ा / गंदगी",
+    "namak": "नमक",
+    "lota": "लोटा / जल",
+    "phool": "फूल",
+    "agarbatti": "अगरबत्ती",
+    "toota_bartan": "टूटा बर्तन / टूटी चीज़",
+    "kainchi": "कैंची",
+    "mobile": "मोबाइल",
+    "bahi_khata": "बही खाता",
+    "tarazu": "तराज़ू",
+    "nimbu_mirchi": "नींबू-मिर्ची",
+    "swastik": "स्वस्तिक",
+    "om": "ॐ",
+    "shankh": "शंख",
+    "nal": "टपकता नल",
+    "bistar": "बिस्तर / सोना"
+  }
+}

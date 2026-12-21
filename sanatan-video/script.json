@@ -1,0 +1,53 @@
+{
+  "meta": {"title": "कर्म का रहस्य"},
+  "settings": {
+    "debugSafeZone": false,
+    "subtitles": true,
+    "keywords": ["अर्जुन", "फल"]
+  },
+  "bgm": {"src": "audio/bgm/tanpura_drone.mp3", "volume": 0.5, "duckTo": 0.15},
+  "scenes": [
+    {
+      "type": "hook",
+      "background": "battlefield",
+      "particles": "sparks",
+      "text": ["क्या आप भी", "फल की चिंता", "में जीते हैं?"],
+      "highlight": "फल",
+      "narration": "क्या आप भी हर काम में फल की चिंता करते हैं?",
+      "sfx": [{"id": "whoosh", "at": 0}]
+    },
+    {
+      "type": "dialogue",
+      "background": "battlefield",
+      "camera": "static",
+      "transition": "light_wipe",
+      "left": {"id": "krishna", "mood": "blessing"},
+      "right": {"id": "male_devotee", "label": "अर्जुन", "mood": "serious"},
+      "lines": [
+        {"speaker": "right", "text": "हे केशव, मैं युद्ध कैसे करूँ? मेरा मन विचलित है।"},
+        {"speaker": "left", "text": "पार्थ, तुम्हारा अधिकार केवल कर्म पर है, फल पर नहीं।"}
+      ],
+      "sfx": [{"id": "shankh", "at": 0.2, "volume": 0.6}]
+    },
+    {
+      "type": "shloka_card",
+      "background": "cosmos",
+      "particles": "golden_dust",
+      "transition": "golden_flash",
+      "shloka": ["कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।", "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"],
+      "meaning": "तुम्हारा अधिकार केवल कर्म करने में है, उसके फल में कभी नहीं।",
+      "source": "श्रीमद्भगवद्गीता 2.47",
+      "narration": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। यानी कर्म करो, फल की चिंता मत करो।",
+      "subtitles": false,
+      "sfx": [{"id": "temple_bell", "at": 0.3}]
+    },
+    {
+      "type": "outro_cta",
+      "background": "temple",
+      "transition": "golden_flash",
+      "cta": "कमेंट में जय श्री कृष्ण लिखें",
+      "character": {"id": "male_devotee"},
+      "narration": "ऐसी ही कथाओं के लिए फ़ॉलो करें सनातन सार।"
+    }
+  ]
+}

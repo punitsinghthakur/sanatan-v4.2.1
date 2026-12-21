@@ -1,0 +1,14 @@
+{
+  "name": "सेनापति",
+  "desc": "सेना का प्रमुख",
+  "category": "आम पात्र",
+  "gender": "male",
+  "skin": "#a86b3c",
+  "head": "mukut",
+  "beard": "mustache",
+  "outfit": "armor",
+  "outfitColor": "#b71c1c",
+  "holdRight": "sword",
+  "aura": "none",
+  "mood": "serious"
+}

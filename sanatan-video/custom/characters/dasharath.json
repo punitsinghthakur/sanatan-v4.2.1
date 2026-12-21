@@ -1,0 +1,16 @@
+{
+  "name": "राजा दशरथ",
+  "desc": "अयोध्या के राजा, श्री राम के पिता",
+  "category": "रामायण",
+  "gender": "male",
+  "age": "old",
+  "skin": "#f2c185",
+  "head": "mukut",
+  "beard": "white",
+  "outfit": "robe",
+  "outfitColor": "#7b1fa2",
+  "outfitBorder": "#f6c344",
+  "jewelry": "heavy",
+  "holdRight": "none",
+  "aura": "none"
+}

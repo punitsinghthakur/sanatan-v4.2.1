@@ -1,0 +1,16 @@
+{
+  "meta": {"title": "घर में ये 5 गलतियाँ कभी मत करना"},
+  "settings": {"keywords": ["गलती", "लक्ष्मी", "वास्तु"]},
+  "bgm": {"src": "audio/bgm/tanpura_drone.mp3"},
+  "scenes": [
+    {"type": "hook", "background": "ghar_dwar", "text": ["घर में ये 5 गलतियाँ", "कभी मत करना!"], "highlight": "गलतियाँ", "narration": "घर में ये पाँच गलतियाँ कभी मत करना, वरना सुख-शांति चली जाती है।", "sfx": [{"id": "whoosh"}]},
+    {"type": "mistake_card", "background": "ghar_baithak", "number": 1, "title": "शाम को झाड़ू लगाना", "detail": "सूर्यास्त के बाद झाड़ू न लगाएँ", "icon": "jhadu", "narration": "पहली गलती: सूर्यास्त के बाद घर में झाड़ू लगाना।"},
+    {"type": "mistake_card", "background": "ghar_dwar", "number": 2, "title": "द्वार पर जूते-चप्पल", "detail": "मुख्य द्वार साफ़ रखें", "icon": "juta", "narration": "दूसरी गलती: मुख्य द्वार पर जूते-चप्पल बिखेरकर रखना।"},
+    {"type": "mistake_card", "background": "rasoi", "number": 3, "title": "रसोई में टूटे बर्तन", "icon": "toota_bartan", "character": {"id": "grihini", "mood": "serious"}, "narration": "तीसरी गलती: रसोई में टूटे बर्तन रखना।"},
+    {"type": "mistake_card", "background": "shayan_kaksh", "number": 4, "title": "बिस्तर के सामने आईना", "icon": "aaina", "narration": "चौथी गलती: सोते समय बिस्तर के ठीक सामने आईना होना।"},
+    {"type": "mistake_card", "background": "puja_ghar", "number": 5, "title": "पूजा घर में गंदगी", "icon": "kachra", "narration": "पाँचवीं गलती: पूजा घर को गंदा रखना।"},
+    {"type": "dos_donts", "background": "angan", "title": "घर के लिए", "dos": [{"text": "रोज़ तुलसी को जल दें", "icon": "tulsi"}, {"text": "शाम को दीया जलाएँ", "icon": "diya"}], "donts": [{"text": "टपकता नल न छोड़ें", "icon": "nal"}], "narration": "रोज़ तुलसी को जल दें, शाम को दीया जलाएँ, और टपकता नल न छोड़ें।"},
+    {"type": "moral_takeaway", "background": "puja_ghar", "lines": ["साफ़ घर में", "लक्ष्मी का वास"], "narration": "याद रखिए, साफ़ और व्यवस्थित घर में ही लक्ष्मी का वास होता है।"},
+    {"type": "outro_cta", "background": "mandir_andar", "cta": "कमेंट में जय माता दी लिखें", "narration": "ऐसी ही उपयोगी बातों के लिए फ़ॉलो करें सनातन सार।"}
+  ]
+}
