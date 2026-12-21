@@ -3,6 +3,8 @@ import {useCurrentFrame} from 'remotion';
 import type {BuiltinCharacterId, CharacterId, CharacterRef, CustomCharacter, Mood} from '../../types';
 import {CompositeFigure, ImageCharacter, ImageFigure, customHalfWidth} from './custom';
 import generated from '../../generated/assets.json';
+import {Animal,animalWidth} from './Fauna';
+import {Legend,special} from './Legends';
 import {FaceCtx} from './parts';
 import {Bhakt, Bhaktin, Brahma, Daitya, Devi, FigureProps, Ganesha, Hanuman, Krishna, Ram, Ravan, Rishi, Shiva, Vishnu, resolveDevi} from './figures';
 
@@ -45,6 +47,7 @@ const DEVI_NAMES: Record<string, string> = {sita: 'माता सीता', p
 // 1) script.json का "characters"  2) custom/characters/*.json  3) public/art/characters/*.png
 // (2 और 3 को pipeline/assets.mjs → src/generated/assets.json में लिखता है)
 type GenChar =
+  | {kind:'animal'; name:string; gender:'male'|'female'; category:string; shape:string}
   | {kind: 'custom'; def: CustomCharacter}
   | ({kind: 'image'; name?: string; gender?: 'male' | 'female'; aura?: Aura; mood?: Mood; halfWidth?: number} & ImageCharacter);
 const GENERATED = (generated as {characters: Record<string, GenChar>}).characters ?? {};
@@ -60,14 +63,19 @@ const resolveChar = (id: CharacterId, inline: Record<string, CustomCharacter>): 
     return {...builtin, render: (frame, ref) => <Fig frame={frame} opts={id === 'devi' ? resolveDevi(ref.devi) : undefined} />};
   }
   const g = GENERATED[id];
+  if (g?.kind==='animal' && !inline[id]) {
+    return {render: frame => <Animal id={id} frame={frame}/>, name:g.name,
+      gender:g.gender, aura:'none', mood:'calm', halfWidth:animalWidth(id)};
+  }
   const def = inline[id] ?? (g?.kind === 'custom' ? g.def : undefined);
   if (def) {
     return {
-      render: (frame) => <CompositeFigure frame={frame} def={def} />,
+      render: (frame) => special.includes(id) || def.companion
+        ? <Legend frame={frame} id={id} def={def}/> : <CompositeFigure frame={frame} def={def}/>,
       name: def.name ?? id,
       aura: def.aura ?? 'none',
       mood: def.mood ?? 'calm',
-      halfWidth: customHalfWidth(def),
+      halfWidth: def.companion ? 270 : customHalfWidth(def),
       gender: def.gender ?? 'male',
     };
   }

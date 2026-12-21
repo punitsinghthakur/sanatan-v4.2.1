@@ -1,0 +1,11 @@
+{
+ "meta":{"title":"किसका वाहन कौन?"},
+ "settings":{"subtitles":true},
+ "scenes":[
+  {"type":"single_character","background":"kailash","character":{"id":"nandi"},"narration":"शिव जी के प्रिय वाहन हैं नंदी।"},
+  {"type":"single_character","background":"forest","character":{"id":"peacock"},"narration":"और भगवान कार्तिकेय का वाहन है मोर।"},
+  {"type":"single_character","background":"temple","character":{"id":"mushak"},"narration":"गणेश जी की सवारी हैं मूषक राज।"},
+  {"type":"single_character","background":"river_ghat","character":{"id":"swan"},"narration":"माँ सरस्वती के साथ आपने हंस को भी देखा होगा।"},
+  {"type":"single_character","background":"temple","character":{"id":"bhairav"},"narration":"भैरव बाबा के साथ कौन दिखता है? एक श्वान।"}
+ ]
+}

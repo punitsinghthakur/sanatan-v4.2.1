@@ -53,6 +53,7 @@ export type Item =
   | 'vajra' | 'pasha' | 'danda' | 'damaru' | 'chhatra' | 'hal' | 'diya';
 
 export type CustomCharacter = {
+  companion?: string;
   name?: string; // हिंदी नाम (नाम की पट्टी पर)
   desc?: string; // विवरण (सिर्फ़ याद रखने के लिए)
   gender?: 'male' | 'female';

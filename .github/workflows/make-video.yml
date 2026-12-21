@@ -11,6 +11,12 @@ name: Make video
 on:
   push:
     paths:
+      - 'custom/legends.json'
+      - 'custom/fauna.json'
+      - 'src/library/characters/**'
+      - 'pipeline/character-gallery.mjs'
+      - 'tests/characters.test.mjs'
+      - '.github/workflows/make-video.yml'
       - 'stories/**'
   workflow_dispatch:
     inputs:
@@ -39,6 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
+      LIBRARY_CHECK: ${{ github.ref_name == 'feature/characters-v4.3.0' && github.event_name == 'push' }}
       VOICE: ${{ inputs.voice || vars.VOICE_ENGINE || 'indictts' }}
     steps:
       - uses: actions/checkout@v5
@@ -59,10 +66,17 @@ jobs:
       - name: Chrome के लिए ज़रूरी लाइब्रेरी
         run: |
           sudo apt-get update
-          sudo apt-get install -y libnss3 libdbus-1-dev libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          sudo apt-get install -y ffmpeg libnss3 libdbus-1-dev libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
 
       - name: npm install
         run: npm ci
+
+      - name: Validate character registry and voice settings
+        if: env.LIBRARY_CHECK == 'true'
+        run: |
+          npm run prompt
+          npm run typecheck
+          npm test
 
       - name: आवाज़ के लिए Python edge-tts
         run: python3 -m pip install --upgrade edge-tts
@@ -84,12 +98,18 @@ jobs:
       - name: Remotion का Chrome
         run: npx remotion browser ensure
 
+      - name: Render every character gallery page
+        if: env.LIBRARY_CHECK == 'true'
+        run: node pipeline/character-gallery.mjs
+
       - name: कौन सी कहानियाँ बनानी हैं
         id: pick
         env:
           STORY_PATH: ${{ inputs.story }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$LIBRARY_CHECK" = "true" ]; then
+            echo "stories/character-showcase.json" > stories.txt
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "$STORY_PATH" > stories.txt
           else
             BEFORE="${{ github.event.before }}"
@@ -144,7 +164,7 @@ jobs:
           ls -la out || true
 
       - name: Release में डालो (फ़ोन से डाउनलोड के लिए)
-        if: steps.pick.outputs.count != '0'
+        if: steps.pick.outputs.count != '0' && env.LIBRARY_CHECK != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -160,7 +180,7 @@ jobs:
           gh release create "$TAG" "${files[@]}" --title "🎬 $NAMES" --notes-file notes.md
 
       - name: नए पात्र repo में सेव करो (अगली बार Gemini की सूची में रहें)
-        if: steps.pick.outputs.count != '0'
+        if: steps.pick.outputs.count != '0' && env.LIBRARY_CHECK != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -170,8 +190,15 @@ jobs:
           git pull --rebase origin "${{ github.ref_name }}"
           git push origin "HEAD:${{ github.ref_name }}"
 
+      - name: Check showcase output
+        if: env.LIBRARY_CHECK == 'true'
+        run: |
+          test -s out/character-showcase.mp4
+          grep -q '/indictts/' out/character-showcase.script.json
+          ffprobe -v error -show_entries stream=codec_name,width,height,duration out/character-showcase.mp4
+
       - name: Artifact (backup)
-        if: always() && steps.pick.outputs.count != '0'
+        if: always() && (env.LIBRARY_CHECK == 'true' || steps.pick.outputs.count != '0')
         uses: actions/upload-artifact@v4
         with:
           name: videos-${{ github.run_number }}

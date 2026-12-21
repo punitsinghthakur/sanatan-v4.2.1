@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {CHARACTERS, CharacterView, allGeneratedCharacterIds, characterName} from './library/characters';
+import {CHARACTERS, CharacterView, allGeneratedCharacterIds, characterName, fitScale} from './library/characters';
 import {BACKGROUNDS, IMAGE_BACKGROUNDS, backgroundInfo} from './library/backgrounds';
 import {Stage} from './library/stage';
 import type {BackgroundId, CharacterId, CharacterRef} from './types';
@@ -18,17 +18,17 @@ export const CharacterGallery: React.FC<{page?: number}> = ({page = 0}) => {
     ...allGeneratedCharacterIds().map((id) => ({id})),
   ].slice(page * 30, page * 30 + 30);
   const cellW = 330;
-  const rowY = Array.from({length: Math.ceil(refs.length / 6)}, (_, i) => 520 + i * 540);
+  const rowY = Array.from({length: Math.ceil(refs.length / 6)}, (_, i) => 475 + i * 540);
   return (
     <AbsoluteFill style={{background: 'linear-gradient(#fdf3e1, #f7d9a8)'}}>
       <svg width={1980} height={rowY.length * 540 + 100}>
         {refs.map((r, i) => (
-          <CharacterView key={i} character={r} x={(i % 6) * cellW + cellW / 2} y={rowY[Math.floor(i / 6)]} scale={r.id === 'ravana' ? 0.52 : 0.82} />
+          <CharacterView key={i} character={r} x={(i % 6) * cellW + cellW / 2} y={rowY[Math.floor(i / 6)]} scale={fitScale(r.id,0.79,149)} />
         ))}
       </svg>
       {refs.map((r, i) => (
-        <div key={i} style={{position: 'absolute', left: (i % 6) * cellW, top: rowY[Math.floor(i / 6)] + 8, width: cellW, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 30, color: '#5a1f0d'}}>
-          {characterName(r)} <span style={{fontSize: 20, opacity: 0.6}}>({r.id === 'devi' ? `devi:${r.devi?.preset}` : r.id})</span>
+        <div key={i} style={{position: 'absolute', left: (i % 6) * cellW, top: rowY[Math.floor(i / 6)] + 8, width: cellW, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 24, color: '#5a1f0d'}}>
+          {characterName(r)} <span style={{fontSize: 17, display: 'block', opacity: 0.78}}>({r.id === 'devi' ? `devi:${r.devi?.preset}` : r.id})</span>
         </div>
       ))}
     </AbsoluteFill>

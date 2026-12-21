@@ -124,6 +124,30 @@ export function scanAssets(ROOT = DEFAULT_ROOT, {write = true} = {}) {
     }
   }
 
+  // The extension is appended to keep existing gallery pages stable.
+  const loadPack = name => readJson(path.join(ROOT, 'custom', name + '.json'), warnings) ?? {};
+  const reserve = id => {
+    if (!/^[a-z][a-z0-9_]*$/.test(id) || builtinChars.includes(id) || Object.hasOwn(characters,id)) {
+      throw Error('Duplicate or invalid character ID: '+id);
+    }
+  };
+  const fauna = loadPack('fauna');
+  const animalIds = new Set(Object.values(fauna).flatMap(group=>Object.keys(group)));
+  for (const [id, raw] of Object.entries(loadPack('legends'))) {
+    reserve(id);
+    const def = sanitizeCustom(raw,catalog.builder,'legends.'+id,warnings);
+    if (raw.companion) {
+      if (!animalIds.has(raw.companion)) throw Error('Unknown companion: '+raw.companion);
+      def.companion=raw.companion;
+    }
+    characters[id]={kind:'custom',def};
+  }
+  for (const [category, group] of Object.entries(fauna)) {
+    for (const [id,[name,shape,coat,accent,gender='male']] of Object.entries(group)) {
+      reserve(id);
+      characters[id]={kind:'animal',name,category,gender,shape};
+    }
+  }
   const manifest = {characters, backgrounds};
   if (write) {
     const out = path.join(ROOT, 'src', 'generated', 'assets.json');
