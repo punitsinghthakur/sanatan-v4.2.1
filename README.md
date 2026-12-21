@@ -1,4 +1,6 @@
-# सनातन सार — script.json से वीडियो (v4.2.2)
+# सनातन सार — script.json से वीडियो (v4.2.3)
+
+**डिफ़ॉल्ट आवाज़ अब Indic-TTS है।** कथावाचक की आवाज़ पुरुष है। संवाद में पात्र के अनुसार पुरुष या महिला आवाज़ चुनी जाती है। मॉडल के लिए HF_TOKEN नहीं चाहिए। पहली बार लगभग 1.52 GB डाउनलोड होगा। पुराने `.env` या GitHub variable में `VOICE_ENGINE=edge` है तो उसे हटाएँ या `indictts` लिखें। एक वीडियो के लिए `--voice edge` अभी भी चलता है।
 
 [V4.2.2 वॉयस फ़िक्स, टेस्ट और सेटअप](VOICE-V4.2.2.md)
 
@@ -6,10 +8,10 @@
 
 Instagram Reels / YouTube Shorts (9:16, **1080×1920, 30fps**) के लिए data-driven वीडियो सिस्टम, Remotion और TypeScript पर बना।
 **नया वीडियो = नई `script.json`।** code छूने की ज़रूरत नहीं।
-किसी पेड API की ज़रूरत नहीं: सीन Gemini (या कोई भी चैट) से बनते हैं और आवाज़ मुफ़्त Edge TTS से।
+किसी पेड API की ज़रूरत नहीं: सीन Gemini (या कोई भी चैट) से बनते हैं और आवाज़ लोकल Indic-TTS से।
 
 ```
-स्क्रिप्ट ──► Gemini (PROMPT_FOR_GEMINI.md) ──► script.json ──► Edge TTS (आवाज़ + शब्दों का समय) ──► Remotion ──► वीडियो.mp4
+स्क्रिप्ट ──► Gemini (PROMPT_FOR_GEMINI.md) ──► script.json ──► Indic-TTS (हिंदी आवाज़) ──► Remotion ──► वीडियो.mp4
 ```
 
 ---
@@ -21,6 +23,9 @@ Instagram Reels / YouTube Shorts (9:16, **1080×1920, 30fps**) के लिए 
 Node.js 18 या नया चाहिए। फिर प्रोजेक्ट फ़ोल्डर में:
 ```bash
 npm install
+# Python 3.11 का अलग environment सक्रिय करके चलाएँ
+python -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r pipeline/requirements-indictts.txt
 npm run studio          # ब्राउज़र में लाइव प्रीव्यू (script.json वाला डेमो)
 ```
 `.env` फ़ाइल ज़रूरी नहीं। आवाज़ बदलनी हो तो `.env.example` को `.env` नाम से कॉपी करें।
@@ -48,7 +53,7 @@ npm run studio          # ब्राउज़र में लाइव प्
 **पाइपलाइन अपने आप ये काम करती है:**
 - Gemini ने ग़लत या पुराना नाम लिखा हो, तो उसे सही नाम में बदल देती है। जैसे `ravan` को `ravana`, `heaven` को `swarg`, `asura` को `daitya`।
 - dialogue में हर लाइन की आवाज़ पात्र के हिसाब से चुनती है: देवी और स्त्री पात्रों के लिए महिला आवाज़, बाकी के लिए पुरुष आवाज़।
-- Edge TTS से हर शब्द का सही समय लेती है, ताकि कराओके सबटाइटल आवाज़ के साथ मिलें।
+- Indic-TTS में टाइमिंग का अनुमान ऑडियो से लगता है। वैकल्पिक Whisper के लिए `--align-words` देखें।
 - आवाज़ें `public/generated/` में बची रहती हैं। narration नहीं बदला, तो दोबारा नहीं बनतीं।
 
 ---
@@ -224,7 +229,8 @@ src/
 ### कथावाचक आवाज़
 | विकल्प | क्या है | कब |
 |---|---|---|
-| `edge` (डिफ़ॉल्ट) | Microsoft Edge की मुफ़्त आवाज़ (मधुर / स्वरा), अब कथा जैसी थोड़ी धीमी और गहरी (`-8%`, `-2Hz`) | रोज़ के लिए, तेज़ |
+| `indictts` (डिफ़ॉल्ट) | AI4Bharat हिंदी FastPitch | कथावाचन और संवाद |
+| `edge` | Microsoft Edge की मुफ़्त आवाज़ (मधुर / स्वरा), अब कथा जैसी थोड़ी धीमी और गहरी (`-8%`, `-2Hz`) | रोज़ के लिए, तेज़ |
 | `parler` | **लोकल AI मॉडल: AI4Bharat Indic Parler-TTS।** आवाज़ कंप्यूटर पर ही बनती है, कोई API नहीं। "कथावाचक" अंदाज़ अंग्रेज़ी विवरण से तय होता है | ज़्यादा भावपूर्ण आवाज़ के लिए, पर धीमा |
 
 **Parler चलाना:**

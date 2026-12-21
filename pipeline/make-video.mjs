@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // ============================================================
-//  script.json → आवाज़ (Edge TTS, मुफ़्त) → वीडियो   (किसी AI API की ज़रूरत नहीं)
+//  script.json → आवाज़ (Indic-TTS, लोकल) → वीडियो   (किसी AI API की ज़रूरत नहीं)
 //
 //  1) PROMPT_FOR_GEMINI.md को Gemini (या कोई भी चैट) में चिपकाएँ, नीचे अपनी स्क्रिप्ट डालें
 //  2) Gemini का जवाब जैसा का तैसा stories/ में सेव करें (जैसे stories/ganesh.json)
 //  3) npm run make -- stories/ganesh.json
 //
 //  विकल्प:
-//    --voice edge|parler|piper|indicf5|indictts|elevenlabs|none   आवाज़ कहाँ से (डिफ़ॉल्ट: edge; parler = लोकल कथावाचक मॉडल)
+//    --voice edge|parler|piper|indicf5|indictts|elevenlabs|none   आवाज़ कहाँ से (डिफ़ॉल्ट: indictts; parler = लोकल कथावाचक मॉडल)
 //    --no-voice                     = --voice none
 //    --refresh-voice                सारी आवाज़ें दोबारा बनाओ
 //    --check                        सिर्फ़ जाँचो, वीडियो मत बनाओ
@@ -51,7 +51,7 @@ if (!inputPath) {
 const baseName = path.basename(inputPath).replace(/\.story\.json$|\.json$|\.txt$|\.md$/i, '');
 const outFile = path.resolve(opt('--out') ?? path.join(ROOT, 'out', `${baseName}.mp4`));
 fs.mkdirSync(path.dirname(outFile), {recursive: true});
-const voiceEngine = flag('--no-voice') ? 'none' : opt('--voice') ?? process.env.VOICE_ENGINE ?? 'edge';
+const voiceEngine = flag('--no-voice') ? 'none' : opt('--voice') ?? (process.env.VOICE_ENGINE?.trim() || 'indictts');
 
 // फ़ोल्डरों से नए पात्र/बैकग्राउंड (custom/characters, public/art) — src/generated/assets.json भी बनता है
 const {manifest, warnings: assetWarnings, catalog} = scanAssets(ROOT);
@@ -395,6 +395,7 @@ try {
     }
   }
   const jobs = plan(script,voiceEngine,genderOf,ROOT);
+  console.log('Voice engine: ' + voiceEngine);
   if (flag('--check')) {
     console.log('✅ script ठीक है (--check: वीडियो नहीं बनाया)');
     process.exit(0);

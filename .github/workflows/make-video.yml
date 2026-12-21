@@ -20,8 +20,8 @@ on:
       voice:
         description: 'आवाज़'
         type: choice
-        options: [edge, parler, piper, indicf5, indictts, none]
-        default: edge
+        options: [indictts, edge, parler, piper, indicf5, none]
+        default: indictts
       watermark:
         description: 'वॉटरमार्क (खाली = channel.config.json वाला, off = बंद)'
         required: false
@@ -38,6 +38,8 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      VOICE: ${{ inputs.voice || vars.VOICE_ENGINE || 'indictts' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -67,12 +69,12 @@ jobs:
 
       # ---- लोकल आवाज़ें (सिर्फ़ voice = parler / piper / indicf5 / indictts चुनने पर) ----
       - name: लोकल आवाज़ इंस्टॉल
-        if: contains(fromJSON('["parler","piper","indicf5","indictts"]'), github.event.inputs.voice || vars.VOICE_ENGINE)
+        if: contains(fromJSON('["parler","piper","indicf5","indictts"]'), env.VOICE)
         # इंस्टॉल फ़ेल हो तब भी पूरा काम न रुके — वीडियो Edge आवाज़ से बन जाएगा
         id: install_voice
         continue-on-error: true
         env:
-          ENGINE: ${{ github.event.inputs.voice || vars.VOICE_ENGINE }}
+          ENGINE: ${{ env.VOICE }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python3 pipeline/check_access.py "$ENGINE"
@@ -107,7 +109,6 @@ jobs:
         env:
           RENDER_CONCURRENCY: 4
           INSTALL_RESULT: ${{ steps.install_voice.outcome }}
-          VOICE: ${{ github.event.inputs.voice || vars.VOICE_ENGINE || 'edge' }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           WM: ${{ github.event.inputs.watermark }}
         run: |
@@ -129,7 +130,7 @@ jobs:
               fi
             elif [ "$VOICE" = "none" ]; then
               node pipeline/make-video.mjs "$f" "${WMARGS[@]}" --no-voice && echo "- ✅ $f (बिना आवाज़)" >> notes.md || echo "- ❌ $f" >> notes.md
-            elif node pipeline/make-video.mjs "$f" "${WMARGS[@]}" 2>&1 | tee run.log; [ ${PIPESTATUS[0]} -eq 0 ]; then
+            elif node pipeline/make-video.mjs "$f" "${WMARGS[@]}" --voice edge 2>&1 | tee run.log; [ ${PIPESTATUS[0]} -eq 0 ]; then
               echo "- ✅ $f" >> notes.md
             else
               echo "VOICE_DEGRADED=1" >> "$GITHUB_ENV"

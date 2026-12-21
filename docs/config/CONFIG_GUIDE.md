@@ -93,7 +93,7 @@
 
 | सेटिंग | मतलब |
 |---|---|
-| `VOICE_ENGINE` | `edge` (मुफ़्त), लोकल: `parler` (कथावाचक), `piper` (तेज़), `indicf5` (आवाज़ की नकल), `indictts` (AI4Bharat); `elevenlabs` या `none` |
+| `VOICE_ENGINE` | `indictts` (डिफ़ॉल्ट), `edge`, `parler`, `piper`, `indicf5`, `elevenlabs` या `none` |
 | `EDGE_VOICE` / `EDGE_VOICE_FEMALE` | पुरुष और स्त्री आवाज़ (`hi-IN-MadhurNeural`, `hi-IN-SwaraNeural`) |
 | `EDGE_RATE` | बोलने की गति, जैसे `-8%` (धीमा) या `+5%` (तेज़) |
 | `EDGE_PITCH` | आवाज़ का भारीपन, जैसे `-2Hz` |

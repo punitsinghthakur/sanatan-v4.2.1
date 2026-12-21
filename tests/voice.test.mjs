@@ -56,3 +56,21 @@ for(const engine of local) test(engine+' refresh and reuse (stub)',async()=>{
  for(const refresh of [false,true,false]) await generate(jobs(engine),{engine,baseName:'test',root,runPython,refresh});
  assert.equal(count,2);
 });
+
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+test('video defaults and explicit engine overrides', () => {
+  const cwd = fileURLToPath(new URL('../', import.meta.url));
+  const check = (engine, ...args) => execFileSync(process.execPath,
+    ['pipeline/make-video.mjs', 'stories/awaz-sample.json', '--check', ...args],
+    {cwd, env:{...process.env, VOICE_ENGINE:engine}, encoding:'utf8'});
+  assert.match(check(' '), /Voice engine: indictts/);
+  assert.match(check('edge'), /Voice engine: edge/);
+  assert.match(check('piper','--voice','edge'), /Voice engine: edge/);
+  assert.match(check('indictts','--no-voice'), /Voice engine: none/);
+  const sample = {settings:{},scenes:[{narration:'कथा'}, {type:'dialogue',left:{id:'devi'},
+    right:{id:'rishi'},lines:[{speaker:'left',text:'प्रश्न'},{speaker:'right',text:'उत्तर'}]}]};
+  const voices = plan(sample,'indictts',id=>id==='devi'?'female':'male',cwd);
+  assert.deepEqual(voices.map(j=>j.opts.gender),['male','female','male']);
+});

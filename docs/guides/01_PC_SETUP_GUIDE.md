@@ -30,7 +30,10 @@ git --version
 3. ये चलाइए (पहली बार 3 से 5 मिनट लगेंगे):
    ```bat
    npm install
-   pip install edge-tts
+   py -3.11 -m venv .venv
+   .venv\Scripts\activate.bat
+   python -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+   python -m pip install -r pipeline/requirements-indictts.txt
    ```
 
 ## 3. जाँच कीजिए कि सब चल रहा है
@@ -83,7 +86,8 @@ npm run make -- out\meri-kahani.script.json
 ```
 
 ### आवाज़ के बारे में
-- **डिफ़ॉल्ट Edge "मधुर":** इसके लिए इंटरनेट चाहिए, कोई मॉडल डाउनलोड नहीं करना पड़ता।
+- **डिफ़ॉल्ट Indic-TTS** के लिए पहली बार लगभग 1.52 GB डाउनलोड होगा। हर नए CMD में `.venv\Scripts\activate.bat` चलाएँ।
+- **वैकल्पिक Edge (`--voice edge`):** इसके लिए इंटरनेट चाहिए, कोई मॉडल डाउनलोड नहीं करना पड़ता।
 - **Parler कथावाचक मॉडल (`--voice parler`):** ये मॉडल zip में नहीं है, क्योंकि ये लगभग 3.5 GB का है। पहले `pip install -r pipeline/requirements-parler.txt` चलाइए। फिर पहली बार `--voice parler` चलाने पर मॉडल अपने आप डाउनलोड होकर PC में सेव हो जाता है, और उसके बाद बिना इंटरनेट के चलता है।
 - `node_modules` (300–400 MB) भी zip में नहीं होता। वो `npm install` चलाने पर अपने आप आ जाता है।
 - आवाज़ से जुड़ी पूरी जानकारी `README.md` के "कथावाचक आवाज़" वाले हिस्से में है।
