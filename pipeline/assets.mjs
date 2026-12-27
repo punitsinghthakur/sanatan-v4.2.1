@@ -8,6 +8,7 @@
 //      <id>.json  {"name": "...", "gender": "male|female", "aura": "divine|dark|calm|none", "height": 480}
 //  public/art/backgrounds/<id>.jpg|png  → फ़ोटो वाला बैकग्राउंड
 //      <id>.json  {"name": "...", "particles": "golden_dust", "desc": "..."}
+//  दोनों की .json में "channel": "horror" लिखें तो फ़ोटो सिर्फ़ उस चैनल को मिलती है
 //
 //  अपने आप चलता है (npm run make / studio / prompt), हाथ से: npm run assets
 // ============================================================
@@ -30,7 +31,7 @@ const readJson = (f, warnings) => {
 };
 
 // पात्र-विवरण की जाँच (ग़लत विकल्प हटाता है)
-export function sanitizeCustom(def, builder, where, warnings) {
+export function sanitizeCustom(def, builder, where, warnings, moods = ['calm', 'angry', 'serious', 'blessing']) {
   const out = {};
   if (!def || typeof def !== 'object') return out;
   const enums = ['gender', 'size', 'face', 'head', 'beard', 'outfit', 'jewelry', 'tilak', 'vahana', 'aura', 'age'];
@@ -54,7 +55,7 @@ export function sanitizeCustom(def, builder, where, warnings) {
         return ok;
       });
     } else if (k === 'mood') {
-      if (['calm', 'angry', 'serious', 'blessing'].includes(v)) out.mood = v;
+      if (moods.includes(v)) out.mood = v;
     } else if (builder.colorFields.includes(k) || builder.textFields.includes(k)) {
       if (typeof v === 'string') out[k] = v;
     }
@@ -104,7 +105,7 @@ export function scanAssets(ROOT = DEFAULT_ROOT, {write = true} = {}) {
       }
       const metaFile = path.join(artChars, `${base}.json`);
       const meta = fs.existsSync(metaFile) ? readJson(metaFile, warnings) ?? {} : {};
-      characters[id] = {kind: 'image', src: `art/characters/${f}`, variants, name: meta.name ?? base, gender: meta.gender === 'female' ? 'female' : 'male', aura: meta.aura ?? 'none', height: meta.height, halfWidth: meta.halfWidth, desc: meta.desc};
+      characters[id] = {kind: 'image', src: `art/characters/${f}`, variants, name: meta.name ?? base, gender: meta.gender === 'female' ? 'female' : 'male', aura: meta.aura ?? 'none', height: meta.height, halfWidth: meta.halfWidth, desc: meta.desc, ...(meta.channel ? {channel: meta.channel} : {})};
     }
   }
 
@@ -120,7 +121,7 @@ export function scanAssets(ROOT = DEFAULT_ROOT, {write = true} = {}) {
       }
       const metaFile = path.join(artBgs, `${base}.json`);
       const meta = fs.existsSync(metaFile) ? readJson(metaFile, warnings) ?? {} : {};
-      backgrounds[id] = {src: `art/backgrounds/${f}`, name: meta.name ?? base, particles: catalog.particles.includes(meta.particles) ? meta.particles : 'none', desc: meta.desc};
+      backgrounds[id] = {src: `art/backgrounds/${f}`, name: meta.name ?? base, particles: meta.particles && (meta.channel || catalog.particles.includes(meta.particles)) ? meta.particles : 'none', desc: meta.desc, ...(meta.channel ? {channel: meta.channel} : {})};
     }
   }
 

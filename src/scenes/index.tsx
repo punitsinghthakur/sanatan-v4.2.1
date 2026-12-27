@@ -5,6 +5,8 @@ import {Stage} from '../library/stage';
 import {Dim, DosDontsCard, MistakeCard, NamePlate, PopText, ShlokaCard, SpeechBubble} from '../library/overlays';
 import {FONT, HEADING_FONT, PALETTE} from '../theme';
 import type {ResolvedScene} from '../types';
+import {ChannelCtx, useIsHorror} from '../themeContext';
+import {CliffhangerScene, HorrorHook, HorrorOutro, JumpScareScene, NarrationScene, TextCardScene} from './horror';
 
 // ============================================================
 //  9 सीन टेम्पलेट। हर टेम्पलेट को पूरा ResolvedScene मिलता है।
@@ -89,6 +91,8 @@ const DialogueScene: React.FC<{s: S<'dialogue'>}> = ({s}) => {
   const look = useCharLookup();
   const frame = useCurrentFrame();
   const enter = useRise(0);
+  const accent = useIsHorror() ? '#e0202b' : PALETTE.gold;
+  const chipText = useIsHorror() ? '#ece6d6' : PALETTE.gold;
   const lines = s.resolvedLines ?? [];
   let idx = 0;
   lines.forEach((l, i) => {
@@ -116,9 +120,9 @@ const DialogueScene: React.FC<{s: S<'dialogue'>}> = ({s}) => {
         </g>
       </Stage>
       {line && <SpeechBubble key={idx} words={line.words} text={line.text} top={240} tailX={line.speaker === 'left' ? 150 : 490} start={line.startFrame} />}
-      <div style={{position: 'absolute', top: 150, left: 40, right: 40, display: 'flex', justifyContent: 'space-between', fontFamily: HEADING_FONT, fontSize: 32, color: PALETTE.gold}}>
+      <div style={{position: 'absolute', top: 150, left: 40, right: 40, display: 'flex', justifyContent: 'space-between', fontFamily: HEADING_FONT, fontSize: 32, color: chipText}}>
         {(['left', 'right'] as const).map((side) => (
-          <span key={side} style={{opacity: 1 - 0.45 * dimOf(side), background: 'rgba(40,10,0,0.7)', padding: '0 18px 4px', borderRadius: 20, border: `2px solid ${PALETTE.gold}`}}>
+          <span key={side} style={{opacity: 1 - 0.45 * dimOf(side), background: 'rgba(40,10,0,0.7)', padding: '0 18px 4px', borderRadius: 20, border: `2px solid ${accent}`}}>
             {look.name(side === 'left' ? s.left : s.right)}
           </span>
         ))}
@@ -326,9 +330,8 @@ const MistakeScene: React.FC<{s: S<'mistake_card'>}> = ({s}) => {
   );
 };
 
-export const ChannelCtx = React.createContext<{name?: string; handle?: string}>({});
-
 export const SceneView: React.FC<{scene: ResolvedScene}> = ({scene}) => {
+  const horror = useIsHorror();
   switch (scene.type) {
     case 'title':
       return <TitleScene s={scene} />;
@@ -343,11 +346,19 @@ export const SceneView: React.FC<{scene: ResolvedScene}> = ({scene}) => {
     case 'shloka_card':
       return <ShlokaScene s={scene} />;
     case 'hook':
-      return <HookScene s={scene} />;
+      return horror ? <HorrorHook s={scene} /> : <HookScene s={scene} />;
     case 'moral_takeaway':
       return <MoralScene s={scene} />;
     case 'outro_cta':
-      return <OutroScene s={scene} />;
+      return horror ? <HorrorOutro s={scene} /> : <OutroScene s={scene} />;
+    case 'narration':
+      return <NarrationScene s={scene} />;
+    case 'text_card':
+      return <TextCardScene s={scene} />;
+    case 'jump_scare':
+      return <JumpScareScene s={scene} />;
+    case 'cliffhanger':
+      return <CliffhangerScene s={scene} />;
     case 'mistake_card':
       return <MistakeScene s={scene} />;
     default:

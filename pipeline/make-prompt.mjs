@@ -16,6 +16,7 @@ const {manifest, catalog} = scanAssets(ROOT);
 // समूह (category) के हिसाब से सूची
 const groups = {};
 for (const [id, c] of Object.entries(manifest.characters)) {
+  if (c.channel) continue; // दूसरे चैनल की फ़ोटो
   const d = c.kind === 'custom' ? c.def : c;
   const g = c.kind === 'image' ? 'फ़ोटो वाले पात्र' : d.category ?? 'अन्य';
   (groups[g] ??= []).push(`- \`${id}\` — ${d.name ?? id}${d.desc ? ` (${d.desc})` : ''}`);
@@ -24,7 +25,7 @@ const ORDER = ['देवता', 'अवतार', 'देवी', 'राम�
 const extraChars = Object.keys(groups)
   .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99))
   .map((g) => `\n### ${g}\n${groups[g].join('\n')}`);
-const extraBgs = Object.entries(manifest.backgrounds).map(([id, b]) => `- \`${id}\` — ${b.name ?? id}${b.desc ? ` (${b.desc})` : ''} [फ़ोटो]`);
+const extraBgs = Object.entries(manifest.backgrounds).filter(([, b]) => !b.channel).map(([id, b]) => `- \`${id}\` — ${b.name ?? id}${b.desc ? ` (${b.desc})` : ''} [फ़ोटो]`);
 const b = catalog.builder;
 const example = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8'));
 let CH = {name: 'सनातन सार', handle: '@sanatan.saar'};

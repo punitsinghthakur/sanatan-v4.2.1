@@ -3,6 +3,7 @@ import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FONT, HEADING_FONT, PALETTE, SAFE, VIDEO} from '../theme';
 import type {ListItem, WordTiming} from '../types';
 import {IconSvg} from './icons';
+import {useIsHorror} from '../themeContext';
 
 const shadow = '0 5px 0 rgba(0,0,0,0.35), 0 0 18px rgba(0,0,0,0.25)';
 
@@ -12,19 +13,21 @@ export const PopText: React.FC<{lines: string[]; top: number; start?: number; si
   top,
   start = 6,
   size = 80,
-  colors = [PALETTE.gold, PALETTE.white],
+  colors,
   font = HEADING_FONT,
   left = 36,
   right = 36,
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const horror = useIsHorror();
+  const palette = colors ?? (horror ? ['#e0202b', '#ece6d6'] : [PALETTE.gold, PALETTE.white]);
   return (
     <div style={{position: 'absolute', top, left, right, textAlign: 'center', fontFamily: font, fontWeight: font === FONT ? 900 : 400, fontSize: size, lineHeight: 1.25}}>
       {lines.map((line, i) => {
         const s = spring({frame: frame - start - i * 6, fps, config: {damping: 10, mass: 0.6}});
         return (
-          <div key={i} style={{color: colors[Math.min(i, colors.length - 1)], transform: `scale(${s})`, opacity: Math.min(1, s), textShadow: shadow, WebkitTextStroke: '6px rgba(50,15,0,0.85)', paintOrder: 'stroke fill'}}>
+          <div key={i} style={{color: palette[Math.min(i, palette.length - 1)], transform: `scale(${s})`, opacity: Math.min(1, s), textShadow: shadow, WebkitTextStroke: horror ? '6px rgba(3,5,9,0.9)' : '6px rgba(50,15,0,0.85)', paintOrder: 'stroke fill'}}>
             {line}
           </div>
         );
@@ -61,6 +64,7 @@ export const KineticSubtitle: React.FC<{text: string; words?: WordTiming[]; voic
   offsetFrames = 0,
 }) => {
   const frame = useCurrentFrame() - offsetFrames;
+  const horror = useIsHorror();
   const {fps} = useVideoConfig();
   const timings = buildTimings(text, words, Math.max(1, voiceFrames) / fps);
   if (timings.length === 0) return null;
@@ -115,10 +119,10 @@ export const KineticSubtitle: React.FC<{text: string; words?: WordTiming[]; voic
               key={i}
               style={{
                 display: 'inline-block',
-                transform: `scale(${pop})`,
-                color: key ? (spoken ? PALETTE.gold : '#f6c34499') : spoken ? PALETTE.white : 'rgba(255,255,255,0.5)',
-                textShadow: key && spoken ? '0 0 14px rgba(255,170,0,0.7)' : undefined,
-                borderBottom: active ? `4px solid ${PALETTE.saffron}` : '4px solid transparent',
+                transform: horror && key && spoken ? `translate(${Math.sin(frame * 2.3 + i) * 1.8}px, ${Math.cos(frame * 2.9 + i) * 1.8}px) scale(${pop})` : `scale(${pop})`,
+                color: key ? (horror ? (spoken ? '#ff3b42' : '#ff3b4299') : spoken ? PALETTE.gold : '#f6c34499') : spoken ? PALETTE.white : 'rgba(255,255,255,0.5)',
+                textShadow: key && spoken ? (horror ? '0 0 14px rgba(255,20,30,0.75)' : '0 0 14px rgba(255,170,0,0.7)') : undefined,
+                borderBottom: active ? `4px solid ${horror ? '#e0202b' : PALETTE.saffron}` : '4px solid transparent',
               }}
             >
               {w.text}
@@ -154,6 +158,12 @@ export const NamePlate: React.FC<{text: string; top: number; start?: number}> = 
   const {fps} = useVideoConfig();
   const s = spring({frame: frame - start, fps, config: {damping: 15}});
   const shine = interpolate(frame - start, [10, 40], [-40, 140], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  if (useIsHorror())
+    return (
+      <div style={{position: 'absolute', top, width: '100%', display: 'flex', justifyContent: 'center'}}>
+        <div style={{transform: `scaleX(${s})`, background: 'rgba(6,9,13,0.88)', color: '#ece6d6', fontFamily: HEADING_FONT, fontSize: 52, padding: '2px 40px 8px', borderLeft: '8px solid #e0202b', borderRight: '8px solid #e0202b'}}>{text}</div>
+      </div>
+    );
   return (
     <div style={{position: 'absolute', top, width: '100%', display: 'flex', justifyContent: 'center'}}>
       <div style={{position: 'relative', transform: `scaleX(${s})`}}>
@@ -186,15 +196,17 @@ export const SpeechBubble: React.FC<{text: string; words?: WordTiming[]; top: nu
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const s = spring({frame: frame - start, fps, config: {damping: 12}});
+  const horror = useIsHorror();
+  const paper = horror ? '#ddd6c4' : PALETTE.white;
   return (
     <div style={{position: 'absolute', top, left: 40, right: 40, transform: `scale(${0.6 + 0.4 * s})`, opacity: s, transformOrigin: `${tailX}px 100%`}}>
-      <div style={{position: 'relative', background: PALETTE.white, borderRadius: 30, padding: '18px 26px 22px', fontFamily: FONT, fontWeight: 700, fontSize: 38, lineHeight: 1.45, color: PALETTE.ink, textAlign: 'center', boxShadow: '0 8px 0 rgba(0,0,0,0.3)'}}>
+      <div style={{position: 'relative', background: paper, borderRadius: 30, padding: '18px 26px 22px', fontFamily: FONT, fontWeight: 700, fontSize: 38, lineHeight: 1.45, color: PALETTE.ink, textAlign: 'center', boxShadow: '0 8px 0 rgba(0,0,0,0.3)'}}>
         {words?.length === text.trim().split(/\s+/).length ? text.trim().split(/\s+/).map((token,i) => {
           const t = (frame-start)/fps;
           const active = t >= words[i].start && t < words[i].end;
-          return <span key={i} style={{color:active ? '#ad3700' : undefined}}>{token} </span>;
+          return <span key={i} style={{color:active ? (horror ? '#c0101a' : '#ad3700') : undefined}}>{token} </span>;
         }) : text}
-        <div style={{position: 'absolute', left: tailX - 18, bottom: -30, width: 0, height: 0, borderLeft: '18px solid transparent', borderRight: '18px solid transparent', borderTop: `32px solid ${PALETTE.white}`}} />
+        <div style={{position: 'absolute', left: tailX - 18, bottom: -30, width: 0, height: 0, borderLeft: '18px solid transparent', borderRight: '18px solid transparent', borderTop: `32px solid ${paper}`}} />
       </div>
     </div>
   );

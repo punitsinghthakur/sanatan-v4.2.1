@@ -1,7 +1,10 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {BackgroundId, Camera, Particles} from '../types';
-import {Background, backgroundInfo} from './backgrounds';
+import {BACKGROUNDS, Background, backgroundInfo} from './backgrounds';
+import {HorrorParticleLayer, isHorrorParticles} from './horror/effects';
+import {HORROR_BACKGROUNDS} from './horror/backgrounds';
+import {useIsHorror} from '../themeContext';
 
 // ============================================================
 //  मंच = बैकग्राउंड + कण (particles) + पात्र, एक कैमरे के अंदर।
@@ -25,6 +28,12 @@ export const useCameraTransform = (camera: Camera = 'slowZoomIn') => {
       return `scale(1.1) translateX(${30 - 60 * t}px)`;
     case 'panRight':
       return `scale(1.1) translateX(${-30 + 60 * t}px)`;
+    case 'slowPushIn':
+      return `scale(${1 + 0.24 * t})`;
+    case 'shake':
+      return `scale(1.08) translate(${Math.sin(frame * 1.9) * 5}px, ${Math.cos(frame * 2.3) * 5}px)`;
+    case 'dutchTilt':
+      return `scale(${1.2 + 0.06 * t}) rotate(${-4 - 2 * t}deg)`;
     case 'slowZoomIn':
     default:
       return `scale(${1 + 0.1 * t})`;
@@ -142,12 +151,17 @@ export const Stage: React.FC<{background: BackgroundId; camera?: Camera; particl
 }) => {
   const cam = useCameraTransform(camera);
   const p = particles ?? backgroundInfo(background)?.particles ?? 'none';
+  const horror = useIsHorror();
+  // सनातन वाले बैकग्राउंड हॉरर में आएँ तो रात जैसे दिखें (फ़ोटो को नहीं छेड़ते)
+  const night = horror && background in BACKGROUNDS && !(background in HORROR_BACKGROUNDS);
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
       <g style={{transform: `${cam === 'none' ? '' : cam} ${extraTransform}`, transformOrigin: '360px 700px'}}>
         <Background id={background} />
+        {night && <rect x={-100} y={-100} width={W + 200} height={H + 200} fill="#2c4460" style={{mixBlendMode: 'multiply'}} />}
         <ParticleLayer kind={p} />
         {children}
+        {isHorrorParticles(p) && <HorrorParticleLayer kind={p} />}
       </g>
     </svg>
   );

@@ -1,9 +1,10 @@
 import React, {createContext, useContext, useId} from 'react';
 import {useCurrentFrame} from 'remotion';
-import type {BuiltinCharacterId, CharacterId, CharacterRef, CustomCharacter, Mood} from '../../types';
+import type {BuiltinCharacterId, CharacterId, CharacterRef, CustomCharacter, HorrorCharacterId, Mood} from '../../types';
 import {CompositeFigure, ImageCharacter, ImageFigure, customHalfWidth} from './custom';
 import generated from '../../generated/assets.json';
 import {FaceCtx} from './parts';
+import {HORROR_CHARACTERS} from '../horror/characters';
 import {Bhakt, Bhaktin, Brahma, Daitya, Devi, FigureProps, Ganesha, Hanuman, Krishna, Ram, Ravan, Rishi, Shiva, Vishnu, resolveDevi} from './figures';
 
 // ============================================================
@@ -58,6 +59,11 @@ const resolveChar = (id: CharacterId, inline: Record<string, CustomCharacter>): 
   if (builtin) {
     const Fig = builtin.component;
     return {...builtin, render: (frame, ref) => <Fig frame={frame} opts={id === 'devi' ? resolveDevi(ref.devi) : undefined} />};
+  }
+  const horror = HORROR_CHARACTERS[id as HorrorCharacterId];
+  if (horror) {
+    const Fig = horror.component;
+    return {...horror, render: (frame) => <Fig frame={frame} />};
   }
   const g = GENERATED[id];
   const def = inline[id] ?? (g?.kind === 'custom' ? g.def : undefined);

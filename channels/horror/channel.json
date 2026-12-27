@@ -1,0 +1,40 @@
+{
+  "_help": "हॉरर चैनल की सेटिंग। चैनल का नाम यहीं बदलें: channel.name, channel.handle और watermark.text",
+  "theme": "horror",
+  "channel": {
+    "name": "HORROR_CHANNEL",
+    "handle": "@horror_channel"
+  },
+  "watermark": {
+    "enabled": true,
+    "text": "HORROR_CHANNEL",
+    "opacity": 0.4,
+    "size": 22,
+    "speed": 1
+  },
+  "bgm": {
+    "src": "audio/bgm/horror_drone.mp3",
+    "volume": 0.5,
+    "duckTo": 0.2
+  },
+  "settings": {
+    "narrator": {"gender": "male", "rate": "-12%", "pitch": "-6Hz"},
+    "voiceProfiles": {
+      "ghost": {"rate": "-22%", "pitch": "-18Hz"},
+      "chudail": {"rate": "-18%", "pitch": "-14Hz"},
+      "shadow_figure": {"rate": "-24%", "pitch": "-25Hz"},
+      "skeleton": {"rate": "-10%", "pitch": "-14Hz"},
+      "tantrik": {"rate": "-10%", "pitch": "-12Hz"}
+    },
+    "subtitles": true,
+    "sceneGap": 0.35,
+    "lineGap": 0.35,
+    "debugSafeZone": false
+  },
+  "fallback": {"character": "village_man", "background": "lonely_road"},
+  "aliases": {
+    "characters": {"bhoot": "ghost", "bhut": "ghost", "aatma": "ghost", "spirit": "ghost", "witch": "chudail", "churail": "chudail", "dayan": "chudail", "shadow": "shadow_figure", "saya": "shadow_figure", "kankal": "skeleton", "man": "village_man", "boy": "child", "woman": "village_woman", "girl": "village_woman", "budhiya": "old_woman", "aghori": "tantrik", "baba": "tantrik"},
+    "backgrounds": {"haveli": "haunted_haveli", "graveyard": "shamshan", "cemetery": "shamshan", "road": "lonely_road", "highway": "lonely_road", "room": "old_room", "bedroom": "shayan_kaksh", "cave": "old_cave", "village": "gaon", "forest": "lonely_road", "dark_forest": "lonely_road"},
+    "types": {"scare": "jump_scare", "jumpscare": "jump_scare", "moral_takeaway": "text_card", "moral": "text_card", "disclaimer": "text_card", "outro": "outro_cta", "cta": "outro_cta", "character": "single_character"}
+  }
+}

@@ -6,6 +6,9 @@ import {Stage} from './library/stage';
 import type {BackgroundId, CharacterId, CharacterRef} from './types';
 import {FONT} from './theme';
 import {ICONS, IconSvg} from './library/icons';
+import {ChannelCtx} from './themeContext';
+import {HORROR_CHARACTERS} from './library/horror/characters';
+import {HORROR_BACKGROUNDS} from './library/horror/backgrounds';
 import './fonts';
 
 // लाइब्रेरी की सब चीज़ें एक नज़र में (npm run studio → CharacterGallery / BackgroundGallery)
@@ -52,6 +55,26 @@ export const BackgroundGallery: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// हॉरर: ऊपर हर बैकग्राउंड, नीचे हर पात्र
+export const HorrorGallery: React.FC = () => (
+  <ChannelCtx.Provider value={{theme: 'horror'}}>
+    <AbsoluteFill style={{background: '#2a3a42'}}>
+      {(Object.keys(HORROR_BACKGROUNDS) as (keyof typeof HORROR_BACKGROUNDS)[]).map((id, i) => (
+        <div key={id} style={{position: 'absolute', left: i * 360, top: 0, width: 360, height: 640, overflow: 'hidden'}}>
+          <div style={{width: 720, height: 1280, transform: 'scale(0.5)', transformOrigin: '0 0', position: 'relative'}}>
+            <Stage background={id} camera="static" />
+          </div>
+        </div>
+      ))}
+      <svg width={1440} height={640} style={{position: 'absolute', top: 640}}>
+        {(Object.keys(HORROR_CHARACTERS) as CharacterId[]).map((id, i) => (
+          <CharacterView key={id} character={{id}} x={180 + i * 360} y={590} scale={1.15} />
+        ))}
+      </svg>
+    </AbsoluteFill>
+  </ChannelCtx.Provider>
+);
 
 export const characterGalleryPages = () => Math.ceil((Object.keys(CHARACTERS).length - 1 + 5 + allGeneratedCharacterIds().length) / 30);
 export const galleryHeights = () => {

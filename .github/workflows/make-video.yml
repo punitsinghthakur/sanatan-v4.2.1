@@ -169,7 +169,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add custom/characters PROMPT_FOR_GEMINI.md docs/prompts/01_PROMPT_FOR_GEMINI.md src/generated/assets.json
+          git add custom/characters channels PROMPT_FOR_GEMINI.md docs/prompts/01_PROMPT_FOR_GEMINI.md src/generated/assets.json
           if git diff --cached --quiet; then echo "कोई नया पात्र नहीं"; exit 0; fi
           git commit -m "नए पात्र जोड़े: $(sort -u out/new-characters.txt 2>/dev/null | paste -sd ', ' -)"
           git pull --rebase origin "${{ github.ref_name }}"

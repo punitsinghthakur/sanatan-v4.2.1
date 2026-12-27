@@ -3,13 +3,15 @@
   "version": "4.2.1",
   "description": "Script to 2D explainer reel video (Remotion)",
   "scripts": {
-    "test": "node --test tests/voice.test.mjs",
+    "test": "node --test tests/voice.test.mjs tests/horror.test.mjs",
     "make": "node pipeline/make-video.mjs",
     "prompt": "node pipeline/make-prompt.mjs",
+    "prompt:horror": "node pipeline/channels.mjs horror",
     "studio": "node pipeline/assets.mjs && remotion studio src/index.ts",
     "render:sample": "node pipeline/assets.mjs && remotion render src/index.ts Video out/sample.mp4",
     "render:demo": "remotion render src/index.ts Video out/all-scenes.mp4 --props=examples/all-scenes.json",
     "gallery": "node pipeline/assets.mjs && remotion still src/index.ts CharacterGallery out/characters.png --frame=20 && remotion still src/index.ts BackgroundGallery out/backgrounds.png --frame=20 && remotion still src/index.ts IconGallery out/icons.png",
+    "gallery:horror": "remotion still src/index.ts HorrorGallery out/horror.png --frame=20",
     "typecheck": "tsc",
     "assets": "node pipeline/assets.mjs"
   },

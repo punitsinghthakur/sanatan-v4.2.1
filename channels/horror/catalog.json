@@ -1,0 +1,42 @@
+{
+  "_note": "हॉरर चैनल में मान्य चीज़ें। बदलने के बाद: npm run prompt:horror",
+  "characters": {
+    "ghost": {"desc": "भूत — सफ़ेद, धुँधला, हवा में तैरता", "gender": "male"},
+    "chudail": {"desc": "चुड़ैल — बिखरे बाल, सफ़ेद साड़ी, उल्टे पैर", "gender": "female"},
+    "shadow_figure": {"desc": "काली परछाईं — सिर्फ़ आकृति और लाल आँखें", "gender": "male"},
+    "skeleton": {"desc": "कंकाल", "gender": "male"}
+  },
+  "moods": ["calm", "serious", "angry", "scared", "shocked", "evil"],
+  "backgrounds": {
+    "haunted_haveli": "भूतिया हवेली — रात, चाँद, टिमटिमाती खिड़की में परछाईं",
+    "shamshan": "श्मशान — जलती चिता, मटके, सूखा पेड़",
+    "lonely_road": "अकेली सड़क — पीपल का पेड़, टिमटिमाता खंभा",
+    "old_room": "पुराना कमरा — झूलता बल्ब, अधखुला दरवाज़ा, चारपाई",
+    "shayan_kaksh": "सोने का कमरा (रात) — पलंग, आईना, खिड़की",
+    "old_cave": "अँधेरी गुफा",
+    "gaon": "गाँव (रात) — खेत, झोपड़ियाँ, कुआँ"
+  },
+  "cameras": ["static", "slowZoomIn", "slowZoomOut", "panLeft", "panRight", "slowPushIn", "shake", "dutchTilt"],
+  "particles": ["fog", "rain", "lightning", "ash", "none"],
+  "transitions": ["glitch", "blackout_flicker", "fog_fade", "cut"],
+  "sfx": {
+    "heartbeat": "धड़कन (3 सेकंड)",
+    "door_creak": "दरवाज़े की चरमराहट",
+    "wind_howl": "हवा का शोर",
+    "thunder": "बादल गरजना",
+    "whisper": "फुसफुसाहट",
+    "glitch_noise": "बिजली जैसी खड़खड़",
+    "jump_scare_hit": "अचानक तेज़ आवाज़ (jump_scare में अपने आप लगती है)"
+  },
+  "sceneTypes": {
+    "hook": "पहले 3 सेकंड, डर जगाने वाला सवाल। fields: text (1–3 छोटी लाइनें), highlight (एक शब्द), character?",
+    "text_card": "काली स्क्रीन पर टाइप होता टेक्स्ट: तारीख़, जगह, या \"एक काल्पनिक कहानी\"। fields: lines (1–3)",
+    "narration": "सिर्फ़ माहौल, आवाज़ और सबटाइटल। ज़्यादातर कहानी इसी से। fields: narration, character?",
+    "single_character": "एक पात्र पास से, नाम की पट्टी के साथ। fields: character, nameplate?, caption?",
+    "dialogue": "दो पात्रों की बातचीत। fields: left, right, lines [{speaker: left|right, text, mood?}]",
+    "jump_scare": "अचानक डरावना चेहरा, लगभग 1.3 सेकंड। narration मत दो। fields: character (ghost, chudail, shadow_figure या skeleton)",
+    "cliffhanger": "अधूरा अंत। fields: lines (1–2), cta? (जैसे \"भाग 2 के लिए फ़ॉलो करें\"), character?",
+    "outro_cta": "चैनल का नाम और Follow। fields: cta?, character?",
+    "title": "शीर्षक। fields: title (1–2 लाइनें), subtitle?, character?"
+  }
+}

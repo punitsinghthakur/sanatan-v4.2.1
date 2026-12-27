@@ -134,6 +134,12 @@ export const Face: React.FC<{
   } else if (mood === 'serious') {
     eyeStyle = eyes === 'closed' ? 'open' : 'serious';
     if (mouth !== 'none') mouthStyle = 'line';
+  } else if (mood === 'evil') {
+    eyeStyle = 'angry';
+    if (mouth !== 'none') mouthStyle = 'smile';
+  } else if (mood === 'scared' || mood === 'shocked') {
+    eyeStyle = 'open';
+    if (mouth !== 'none') mouthStyle = 'open';
   } else if (mood === 'blessing') {
     eyeStyle = 'closed';
     if (mouth !== 'none') mouthStyle = 'smile';
@@ -166,6 +172,21 @@ export const Face: React.FC<{
         <>
           <ellipse cx={x - ex} cy={ey} rx={6 * k} ry={7.5 * k * b} fill={INK} />
           <ellipse cx={x + ex} cy={ey} rx={6 * k} ry={7.5 * k * b} fill={INK} />
+        </>
+      )}
+      {/* डर: फटी आँखें, ऊपर उठी भौंहें */}
+      {(mood === 'scared' || mood === 'shocked') && (
+        <>
+          {[-1, 1].map((d) => (
+            <g key={d}>
+              <ellipse cx={x + d * ex} cy={ey} rx={11 * k} ry={(mood === 'shocked' ? 14 : 12) * k * b} fill="#fff" stroke={INK} strokeWidth={2 * k} />
+              <circle cx={x + d * ex} cy={ey} r={4 * k * b} fill={INK} />
+            </g>
+          ))}
+          <g transform={`translate(0, ${-6 * k})`}>
+            {brow(-1, -4)}
+            {brow(1, -4)}
+          </g>
         </>
       )}
       {eyeStyle === 'angry' && (

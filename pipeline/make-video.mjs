@@ -13,6 +13,7 @@
 //    --check                        सिर्फ़ जाँचो, वीडियो मत बनाओ
 //    --safe-zone                    Instagram UI के हिस्से लाल रंग में दिखाओ (जाँच के लिए)
 //    --out <file.mp4>               आउटपुट का नाम
+//    --channel horror|sanatan       कौन सा चैनल (channels/<नाम>)। stories/horror/ की फ़ाइलों में अपने आप horror
 // ============================================================
 
 import {plan,generate} from './voices.mjs';
@@ -23,6 +24,7 @@ import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
 import {sanitizeCustom, scanAssets} from './assets.mjs';
 import {writePrompt} from './make-prompt.mjs';
+import {detectChannel, loadChannel, writeChannelPrompt} from './channels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -42,10 +44,10 @@ const opt = (n) => {
   const i = args.indexOf(n);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const VALUE_FLAGS = ['--out', '--voice', '--watermark'];
+const VALUE_FLAGS = ['--out', '--voice', '--watermark', '--channel'];
 const inputPath = args.find((a, i) => !a.startsWith('--') && !VALUE_FLAGS.includes(args[i - 1]));
 if (!inputPath) {
-  console.log('उपयोग: npm run make -- <script.json> [--voice edge|parler|piper|indicf5|indictts|elevenlabs|none] [--check] [--safe-zone] [--watermark "नाम"|off] [--out out/video.mp4]');
+  console.log('उपयोग: npm run make -- <script.json> [--voice edge|parler|piper|indicf5|indictts|elevenlabs|none] [--channel horror] [--check] [--safe-zone] [--watermark "नाम"|off] [--out out/video.mp4]');
   process.exit(1);
 }
 const baseName = path.basename(inputPath).replace(/\.story\.json$|\.json$|\.txt$|\.md$/i, '');
@@ -54,7 +56,19 @@ fs.mkdirSync(path.dirname(outFile), {recursive: true});
 const voiceEngine = flag('--no-voice') ? 'none' : opt('--voice') ?? process.env.VOICE_ENGINE ?? 'edge';
 
 // फ़ोल्डरों से नए पात्र/बैकग्राउंड (custom/characters, public/art) — src/generated/assets.json भी बनता है
-const {manifest, warnings: assetWarnings, catalog} = scanAssets(ROOT);
+let channel = null;
+try {
+  const id = detectChannel(ROOT, inputPath, opt('--channel') ?? (flag('--channel') ? '' : undefined));
+  if (id) channel = loadChannel(ROOT, id);
+} catch (e) {
+  console.error('❌', e.message);
+  process.exit(1);
+}
+const {manifest, warnings: assetWarnings, catalog} = channel ?? scanAssets(ROOT);
+if (!channel) for (const group of Object.values(manifest)) for (const [id, x] of Object.entries(group)) if (x.channel) delete group[id]; // दूसरे चैनल की फ़ोटो
+// चैनल का अपना डिफ़ॉल्ट पात्र/बैकग्राउंड, वरना सनातन वाला
+const fb = (id) => channel?.config.fallback.character ?? id;
+const FALLBACK_BG = channel?.config.fallback.background ?? 'temple';
 let CHARS = [...Object.keys(catalog.characters), ...Object.keys(manifest.characters)];
 const BGS = [...Object.keys(catalog.backgrounds), ...Object.keys(manifest.backgrounds)];
 const TYPES = Object.keys(catalog.sceneTypes);
@@ -63,10 +77,10 @@ let inlineChars = {};
 const genderOf = (id) => inlineChars[id]?.gender ?? catalog.characters[id]?.gender ?? (manifest.characters[id]?.kind === 'custom' ? manifest.characters[id].def.gender : manifest.characters[id]?.gender) ?? 'male';
 
 // पुराने/ग़लत नाम → सही नाम
-const CHAR_ALIAS = {kumbhakarna: 'kumbhkaran', kumbhkarna: 'kumbhkaran', meghnath: 'meghnad', indrajit: 'meghnad', bhishm: 'bhishma', drona: 'dronacharya', dronachary: 'dronacharya', yama: 'yamraj', yamaraj: 'yamraj', kubera: 'kuber', surya_dev: 'surya', suryadev: 'surya', narada: 'narad', narad_muni: 'narad', valmiki_rishi: 'valmiki', vyas: 'ved_vyas', vedvyas: 'ved_vyas', shankar_acharya: 'shankaracharya', adi_shankaracharya: 'shankaracharya', vivekanand: 'vivekananda', tulsi_das: 'tulsidas', sur_das: 'surdas', mira: 'mirabai', meera: 'mirabai', meerabai: 'mirabai', dashrath: 'dasharath', kaushalya_mata: 'kaushalya', kaikayi: 'kaikeyi', sugreev: 'sugriv', sugriva: 'sugriv', bali: 'vali', jambvant: 'jambavan', jamvant: 'jambavan', vibhishana: 'vibhishan', yudhishthira: 'yudhishthir', bheem: 'bhima', bhim: 'bhima', karn: 'karna', duryodhana: 'duryodhan', dushasana: 'dushasan', draupdi: 'draupadi', kunti_mata: 'kunti', hiranyakashyap: 'hiranyakashipu', hiranyakashyapu: 'hiranyakashipu', mahishasura: 'mahishasur', prahalad: 'prahlad', prahlada: 'prahlad', holi: 'holika', parshurama: 'parshuram', parashuram: 'parshuram', balarama: 'balram', balaram: 'balram', vaman: 'vamana', varah: 'varaha', narsimha: 'narasimha', narsingh: 'narasimha', kartik: 'kartikeya', murugan: 'kartikeya', ganga_maa: 'ganga', kaali: 'kali', maa_kali: 'kali', radha_rani: 'radha', king: 'raja', queen: 'rani', soldier: 'sainik', priest: 'pandit', farmer: 'kisan', old_man: 'vriddh', old_woman: 'vriddha', boy: 'balak', girl: 'balika', ravan: 'ravana', bhakt: 'male_devotee', bhaktin: 'female_devotee', devotee: 'male_devotee', arjun: 'male_devotee', arjuna: 'male_devotee', asura: 'daitya', rakshas: 'daitya', demon: 'daitya', sage: 'rishi', guru: 'rishi', muni: 'rishi', hanuman_ji: 'hanuman', shiv: 'shiva', mahadev: 'shiva', ganesh: 'ganesha', vishnu_ji: 'vishnu', bramha: 'brahma'};
-const DEVI_ALIAS = {sita: 'sita', parvati: 'parvati', lakshmi: 'lakshmi', laxmi: 'lakshmi', durga: 'durga', saraswati: 'saraswati'};
-const BG_ALIAS = {heaven: 'swarg', ocean: 'ksheer_sagar', sea: 'samudra', setu: 'samudra', night: 'night_city', city: 'night_city', cave: 'old_cave', ghat: 'river_ghat', river: 'river_ghat', ashram: 'gurukul', space: 'cosmos', universe: 'cosmos', yagya: 'yagya_sthal', havan: 'yagya_sthal', court: 'indra_sabha', village: 'gaon', hell: 'narak', yamlok: 'narak', sky: 'aakash', mountain: 'himalaya', himalayas: 'himalaya', vrindavan_dham: 'vrindavan', gokul: 'vrindavan', mathura: 'ayodhya', war: 'battlefield', kurukshetra: 'battlefield', underworld: 'patal'};
-const TYPE_ALIAS = {mistake: 'mistake_card', galti: 'mistake_card', rule: 'mistake_card', tip: 'mistake_card', character: 'single_character', versus: 'vs_battle', vs: 'vs_battle', list: 'dos_donts', quote: 'shloka_card', shloka: 'shloka_card', moral: 'moral_takeaway', outro: 'outro_cta', cta: 'outro_cta'};
+const CHAR_ALIAS = channel ? channel.config.aliases.characters : {kumbhakarna: 'kumbhkaran', kumbhkarna: 'kumbhkaran', meghnath: 'meghnad', indrajit: 'meghnad', bhishm: 'bhishma', drona: 'dronacharya', dronachary: 'dronacharya', yama: 'yamraj', yamaraj: 'yamraj', kubera: 'kuber', surya_dev: 'surya', suryadev: 'surya', narada: 'narad', narad_muni: 'narad', valmiki_rishi: 'valmiki', vyas: 'ved_vyas', vedvyas: 'ved_vyas', shankar_acharya: 'shankaracharya', adi_shankaracharya: 'shankaracharya', vivekanand: 'vivekananda', tulsi_das: 'tulsidas', sur_das: 'surdas', mira: 'mirabai', meera: 'mirabai', meerabai: 'mirabai', dashrath: 'dasharath', kaushalya_mata: 'kaushalya', kaikayi: 'kaikeyi', sugreev: 'sugriv', sugriva: 'sugriv', bali: 'vali', jambvant: 'jambavan', jamvant: 'jambavan', vibhishana: 'vibhishan', yudhishthira: 'yudhishthir', bheem: 'bhima', bhim: 'bhima', karn: 'karna', duryodhana: 'duryodhan', dushasana: 'dushasan', draupdi: 'draupadi', kunti_mata: 'kunti', hiranyakashyap: 'hiranyakashipu', hiranyakashyapu: 'hiranyakashipu', mahishasura: 'mahishasur', prahalad: 'prahlad', prahlada: 'prahlad', holi: 'holika', parshurama: 'parshuram', parashuram: 'parshuram', balarama: 'balram', balaram: 'balram', vaman: 'vamana', varah: 'varaha', narsimha: 'narasimha', narsingh: 'narasimha', kartik: 'kartikeya', murugan: 'kartikeya', ganga_maa: 'ganga', kaali: 'kali', maa_kali: 'kali', radha_rani: 'radha', king: 'raja', queen: 'rani', soldier: 'sainik', priest: 'pandit', farmer: 'kisan', old_man: 'vriddh', old_woman: 'vriddha', boy: 'balak', girl: 'balika', ravan: 'ravana', bhakt: 'male_devotee', bhaktin: 'female_devotee', devotee: 'male_devotee', arjun: 'male_devotee', arjuna: 'male_devotee', asura: 'daitya', rakshas: 'daitya', demon: 'daitya', sage: 'rishi', guru: 'rishi', muni: 'rishi', hanuman_ji: 'hanuman', shiv: 'shiva', mahadev: 'shiva', ganesh: 'ganesha', vishnu_ji: 'vishnu', bramha: 'brahma'};
+const DEVI_ALIAS = channel ? {} : {sita: 'sita', parvati: 'parvati', lakshmi: 'lakshmi', laxmi: 'lakshmi', durga: 'durga', saraswati: 'saraswati'};
+const BG_ALIAS = channel ? channel.config.aliases.backgrounds : {heaven: 'swarg', ocean: 'ksheer_sagar', sea: 'samudra', setu: 'samudra', night: 'night_city', city: 'night_city', cave: 'old_cave', ghat: 'river_ghat', river: 'river_ghat', ashram: 'gurukul', space: 'cosmos', universe: 'cosmos', yagya: 'yagya_sthal', havan: 'yagya_sthal', court: 'indra_sabha', village: 'gaon', hell: 'narak', yamlok: 'narak', sky: 'aakash', mountain: 'himalaya', himalayas: 'himalaya', vrindavan_dham: 'vrindavan', gokul: 'vrindavan', mathura: 'ayodhya', war: 'battlefield', kurukshetra: 'battlefield', underworld: 'patal'};
+const TYPE_ALIAS = channel ? channel.config.aliases.types : {mistake: 'mistake_card', galti: 'mistake_card', rule: 'mistake_card', tip: 'mistake_card', character: 'single_character', versus: 'vs_battle', vs: 'vs_battle', list: 'dos_donts', quote: 'shloka_card', shloka: 'shloka_card', moral: 'moral_takeaway', outro: 'outro_cta', cta: 'outro_cta'};
 
 // ---------- Gemini का जवाब पढ़ना ----------
 function readScript(file) {
@@ -118,7 +132,7 @@ function sanitize(script) {
       warnings.push(`characters.${rawId}: built-in पात्र का नाम है → विवरण छोड़ा, built-in इस्तेमाल होगा`);
       continue;
     }
-    inlineChars[id] = sanitizeCustom(def, catalog.builder, `characters.${rawId}`, warnings);
+    inlineChars[id] = sanitizeCustom(def, catalog.builder, `characters.${rawId}`, warnings, catalog.moods);
   }
   CHARS = [...new Set([...CHARS, ...Object.keys(inlineChars)])];
 
@@ -153,8 +167,8 @@ function sanitize(script) {
   const bg = (v, at) => {
     const id = BGS.includes(v) ? v : BG_ALIAS[v] ?? v;
     if (BGS.includes(id)) return id;
-    warnings.push(`${at}: बैकग्राउंड "${v}" सूची में नहीं → "temple"`);
-    return 'temple';
+    warnings.push(`${at}: बैकग्राउंड "${v}" सूची में नहीं → "${FALLBACK_BG}"`);
+    return FALLBACK_BG;
   };
   const arr = (v) => (Array.isArray(v) ? v.filter(Boolean).map(String) : v ? [String(v)] : []);
   const pick = (v, list) => (list.includes(v) ? v : undefined);
@@ -182,20 +196,20 @@ function sanitize(script) {
     }
     switch (type) {
       case 'hook':
-        return {...base, text: arr(s.text ?? s.lines ?? s.title), ...(s.highlight ? {highlight: s.highlight} : {}), ...(s.character ? {character: charRef(s.character, 'male_devotee', at)} : {})};
+        return {...base, text: arr(s.text ?? s.lines ?? s.title), ...(s.highlight ? {highlight: s.highlight} : {}), ...(s.character ? {character: charRef(s.character, fb('male_devotee'), at)} : {})};
       case 'title':
-        return {...base, title: arr(s.title ?? s.lines ?? s.text), ...(s.subtitle ? {subtitle: s.subtitle} : {}), ...(s.character ? {character: charRef(s.character, 'male_devotee', at)} : {})};
+        return {...base, title: arr(s.title ?? s.lines ?? s.text), ...(s.subtitle ? {subtitle: s.subtitle} : {}), ...(s.character ? {character: charRef(s.character, fb('male_devotee'), at)} : {})};
       case 'single_character':
-        return {...base, character: charRef(s.character, 'male_devotee', at), ...(s.nameplate ?? s.label ? {nameplate: s.nameplate ?? s.label} : {}), ...(s.caption ?? s.lines ? {caption: arr(s.caption ?? s.lines)} : {})};
+        return {...base, character: charRef(s.character, fb('male_devotee'), at), ...(s.nameplate ?? s.label ? {nameplate: s.nameplate ?? s.label} : {}), ...(s.caption ?? s.lines ? {caption: arr(s.caption ?? s.lines)} : {})};
       case 'dialogue': {
         let lines = Array.isArray(s.lines) ? s.lines : [];
         if (!lines.length && s.text) lines = [{speaker: s.speaker ?? 'left', text: s.text}];
         lines = lines.map((l) => ({...l, speaker: l.speaker === 'right' ? 'right' : 'left', text: String(l.text ?? '')}));
         delete base.narration;
-        return {...base, left: charRef(s.left, 'male_devotee', at), right: charRef(s.right, 'rishi', at), lines};
+        return {...base, left: charRef(s.left, fb('male_devotee'), at), right: charRef(s.right, fb('rishi'), at), lines};
       }
       case 'vs_battle':
-        return {...base, left: charRef(s.left, 'male_devotee', at), right: charRef(s.right, 'daitya', at), ...(s.leftLabel ? {leftLabel: s.leftLabel} : {}), ...(s.rightLabel ? {rightLabel: s.rightLabel} : {})};
+        return {...base, left: charRef(s.left, fb('male_devotee'), at), right: charRef(s.right, fb('daitya'), at), ...(s.leftLabel ? {leftLabel: s.leftLabel} : {}), ...(s.rightLabel ? {rightLabel: s.rightLabel} : {})};
       case 'mistake_card': {
         const icon = s.icon && catalog.icons[s.icon] ? s.icon : undefined;
         if (s.icon && !icon) warnings.push(`${at}: चित्र "${s.icon}" सूची में नहीं → हटाया`);
@@ -207,7 +221,7 @@ function sanitize(script) {
           ...(s.detail ? {detail: String(s.detail)} : {}),
           ...(icon ? {icon} : {}),
           verdict: s.verdict === 'right' ? 'right' : 'wrong',
-          ...(s.character ? {character: charRef(s.character, 'male_devotee', at)} : {}),
+          ...(s.character ? {character: charRef(s.character, fb('male_devotee'), at)} : {}),
         };
       }
       case 'dos_donts': {
@@ -230,19 +244,32 @@ function sanitize(script) {
       case 'moral_takeaway':
         return {...base, ...(s.heading ? {heading: s.heading} : {}), lines: arr(s.lines ?? s.text)};
       case 'outro_cta':
-        return {...base, ...(s.cta ? {cta: s.cta} : {}), ...(s.channelName ? {channelName: s.channelName} : {}), ...(s.handle ? {handle: s.handle} : {}), ...(s.character ? {character: charRef(s.character, 'male_devotee', at)} : {})};
+        return {...base, ...(s.cta ? {cta: s.cta} : {}), ...(s.channelName ? {channelName: s.channelName} : {}), ...(s.handle ? {handle: s.handle} : {}), ...(s.character ? {character: charRef(s.character, fb('male_devotee'), at)} : {})};
+      case 'narration':
+        return {...base, ...(s.character ? {character: charRef(s.character, fb('male_devotee'), at)} : {})};
+      case 'text_card':
+        return {...base, lines: arr(s.lines ?? s.text ?? s.title)};
+      case 'jump_scare': {
+        // आवाज़ नहीं बोली जाती; तेज़ ध्वनि अपने आप
+        delete base.narration;
+        return {...base, transition: 'cut', character: charRef(s.character, fb('male_devotee'), at), sfx: base.sfx?.length ? base.sfx : [{id: 'jump_scare_hit', at: 0, volume: 0.9}]};
+      }
+      case 'cliffhanger':
+        return {...base, lines: arr(s.lines ?? s.text ?? s.title), ...(s.cta ? {cta: String(s.cta)} : {}), ...(s.character ? {character: charRef(s.character, fb('male_devotee'), at)} : {})};
       default:
         return base;
     }
   });
   if (!scenes.length) throw new Error('script में एक भी सीन नहीं है');
-  const settings = {...(script.settings ?? {})};
+  const settings = {...(channel?.config.settings ?? {}), ...(script.settings ?? {})};
+  if (channel) settings.voiceProfiles = {...channel.config.settings.voiceProfiles, ...script.settings?.voiceProfiles};
   if (flag('--safe-zone')) settings.debugSafeZone = true;
   // वॉटरमार्क: story में "watermark": "नाम" या {text,...} या false लिख सकते हैं
   if (script.watermark !== undefined) settings.watermark = typeof script.watermark === 'string' ? {text: script.watermark} : script.watermark;
   const wmArg = opt('--watermark');
   if (wmArg !== undefined) settings.watermark = wmArg === 'off' ? false : {...(typeof settings.watermark === 'object' ? settings.watermark : {}), text: wmArg};
-  return {meta: script.meta ?? {title: script.title ?? baseName}, settings, ...(script.bgm ? {bgm: script.bgm} : {}), ...(Object.keys(inlineChars).length ? {characters: inlineChars} : {}), scenes};
+  const {_help, aliases, fallback, ...channelConfig} = channel?.config ?? {};
+  return {...(channel ? {channelId: channel.id, channelConfig} : {}), meta: script.meta ?? {title: script.title ?? baseName}, settings, ...(script.bgm ? {bgm: script.bgm} : {}), ...(Object.keys(inlineChars).length ? {characters: inlineChars} : {}), scenes};
 }
 
 // ---------- आवाज़ ----------
@@ -379,7 +406,7 @@ try {
   }
   // Gemini के बनाए नए पात्र लाइब्रेरी में सेव करो, ताकि अगली बार सूची में रहें
   if (!flag('--check') && !flag('--no-save-characters') && script.characters) {
-    const dir = path.join(ROOT, 'custom', 'characters');
+    const dir = channel ? path.join(channel.dir, 'characters') : path.join(ROOT, 'custom', 'characters');
     fs.mkdirSync(dir, {recursive: true});
     const saved = [];
     for (const [id, def] of Object.entries(script.characters)) {
@@ -389,10 +416,16 @@ try {
       saved.push(id);
     }
     if (saved.length) {
-      writePrompt(ROOT);
+      if (channel) writeChannelPrompt(ROOT, channel.id);
+      else writePrompt(ROOT);
       fs.writeFileSync(path.join(ROOT, 'out', 'new-characters.txt'), saved.join('\n') + '\n', {flag: 'a'});
       console.log(`💾 नए पात्र लाइब्रेरी में सेव हुए: ${saved.join(', ')} (PROMPT_FOR_GEMINI.md भी अपडेट)`);
     }
+  }
+  // चैनल के अपने पात्र script में ही भेजो (src/generated/assets.json में सिर्फ़ सनातन वाले हैं)
+  if (channel) {
+    const used = new Set(script.scenes.flatMap((s) => [s.character?.id, s.left?.id, s.right?.id]));
+    for (const id of used) if (manifest.characters[id]?.kind === 'custom') script.characters = {...script.characters, [id]: script.characters?.[id] ?? manifest.characters[id].def};
   }
   const jobs = plan(script,voiceEngine,genderOf,ROOT);
   if (flag('--check')) {

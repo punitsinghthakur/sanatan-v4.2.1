@@ -655,7 +655,7 @@ export const CompositeFigure: React.FC<{frame: number; def: CustomCharacter}> = 
 // ---------- फ़ोटो वाला पात्र (public/art/characters) ----------
 export type ImageCharacter = {
   src: string;
-  variants?: Partial<Record<'talk' | 'angry' | 'serious' | 'blessing' | 'calm', string>>;
+  variants?: Partial<Record<'talk' | import('../../types').Mood, string>>;
   height?: number;
 };
 

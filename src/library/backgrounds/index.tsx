@@ -1,8 +1,9 @@
 import React from 'react';
 import {staticFile, useCurrentFrame} from 'remotion';
 import generated from '../../generated/assets.json';
-import type {BackgroundId, BuiltinBackgroundId, Particles} from '../../types';
+import type {BackgroundId, BuiltinBackgroundId, HorrorBackgroundId, Particles} from '../../types';
 import {CaveBackdrop, Water} from './cave/Cave';
+import {HORROR_BACKGROUNDS} from '../horror/backgrounds';
 
 // ============================================================
 //  बैकग्राउंड (720 × 1280)। कैरेक्टर आम तौर पर y ≈ 1080 पर खड़े होते हैं,
@@ -1451,10 +1452,10 @@ type GenBg = {src: string; name?: string; particles?: Particles};
 export const IMAGE_BACKGROUNDS = ((generated as {backgrounds?: Record<string, GenBg>}).backgrounds ?? {}) as Record<string, GenBg>;
 
 export const backgroundInfo = (id: BackgroundId): {name: string; particles: Particles} | undefined =>
-  BACKGROUNDS[id as BuiltinBackgroundId] ?? (IMAGE_BACKGROUNDS[id] ? {name: IMAGE_BACKGROUNDS[id].name ?? id, particles: IMAGE_BACKGROUNDS[id].particles ?? 'none'} : undefined);
+  BACKGROUNDS[id as BuiltinBackgroundId] ?? HORROR_BACKGROUNDS[id as HorrorBackgroundId] ?? (IMAGE_BACKGROUNDS[id] ? {name: IMAGE_BACKGROUNDS[id].name ?? id, particles: IMAGE_BACKGROUNDS[id].particles ?? 'none'} : undefined);
 
 export const Background: React.FC<{id: BackgroundId}> = ({id}) => {
-  const builtin = BACKGROUNDS[id as BuiltinBackgroundId];
+  const builtin = BACKGROUNDS[id as BuiltinBackgroundId] ?? HORROR_BACKGROUNDS[id as HorrorBackgroundId];
   if (builtin) {
     const Bg = builtin.component;
     return <Bg />;

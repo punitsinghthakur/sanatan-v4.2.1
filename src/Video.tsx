@@ -3,7 +3,9 @@ import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useVideoConfig} 
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import type {ResolvedScene, ResolvedScript} from './types';
 import {DEFAULT_KEYWORDS, DESIGN_SCALE, VIDEO} from './theme';
-import {ChannelCtx, SceneView} from './scenes';
+import {SceneView} from './scenes';
+import {ChannelCtx, HORROR_KEYWORDS} from './themeContext';
+import {HorrorGrade} from './library/horror/effects';
 import {FloatingWatermark, KineticSubtitle, SafeZoneDebug} from './library/overlays';
 import {presentationFor} from './transitions';
 import {CustomCharsCtx} from './library/characters';
@@ -21,7 +23,7 @@ const subtitleText = (s: ResolvedScene, global: boolean): string | null => {
   if (s.type === 'dialogue' && s.subtitles !== true) return null;
   const n = norm(s.narration);
   const onScreen =
-    s.type === 'shloka_card' ? s.shloka.join('') : s.type === 'hook' ? s.text.join('') : s.type === 'title' ? s.title.join('') : s.type === 'moral_takeaway' ? s.lines.join('') : s.type === 'mistake_card' ? s.title + (s.detail ?? '') : '';
+    s.type === 'shloka_card' ? s.shloka.join('') : s.type === 'hook' ? s.text.join('') : s.type === 'title' ? s.title.join('') : s.type === 'moral_takeaway' ? s.lines.join('') : s.type === 'text_card' || s.type === 'cliffhanger' ? s.lines.join('') : s.type === 'mistake_card' ? s.title + (s.detail ?? '') : '';
   if (onScreen && norm(onScreen) === n && s.subtitles !== true) return null;
   return s.narration;
 };
@@ -32,7 +34,9 @@ const useBgmVolume = (script: ResolvedScript) => {
   const base = script.bgm?.volume ?? 0.5;
   const duck = script.bgm?.duckTo ?? 0.15;
   const ranges = script.resolved?.voiceRanges ?? [];
+  const silences = script.resolved?.silences ?? [];
   return (f: number) => {
+    if (silences.some(([a, b]) => f >= a && f < b)) return 0;
     let d = Infinity;
     for (const [a, b] of ranges) {
       if (f >= a && f <= b) {
@@ -71,13 +75,13 @@ const SceneAudio: React.FC<{s: ResolvedScene}> = ({s}) => (
 
 export const Video: React.FC<ResolvedScript> = (script) => {
   const scenes = script.resolved?.scenes ?? [];
-  const keywords = [...DEFAULT_KEYWORDS, ...(script.settings?.keywords ?? [])];
+  const keywords = [...(script.theme === 'horror' ? HORROR_KEYWORDS : DEFAULT_KEYWORDS), ...(script.settings?.keywords ?? [])];
   const showSubs = script.settings?.subtitles !== false;
   const bgmVolume = useBgmVolume(script);
 
   return (
     <CustomCharsCtx.Provider value={script.characters ?? {}}>
-    <ChannelCtx.Provider value={script.channel ?? {}}>
+    <ChannelCtx.Provider value={{...script.channel, theme: script.theme}}>
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       {/* डिज़ाइन 720×1280 में, आउटपुट 1080×1920 */}
       <div style={{position: 'absolute', width: VIDEO.designWidth, height: VIDEO.designHeight, transform: `scale(${DESIGN_SCALE})`, transformOrigin: '0 0', overflow: 'hidden'}}>
@@ -97,6 +101,7 @@ export const Video: React.FC<ResolvedScript> = (script) => {
             );
           })}
         </TransitionSeries>
+        {script.theme === 'horror' && <HorrorGrade />}
         {script.watermark?.enabled && script.watermark.text && (
           <FloatingWatermark text={script.watermark.text} opacity={script.watermark.opacity} size={script.watermark.size} speed={script.watermark.speed} />
         )}

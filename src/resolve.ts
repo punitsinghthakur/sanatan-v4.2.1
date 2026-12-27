@@ -1,6 +1,6 @@
 import {staticFile} from 'remotion';
 import {getAudioData, getAudioDurationInSeconds, visualizeAudio} from '@remotion/media-utils';
-import type {ResolvedLine, ResolvedScene, ResolvedScript, Scene, Transition, VideoScript} from './types';
+import type {ChannelConfig, ResolvedLine, ResolvedScene, ResolvedScript, Scene, Transition, VideoScript} from './types';
 import {VIDEO} from './theme';
 import channelConfig from '../channel.config.json';
 
@@ -11,10 +11,14 @@ import channelConfig from '../channel.config.json';
 
 const fps = VIDEO.fps;
 // बिना आवाज़ के सीन की कम से कम लंबाई
-const MIN_SECONDS: Partial<Record<Scene['type'], number>> = {mistake_card: 3.5, hook: 2.5, title: 3, outro_cta: 4.5, shloka_card: 4, dos_donts: 4, vs_battle: 3};
+const MIN_SECONDS: Partial<Record<Scene['type'], number>> = {text_card: 3.5, jump_scare: 1.3, cliffhanger: 4, mistake_card: 3.5, hook: 2.5, title: 3, outro_cta: 4.5, shloka_card: 4, dos_donts: 4, vs_battle: 3};
 // आवाज़ वाले सीन की कम से कम लंबाई (पढ़ने/एनिमेशन के लिए)
-const MIN_WITH_VOICE: Partial<Record<Scene['type'], number>> = {shloka_card: 3, dos_donts: 3, outro_cta: 3.5, mistake_card: 2.5};
+const MIN_WITH_VOICE: Partial<Record<Scene['type'], number>> = {shloka_card: 3, dos_donts: 3, outro_cta: 3.5, mistake_card: 2.5, text_card: 3, cliffhanger: 3.5};
 const DEFAULT_TRANSITION: Partial<Record<Scene['type'], Transition>> = {title: 'golden_flash', outro_cta: 'golden_flash', shloka_card: 'smoke_fade', vs_battle: 'light_wipe', moral_takeaway: 'smoke_fade'};
+const HORROR_TRANSITION: Partial<Record<Scene['type'], Transition>> = {text_card: 'blackout_flicker', cliffhanger: 'glitch', outro_cta: 'blackout_flicker'};
+// jump_scare से पहले: कितनी देर कोई आवाज़ नहीं, और BGM कितनी देर बंद
+const HUSH_SECONDS = 0.7;
+const BGM_DROP_SECONDS = 1;
 
 // आवाज़ न हो तो बोलने का अंदाज़ा (~2.4 शब्द/सेकंड)
 export const estimateSeconds = (text?: string) => {
@@ -58,7 +62,7 @@ const audioInfo = async (src: string): Promise<{lead: number; speech: number; en
 
 // channel.config.json की डिफ़ॉल्ट सेटिंग + story की अपनी सेटिंग (story वाली जीतती है)
 const withChannelDefaults = (script: VideoScript): ResolvedScript => {
-  const cfg = channelConfig as {channel?: {name?: string; handle?: string}; watermark?: Partial<import('./types').Watermark>; bgm?: VideoScript['bgm']; settings?: VideoScript['settings']};
+  const cfg = script.channelConfig ?? (channelConfig as ChannelConfig);
   const rawOwn = (script as VideoScript & {watermark?: unknown}).watermark ?? script.settings?.watermark;
   const own = typeof rawOwn === 'string' ? {text: rawOwn} : (rawOwn as false | Partial<import('./types').Watermark> | undefined);
   const wm =
@@ -68,6 +72,7 @@ const withChannelDefaults = (script: VideoScript): ResolvedScript => {
   return {
     ...script,
     channel: cfg.channel,
+    ...(cfg.theme ? {theme: cfg.theme} : {}),
     bgm: script.bgm ?? cfg.bgm,
     settings: {...(cfg.settings ?? {}), ...(script.settings ?? {})},
     watermark: {
@@ -85,13 +90,15 @@ export const resolveScript = async (input: VideoScript): Promise<{durationInFram
   const T = VIDEO.transitionFrames;
   const scenes: ResolvedScene[] = [];
   const voiceRanges: [number, number][] = [];
+  const silences: [number, number][] = [];
+  const horror = script.theme === 'horror';
   let cursor = 0;
 
   // दो सीन के बीच कितनी चुप्पी (सेकंड) — settings.sceneGap से बदलें
   const gapF = Math.round((script.settings?.sceneGap ?? 0.15) * fps);
   const lineGap = script.settings?.lineGap ?? 0.2;
   const transitions: Transition[] = script.scenes.map((scene, i) =>
-    i === 0 ? 'cut' : scene.transition ?? script.settings?.defaultTransition ?? DEFAULT_TRANSITION[scene.type] ?? 'smoke_fade',
+    i === 0 || scene.type === 'jump_scare' ? 'cut' : scene.transition ?? script.settings?.defaultTransition ?? (horror ? HORROR_TRANSITION[scene.type] ?? 'fog_fade' : DEFAULT_TRANSITION[scene.type] ?? 'smoke_fade'),
   );
 
   for (const [i, scene] of script.scenes.entries()) {
@@ -140,12 +147,14 @@ export const resolveScript = async (input: VideoScript): Promise<{durationInFram
     if (scene.duration) frames = Math.round(scene.duration * fps);
     else if (hasVoice) frames = Math.max(Math.round((MIN_WITH_VOICE[scene.type] ?? 1.5) * fps), voiceFrames + gapF + nextOverlap);
     else frames = Math.max(Math.round((MIN_SECONDS[scene.type] ?? 3) * fps), voiceFrames + Math.round(0.7 * fps));
+    if (script.scenes[i + 1]?.type === 'jump_scare' && !scene.duration) frames += Math.round(HUSH_SECONDS * fps);
     frames = Math.max(frames, overlap + nextOverlap + 10);
     const startFrame = i === 0 ? 0 : cursor - overlap;
     cursor = startFrame + frames;
+    if (scene.type === 'jump_scare') silences.push([startFrame - Math.round(BGM_DROP_SECONDS * fps), startFrame + frames]);
     for (const [a, b] of localVoice) voiceRanges.push([startFrame + a, startFrame + b]);
     scenes.push({...scene, words, transition, frames, startFrame, voiceFrames, voiceLead, envelope, resolvedLines} as ResolvedScene);
   }
 
-  return {durationInFrames: Math.max(1, cursor), props: {...script, resolved: {scenes, voiceRanges}}};
+  return {durationInFrames: Math.max(1, cursor), props: {...script, resolved: {scenes, voiceRanges, ...(silences.length ? {silences} : {})}}};
 };

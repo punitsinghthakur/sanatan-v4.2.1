@@ -1,0 +1,65 @@
+{
+  "meta": {"title": "हवेली की तीसरी खिड़की"},
+  "scenes": [
+    {
+      "type": "hook",
+      "background": "haunted_haveli",
+      "text": ["इस हवेली में", "बीस साल से", "कोई नहीं रहता"],
+      "highlight": "कोई",
+      "narration": "इस हवेली में बीस साल से कोई नहीं रहता। फिर खिड़की में रोशनी क्यों है?",
+      "sfx": [{"id": "wind_howl", "volume": 0.5}]
+    },
+    {
+      "type": "text_card",
+      "background": "lonely_road",
+      "lines": ["गाँव रामपुरा", "पूनम की रात, 11:40", "एक काल्पनिक कहानी"]
+    },
+    {
+      "type": "narration",
+      "background": "lonely_road",
+      "camera": "panLeft",
+      "character": {"id": "village_man", "mood": "serious"},
+      "narration": "मोहन उस रात देर से घर लौट रहा था। सड़क सुनसान थी। तभी पीछे से किसी ने उसका नाम पुकारा।",
+      "sfx": [{"id": "whisper", "at": 5.5, "volume": 0.7}]
+    },
+    {
+      "type": "dialogue",
+      "background": "lonely_road",
+      "particles": "fog",
+      "left": {"id": "village_man", "label": "मोहन", "mood": "scared"},
+      "right": {"id": "old_woman", "label": "बूढ़ी अम्मा"},
+      "lines": [
+        {"speaker": "right", "text": "बेटा, उस हवेली की तरफ़ मत जाना।"},
+        {"speaker": "left", "text": "अम्मा, वहाँ तो कोई रहता ही नहीं।", "mood": "scared"},
+        {"speaker": "right", "text": "मैं रहती हूँ।", "mood": "evil"}
+      ]
+    },
+    {
+      "type": "narration",
+      "background": "old_room",
+      "transition": "blackout_flicker",
+      "narration": "मोहन की आँख एक पुराने कमरे में खुली। दरवाज़ा बंद था। और उसके पीछे, कोई साँस ले रहा था।",
+      "sfx": [{"id": "door_creak", "at": 0.3, "volume": 0.6}, {"id": "heartbeat", "at": 3.5, "volume": 0.9}]
+    },
+    {
+      "type": "jump_scare",
+      "background": "old_room",
+      "character": {"id": "chudail", "mood": "evil"}
+    },
+    {
+      "type": "cliffhanger",
+      "background": "haunted_haveli",
+      "particles": "lightning",
+      "lines": ["अब खिड़की में", "दो परछाइयाँ हैं"],
+      "cta": "भाग 2 के लिए फ़ॉलो करें",
+      "narration": "अगली सुबह मोहन नहीं मिला। पर अब उस खिड़की में, दो परछाइयाँ दिखती हैं।",
+      "sfx": [{"id": "thunder", "at": 0.6, "volume": 0.7}]
+    },
+    {
+      "type": "outro_cta",
+      "background": "shamshan",
+      "cta": "कमेंट में बताइए, आपके साथ ऐसा हुआ है?",
+      "narration": "क्या आपके साथ भी कभी ऐसा हुआ है? कमेंट में बताइए।"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Video} from './Video';
-import {BackgroundGallery, CharacterGallery, IconGallery, galleryHeights} from './Gallery';
+import {BackgroundGallery, CharacterGallery, HorrorGallery, IconGallery, galleryHeights} from './Gallery';
 import {resolveScript} from './resolve';
 import {VIDEO} from './theme';
 import type {ResolvedScript, VideoScript} from './types';
@@ -23,6 +23,7 @@ export const RemotionRoot: React.FC = () => (
     {/* लाइब्रेरी देखने के लिए */}
     <Composition id="CharacterGallery" component={CharacterGallery} defaultProps={{page: 0}} durationInFrames={150} fps={30} width={1980} height={1720} calculateMetadata={() => ({height: galleryHeights().characters})} />
     <Composition id="BackgroundGallery" component={BackgroundGallery} durationInFrames={150} fps={30} width={2520} height={1280} calculateMetadata={() => ({height: galleryHeights().backgrounds})} />
+    <Composition id="HorrorGallery" component={HorrorGallery} durationInFrames={150} fps={30} width={1440} height={1280} />
     <Composition id="IconGallery" component={IconGallery} durationInFrames={30} fps={30} width={1350} height={1180} />
   </>
 );

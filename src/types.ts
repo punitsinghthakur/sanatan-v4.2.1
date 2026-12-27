@@ -19,10 +19,14 @@ export type BuiltinCharacterId =
   | 'male_devotee'
   | 'female_devotee';
 
-// built-in के अलावा: script.characters में बनाए पात्र, custom/characters/*.json, या public/art/characters/*.png
-export type CharacterId = BuiltinCharacterId | (string & {});
+// हॉरर चैनल (src/library/horror)
+export type HorrorCharacterId = 'ghost' | 'chudail' | 'shadow_figure' | 'skeleton';
+export type HorrorBackgroundId = 'haunted_haveli' | 'shamshan' | 'lonely_road' | 'old_room';
 
-export type Mood = 'calm' | 'angry' | 'serious' | 'blessing';
+// built-in के अलावा: script.characters में बनाए पात्र, custom/characters/*.json, या public/art/characters/*.png
+export type CharacterId = BuiltinCharacterId | HorrorCharacterId | (string & {});
+
+export type Mood = 'calm' | 'angry' | 'serious' | 'blessing' | 'scared' | 'shocked' | 'evil';
 
 export type DevPreset = 'sita' | 'parvati' | 'lakshmi' | 'durga' | 'saraswati';
 
@@ -124,11 +128,11 @@ export type BuiltinBackgroundId =
   | 'mandir_andar';
 
 // built-in के अलावा: public/art/backgrounds/*.jpg|png
-export type BackgroundId = BuiltinBackgroundId | (string & {});
+export type BackgroundId = BuiltinBackgroundId | HorrorBackgroundId | (string & {});
 
-export type Camera = 'static' | 'slowZoomIn' | 'slowZoomOut' | 'panLeft' | 'panRight';
-export type Particles = 'incense_smoke' | 'golden_dust' | 'snow' | 'sparks' | 'falling_leaves' | 'divine_rays' | 'none';
-export type Transition = 'golden_flash' | 'smoke_fade' | 'light_wipe' | 'cut';
+export type Camera = 'static' | 'slowZoomIn' | 'slowZoomOut' | 'panLeft' | 'panRight' | 'slowPushIn' | 'shake' | 'dutchTilt';
+export type Particles = 'incense_smoke' | 'golden_dust' | 'snow' | 'sparks' | 'falling_leaves' | 'divine_rays' | 'fog' | 'rain' | 'lightning' | 'ash' | 'none';
+export type Transition = 'golden_flash' | 'smoke_fade' | 'light_wipe' | 'glitch' | 'blackout_flicker' | 'fog_fade' | 'cut';
 export type SfxId = 'temple_bell' | 'shankh' | 'damru' | 'whoosh' | (string & {});
 
 export type Sfx = {
@@ -194,11 +198,27 @@ export type Scene =
   | (SceneBase & {type: 'shloka_card'; shloka: string[]; meaning?: string; source?: string})
   | (SceneBase & {type: 'hook'; text: string[]; highlight?: string; character?: CharacterRef})
   | (SceneBase & {type: 'moral_takeaway'; heading?: string; lines: string[]})
-  | (SceneBase & {type: 'outro_cta'; channelName?: string; handle?: string; cta?: string; character?: CharacterRef});
+  | (SceneBase & {type: 'outro_cta'; channelName?: string; handle?: string; cta?: string; character?: CharacterRef})
+  // हॉरर चैनल के सीन (src/scenes/horror.tsx)
+  | (SceneBase & {type: 'narration'; character?: CharacterRef})
+  | (SceneBase & {type: 'text_card'; lines: string[]})
+  | (SceneBase & {type: 'jump_scare'; character: CharacterRef})
+  | (SceneBase & {type: 'cliffhanger'; lines: string[]; cta?: string; character?: CharacterRef});
 
 export type SceneType = Scene['type'];
 
+// channel.config.json या channels/<id>/channel.json
+export type ChannelConfig = {
+  theme?: 'sanatan' | 'horror';
+  channel?: {name?: string; handle?: string};
+  watermark?: Partial<Watermark>;
+  bgm?: VideoScript['bgm'];
+  settings?: VideoScript['settings'];
+};
+
 export type VideoScript = {
+  channelId?: string; // channels/<id> (पाइपलाइन भरती है; न हो तो सनातन)
+  channelConfig?: ChannelConfig; // उसी चैनल की सेटिंग (पाइपलाइन भरती है)
   meta?: {title?: string};
   characters?: Record<string, CustomCharacter>; // इस वीडियो के नए पात्र
   settings?: {
@@ -232,4 +252,4 @@ export type ResolvedScene = Scene & {
   resolvedLines?: ResolvedLine[];
 };
 export type Watermark = {enabled: boolean; text: string; opacity: number; size: number; speed: number};
-export type ResolvedScript = VideoScript & {channel?: {name?: string; handle?: string}; watermark?: Watermark; resolved?: {scenes: ResolvedScene[]; voiceRanges: [number, number][]}};
+export type ResolvedScript = VideoScript & {channel?: {name?: string; handle?: string}; theme?: 'sanatan' | 'horror'; watermark?: Watermark; resolved?: {scenes: ResolvedScene[]; voiceRanges: [number, number][]; silences?: [number, number][]}};

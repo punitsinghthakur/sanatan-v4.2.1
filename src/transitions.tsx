@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate} from 'remotion';
 import type {TransitionPresentation, TransitionPresentationComponentProps} from '@remotion/transitions';
 import type {Transition} from './types';
+import {BlackoutFlicker, FogFade, Glitch} from './library/horror/effects';
 
 // ============================================================
 //  सीन बदलने के तरीके: golden_flash, smoke_fade, light_wipe, cut
@@ -76,6 +77,12 @@ export const presentationFor = (t: Transition): TransitionPresentation<P> | null
       return make(SmokeFade);
     case 'light_wipe':
       return make(LightWipe);
+    case 'glitch':
+      return make(Glitch);
+    case 'blackout_flicker':
+      return make(BlackoutFlicker);
+    case 'fog_fade':
+      return make(FogFade);
     default:
       return null;
   }
