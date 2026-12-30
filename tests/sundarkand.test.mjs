@@ -19,12 +19,15 @@ test('unbranded defaults in both renderer copies', () => {
     }
   }
 });
-test('first episode has a 120-second authored storyboard and no default audio bed', () => {
+test('first episode has a 120-second storyboard, voice-first pacing and no default audio bed', () => {
   assert.equal(story.scenes.length, 10);
   assert.equal(story.scenes.reduce((sum, s) => sum + s.duration, 0), 120);
   assert.ok(story.scenes.every(s => s.transition === 'cut'));
   assert.equal(story.scenes[0].type, 'hook');
   assert.equal(story.scenes[0].duration, 5);
+  assert.equal(story.settings.pacing.timing, 'auto');
+  assert.equal(story.settings.pacing.maxSentencePause, .23);
+  assert.ok(story.scenes.reduce((n,s)=>n+s.narration.trim().split(/\s+/).length,0)>300);
   assert.equal(story.settings.watermark, false);
   assert.equal(story.bgm.src, '');
   assert.doesNotMatch(JSON.stringify(story), /सनातन सार|@sanatan\.saar/);

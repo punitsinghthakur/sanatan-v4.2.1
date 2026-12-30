@@ -78,6 +78,12 @@ jobs:
           npm run typecheck
           npm test
 
+      - name: Validate narration and renderer
+        if: env.LIBRARY_CHECK != 'true'
+        run: |
+          npm run typecheck
+          node --test tests/voice.test.mjs tests/sundarkand.test.mjs
+
       - name: आवाज़ के लिए Python edge-tts
         run: python3 -m pip install --upgrade edge-tts
 
@@ -94,6 +100,10 @@ jobs:
           python3 pipeline/check_access.py "$ENGINE"
           unset HF_TOKEN
           bash pipeline/install-voice.sh python3 "$ENGINE"
+
+      - name: Validate pause compaction (CPU)
+        if: env.VOICE == 'indictts' && steps.install_voice.outcome == 'success'
+        run: python3 -m unittest discover -s tests -p test_audio_pacing.py
 
       - name: Remotion का Chrome
         run: npx remotion browser ensure
@@ -114,8 +124,13 @@ jobs:
           else
             BEFORE="${{ github.event.before }}"
             if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
-              # पहली बार push: stories/ की सारी फ़ाइलें
-              git ls-files 'stories/*' > stories.txt
+              # New branch based on existing history: render only stories in the tip commit.
+              # A true initial commit still renders all stories.
+              if git rev-parse HEAD^ >/dev/null 2>&1; then
+                git diff --name-only --diff-filter=AM HEAD^ HEAD -- 'stories/' > stories.txt
+              else
+                git ls-files 'stories/*' > stories.txt
+              fi
             else
               git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- 'stories/' > stories.txt
             fi
@@ -169,9 +184,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           shopt -s nullglob
-          files=(out/*.mp4 out/*.script.json)
+          files=(out/*.mp4 out/*.script.json out/*.voice-qa.json)
           if [ ${#files[@]} -eq 0 ]; then echo "कोई वीडियो नहीं बना"; exit 1; fi
           TAG="video-$(date -u +%Y%m%d-%H%M%S)-${{ github.run_number }}"
+          for video in out/*.mp4; do
+            ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,sample_rate -of json "$video"
+          done
           NAMES=$(ls out/*.mp4 | xargs -n1 basename | sed 's/\.mp4$//' | paste -sd ', ' -)
           if [ -f out/new-characters.txt ]; then
             echo "" >> notes.md

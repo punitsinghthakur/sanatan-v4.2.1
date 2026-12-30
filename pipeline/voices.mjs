@@ -7,6 +7,20 @@ const fields = {edge:['edgeVoice','rate','pitch'], piper:['piper','slow'], indic
   indicf5:['reference'], parler:['description'], elevenlabs:['voiceId']};
 const hash = data => createHash('sha256').update(data).digest('hex');
 const env = process.env;
+
+// Shared with the reference cartoon pacing config; Indic-TTS outputs are
+// processed before the word timing cache is written.
+export const PACING_DEFAULTS = {timing:'auto',dialogueGap:.24,maxSentencePause:.23,sceneLead:.19,sceneTail:.19,targetRmsDbfs:-20,peakDbfs:-1};
+export function resolvePacing(defaults, override) {
+  const pacing = {...PACING_DEFAULTS,...defaults,...override};
+  if (!['auto','fixed'].includes(pacing.timing)) throw Error('pacing.timing must be auto or fixed');
+  const limits = {dialogueGap:[0,2],maxSentencePause:[.08,1],sceneLead:[0,2],sceneTail:[0,2],targetRmsDbfs:[-30,-12],peakDbfs:[-6,-.5]};
+  for (const [name,[min,max]] of Object.entries(limits)) {
+    if (typeof pacing[name] !== 'number' || !Number.isFinite(pacing[name]) || pacing[name]<min || pacing[name]>max)
+      throw Error('Invalid pacing.'+name+': '+pacing[name]);
+  }
+  return pacing;
+}
 function options(engine, p, root) {
   const f = p.gender === 'female';
   const gender = f ? 'female' : 'male';
@@ -32,8 +46,9 @@ export function plan(script, engine, genderOf, root) {
   if (engine === 'none') return [];
   if (!Object.hasOwn(fields,engine)) throw Error('Unknown engine: '+engine);
   const defaults = JSON.parse(fs.readFileSync(path.join(root,'channel.config.json'),'utf8')).settings;
-  const profiles = {...defaults?.voiceProfiles,...script.settings.voiceProfiles};
-  const narrator = script.settings.narrator ?? defaults?.narrator;
+  const pacing = resolvePacing(defaults?.pacing,script.settings?.pacing);
+  const profiles = {...defaults?.voiceProfiles,...script.settings?.voiceProfiles};
+  const narrator = script.settings?.narrator ?? defaults?.narrator;
   const config = Object.entries(env).filter(([key])=>key.startsWith(engine.toUpperCase()+'_') && !/KEY|TOKEN|SECRET/.test(key)).sort();
   const jobs = [];
   function add(target, name, text, id, override) {
@@ -53,7 +68,8 @@ export function plan(script, engine, genderOf, root) {
     }
     if (!['male','female'].includes(p.gender)) throw Error(name+' invalid gender');
     const opts = options(engine,p,root);
-    const key = hash(JSON.stringify([engine === 'indictts' ? 3 : 2,engine,text,config,opts]));
+    if (engine === 'indictts') opts.pacing={maxSentencePause:pacing.maxSentencePause,targetRmsDbfs:pacing.targetRmsDbfs,peakDbfs:pacing.peakDbfs};
+    const key = hash(JSON.stringify([engine === 'indictts' ? 4 : 2,engine,text,config,opts]));
     jobs.push({target,name,text,opts,key});
   }
   script.scenes.forEach((scene,i)=>{
@@ -66,7 +82,7 @@ export function plan(script, engine, genderOf, root) {
 }
 
 export async function generate(jobs, {engine,root,baseName,refresh,runPython,online,align}) {
-  if (!jobs.length) return;
+  if (!jobs.length) return [];
   const localMode = local.includes(engine);
   const ext = localMode ? '.wav' : '.mp3';
   const rel = path.posix.join('generated',baseName,engine);
@@ -86,7 +102,7 @@ export async function generate(jobs, {engine,root,baseName,refresh,runPython,onl
       if (!refresh && fs.existsSync(j.meta) && fs.existsSync(j.audio)) {
         try {
           const m = JSON.parse(fs.readFileSync(j.meta,'utf8'));
-          if (m.key===j.key && m.digest===hash(fs.readFileSync(j.audio))) j.data=m;
+          if (m.key===j.key && m.digest===hash(fs.readFileSync(j.audio)) && (engine!=='indictts' || m.pacingStats)) j.data=m;
         } catch { /* broken cache: rebuild */ }
       }
       j.out = j.data ? j.audio : path.join(stage,j.name+ext);
@@ -98,7 +114,10 @@ export async function generate(jobs, {engine,root,baseName,refresh,runPython,onl
       const words = localMode ? undefined : await online(j.text,j.out,j.opts);
       const buf = fs.readFileSync(j.out);
       if (buf.length<=44 || (localMode && buf.toString('ascii',8,12)!=='WAVE')) throw Error('Invalid audio: '+j.name);
-      j.data={text:j.text,key:j.key,digest:hash(buf),words,source:words?.length?'provider':undefined};
+      const pacingPath=j.out+'.pacing.json';
+      const pacingStats=engine==='indictts' && fs.existsSync(pacingPath) ? JSON.parse(fs.readFileSync(pacingPath,'utf8')) : undefined;
+      if (engine==='indictts' && !pacingStats) throw Error('Missing Indic-TTS pacing report: '+j.name);
+      j.data={text:j.text,key:j.key,digest:hash(buf),words,source:words?.length?'provider':undefined,pacingStats};
     }
     if (localMode) {
       const mode = align ? 'forced-'+hash(env.WHISPER_MODEL || 'base') : 'energy';
@@ -116,7 +135,9 @@ export async function generate(jobs, {engine,root,baseName,refresh,runPython,onl
       fs.writeFileSync(temp,JSON.stringify(j.data,null,1));
       fs.renameSync(temp,j.meta);
       j.target.voiceover = path.posix.join(rel,j.name+ext);
-      if (localMode && j.target.words?.length && !j.target.timingSource) {
+      if (j.data.pacingStats) j.target.pacedAudio=true;
+      else delete j.target.pacedAudio;
+      if (!j.data.pacingStats && localMode && j.target.words?.length && !j.target.timingSource) {
         j.target.timingSource='manual';
       } else if (j.data.words?.length) {
         j.target.words=j.data.words;
@@ -124,5 +145,6 @@ export async function generate(jobs, {engine,root,baseName,refresh,runPython,onl
       }
     }
     console.log('नई आवाज़ें '+fresh.length+' | cache '+(jobs.length-fresh.length));
+    return jobs.map(j=>({name:j.name,engine,profile:j.opts.gender,...(j.data.pacingStats ?? {})}));
   } finally { fs.rmSync(stage,{recursive:true,force:true}); }
 }

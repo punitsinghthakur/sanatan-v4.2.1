@@ -167,7 +167,7 @@ function sanitize(script) {
       type = 'title';
     }
     const base = {type, background: bg(s.background, at)};
-    for (const k of ['narration', 'voiceProfile', 'timingSource', 'duration', 'voiceover', 'words', 'keywords', 'subtitles']) if (s[k] !== undefined) base[k] = s[k];
+    for (const k of ['narration', 'voiceProfile', 'timingSource', 'duration', 'minimumDuration', 'voiceover', 'pacedAudio', 'words', 'keywords', 'subtitles']) if (s[k] !== undefined) base[k] = s[k];
     if (pick(s.camera, catalog.cameras)) base.camera = s.camera;
     if (pick(s.particles, catalog.particles)) base.particles = s.particles;
     if (pick(s.transition, catalog.transitions)) base.transition = s.transition;
@@ -367,6 +367,7 @@ async function render(script) {
     },
   });
   console.log(`\n✅ वीडियो तैयार: ${outFile}`);
+  return {width:composition.width,height:composition.height,fps:composition.fps,durationSeconds:composition.durationInFrames/composition.fps};
 }
 
 // ---------- चलाओ ----------
@@ -400,14 +401,20 @@ try {
     console.log('✅ script ठीक है (--check: वीडियो नहीं बनाया)');
     process.exit(0);
   }
+  let voiceQa;
   try {
-    await generate(jobs, {engine:voiceEngine,root:ROOT,baseName,refresh:flag('--refresh-voice'),
+    voiceQa = await generate(jobs, {engine:voiceEngine,root:ROOT,baseName,refresh:flag('--refresh-voice'),
     online:voiceEngine==='elevenlabs' ? ttsElevenLabs : ttsEdge,runPython,align:flag('--align-words')});
   } catch (e) {
     throw Error('आवाज़ नहीं बन पाई (' + voiceEngine + '): ' + e.message);
   }
   fs.writeFileSync(outFile.replace(/\.mp4$/i, '.script.json'), JSON.stringify(script, null, 2));
-  if (!flag('--voice-only')) await render(script);
+  const output = flag('--voice-only') ? null : await render(script);
+  if (voiceEngine === 'indictts' && voiceQa?.length) {
+    const report = {engine:voiceEngine,clips:voiceQa,rawSeconds:voiceQa.reduce((a,x)=>a+(x.raw_seconds??0),0),trimmedSeconds:voiceQa.reduce((a,x)=>a+(x.trimmed_seconds??0),0),output};
+    fs.writeFileSync(outFile.replace(/\.mp4$/i,'.voice-qa.json'),JSON.stringify(report,null,2)+'\n');
+    console.log('Voice QA: '+JSON.stringify({rawSeconds:report.rawSeconds,trimmedSeconds:report.trimmedSeconds,output}));
+  }
 } catch (err) {
   console.error('❌', err.message ?? err);
   process.exit(1);

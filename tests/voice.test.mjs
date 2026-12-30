@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import {plan,generate,local} from '../pipeline/voices.mjs';
+import {plan,generate,local,resolvePacing} from '../pipeline/voices.mjs';
 const root = fs.mkdtempSync(path.join(os.tmpdir(),'sanatan-'));
 fs.writeFileSync(path.join(root,'channel.config.json'),'{"settings":{"narrator":"female"}}');
 process.on('exit',()=>fs.rmSync(root,{recursive:true,force:true}));
@@ -51,6 +51,7 @@ for(const engine of local) test(engine+' refresh and reuse (stub)',async()=>{
   count++;
   for(const j of batch){
    const buf=Buffer.alloc(256); buf.write('WAVE',8); fs.writeFileSync(j.out,buf);
+   if (engine==='indictts') fs.writeFileSync(j.out+'.pacing.json',JSON.stringify({raw_seconds:2,trimmed_seconds:1.1,clipped_samples:0}));
   }
  };
  for(const refresh of [false,true,false]) await generate(jobs(engine),{engine,baseName:'test',root,runPython,refresh});
@@ -73,4 +74,17 @@ test('video defaults and explicit engine overrides', () => {
     right:{id:'rishi'},lines:[{speaker:'left',text:'प्रश्न'},{speaker:'right',text:'उत्तर'}]}]};
   const voices = plan(sample,'indictts',id=>id==='devi'?'female':'male',cwd);
   assert.deepEqual(voices.map(j=>j.opts.gender),['male','female','male']);
+});
+
+
+test('reference pacing defaults and cache invalidation',()=>{
+  assert.deepEqual(resolvePacing(), {timing:'auto',dialogueGap:.24,maxSentencePause:.23,sceneLead:.19,sceneTail:.19,targetRmsDbfs:-20,peakDbfs:-1});
+  const first=jobs('indictts');
+  assert.equal(first[0].opts.pacing.maxSentencePause,.23);
+  const updated=structuredClone(story);
+  updated.settings.pacing={maxSentencePause:.18};
+  assert.notEqual(jobs('indictts', updated)[0].key, first[0].key);
+  assert.throws(()=>resolvePacing({}, {maxSentencePause: 2}),/Invalid pacing/);
+  assert.throws(()=>resolvePacing({}, {sceneLead: -1}),/Invalid pacing/);
+  assert.throws(()=>resolvePacing({}, {timing:'unsupported'}),/timing/);
 });

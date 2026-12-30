@@ -155,16 +155,28 @@ export type VoiceProfile = {
   voiceId?: string;
 };
 
+export type AudioPacing = {
+  timing?: 'auto' | 'fixed';
+  dialogueGap?: number;
+  maxSentencePause?: number;
+  sceneLead?: number;
+  sceneTail?: number;
+  targetRmsDbfs?: number;
+  peakDbfs?: number;
+};
+
 export type WordTiming = {text: string; start: number; end: number};
 
 type SceneBase = {
   background: BackgroundId;
-  duration?: number; // सेकंड। न दें तो voiceover/narration से अपने आप
+  duration?: number; // fixed mode की न्यूनतम अवधि / बिना आवाज़ का storyboard
+  minimumDuration?: number; // auto mode में वैकल्पिक छोटी visual hold
   camera?: Camera;
   particles?: Particles; // न दें तो बैकग्राउंड के हिसाब से
   transition?: Transition; // पिछले सीन से इस सीन में कैसे आएँ
   narration?: string; // जो बोला जाए + सबटाइटल
   voiceover?: string; // public/ के अंदर ऑडियो फ़ाइल
+  pacedAudio?: boolean; // generated Indic-TTS has already been safely compacted
   words?: WordTiming[];
   voiceProfile?: VoiceProfile | string;
   timingSource?: 'whisper' | 'energy-estimate' | 'provider' | 'manual';
@@ -177,6 +189,7 @@ export type DialogueLine = {
   speaker: 'left' | 'right';
   text: string;
   voiceover?: string;
+  pacedAudio?: boolean; // generated Indic-TTS has already been safely compacted
   words?: WordTiming[];
   voiceProfile?: VoiceProfile | string;
   timingSource?: 'whisper' | 'energy-estimate' | 'provider' | 'manual';
@@ -212,7 +225,8 @@ export type VideoScript = {
     // पूरे वीडियो पर तैरता नाम। false = बंद। न दें तो channel.config.json वाला
     watermark?: false | string | {enabled?: boolean; text?: string; opacity?: number; size?: number; speed?: number};
     sceneGap?: number; // दो सीन की आवाज़ के बीच चुप्पी, सेकंड (डिफ़ॉल्ट 0.15)
-    lineGap?: number; // dialogue में दो लाइनों के बीच, सेकंड (डिफ़ॉल्ट 0.2)
+    lineGap?: number; // legacy fixed mode
+    pacing?: AudioPacing; // voice-first timing; global config + story override
   };
   bgm?: {
     src: string; // public/ में
@@ -229,6 +243,7 @@ export type ResolvedScene = Scene & {
   startFrame: number; // पूरे वीडियो में
   voiceFrames: number; // कितने फ़्रेम आवाज़ चलती है
   voiceLead?: number; // आवाज़ फ़ाइल की शुरुआती चुप्पी (फ़्रेम) जो छोड़ी जाती है
+  voiceStart?: number; // दृश्य के भीतर narration शुरू होने का फ़्रेम
   envelope?: number[]; // हर फ़्रेम की आवाज़ की तीव्रता 0–1 (होंठ हिलाने के लिए)
   resolvedLines?: ResolvedLine[];
 };

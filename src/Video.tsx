@@ -52,7 +52,11 @@ const useBgmVolume = (script: ResolvedScript) => {
 
 const SceneAudio: React.FC<{s: ResolvedScene}> = ({s}) => (
   <>
-    {s.type !== 'dialogue' && s.voiceover && <Audio src={staticFile(s.voiceover)} startFrom={s.voiceLead ?? 0} />}
+    {s.type !== 'dialogue' && s.voiceover && (
+      <Sequence from={s.voiceStart ?? 0} layout="none">
+        <Audio src={staticFile(s.voiceover)} startFrom={s.voiceLead ?? 0} />
+      </Sequence>
+    )}
     {s.resolvedLines?.map(
       (l, i) =>
         l.voiceover && (

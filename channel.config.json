@@ -22,6 +22,15 @@
     "subtitles": true,
     "sceneGap": 0.15,
     "lineGap": 0.2,
-    "debugSafeZone": false
+    "debugSafeZone": false,
+    "pacing": {
+      "timing": "auto",
+      "dialogueGap": 0.24,
+      "maxSentencePause": 0.23,
+      "sceneLead": 0.19,
+      "sceneTail": 0.19,
+      "targetRmsDbfs": -20,
+      "peakDbfs": -1
+    }
   }
 }

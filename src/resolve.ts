@@ -23,7 +23,7 @@ export const estimateSeconds = (text?: string) => {
 };
 
 // आवाज़ की फ़ाइल: आगे-पीछे की चुप्पी हटाकर असली बोलने का हिस्सा (lead = कितने फ़्रेम छोड़ने हैं)
-const audioInfo = async (src: string): Promise<{lead: number; speech: number; envelope: number[]} | null> => {
+const audioInfo = async (src: string, paced = false): Promise<{lead: number; speech: number; envelope: number[]} | null> => {
   try {
     const url = staticFile(src);
     const seconds = await getAudioDurationInSeconds(url);
@@ -47,8 +47,8 @@ const audioInfo = async (src: string): Promise<{lead: number; speech: number; en
       first = 0;
       last = frames - 1;
     }
-    const lead = Math.max(0, first - 2);
-    const end = Math.min(frames, last + 4);
+    const lead = paced ? 0 : Math.max(0, first - 2);
+    const end = paced ? frames : Math.min(frames, last + 4);
     return {lead, speech: Math.max(1, end - lead), envelope: envelope.slice(lead, end)};
   } catch (err) {
     console.warn(`ऑडियो नहीं पढ़ पाए: ${src}`, err);
@@ -69,7 +69,7 @@ const withChannelDefaults = (script: VideoScript): ResolvedScript => {
     ...script,
     channel: cfg.channel,
     bgm: script.bgm ?? cfg.bgm,
-    settings: {...(cfg.settings ?? {}), ...(script.settings ?? {})},
+    settings: {...(cfg.settings ?? {}), ...(script.settings ?? {}), pacing: {...cfg.settings?.pacing,...script.settings?.pacing}},
     watermark: {
       enabled: wm.enabled === true,
       text: wm.text ?? cfg.channel?.name ?? '',
@@ -88,8 +88,11 @@ export const resolveScript = async (input: VideoScript): Promise<{durationInFram
   let cursor = 0;
 
   // दो सीन के बीच कितनी चुप्पी (सेकंड) — settings.sceneGap से बदलें
-  const gapF = Math.round((script.settings?.sceneGap ?? 0.15) * fps);
-  const lineGap = script.settings?.lineGap ?? 0.2;
+  const pacing = script.settings?.pacing;
+  const auto = pacing?.timing === 'auto';
+  const leadF = auto ? Math.round((pacing?.sceneLead ?? .19) * fps) : 0;
+  const gapF = Math.round((auto ? pacing?.sceneTail ?? .19 : script.settings?.sceneGap ?? .15) * fps);
+  const lineGap = auto ? pacing?.dialogueGap ?? .24 : script.settings?.lineGap ?? .2;
   const transitions: Transition[] = script.scenes.map((scene, i) =>
     i === 0 ? 'cut' : scene.transition ?? script.settings?.defaultTransition ?? DEFAULT_TRANSITION[scene.type] ?? 'smoke_fade',
   );
@@ -97,6 +100,7 @@ export const resolveScript = async (input: VideoScript): Promise<{durationInFram
   for (const [i, scene] of script.scenes.entries()) {
     let voiceFrames = 0;
     let voiceLead: number | undefined;
+    let voiceStart: number | undefined;
     let envelope: number[] | undefined;
     let words = scene.words;
     let resolvedLines: ResolvedLine[] | undefined;
@@ -104,11 +108,12 @@ export const resolveScript = async (input: VideoScript): Promise<{durationInFram
 
     if (scene.type === 'dialogue') {
       resolvedLines = [];
-      let t = 0.1;
+      let t = auto ? leadF / fps : 0.1;
       for (const line of scene.lines) {
-        const info = line.voiceover ? await audioInfo(line.voiceover) : null;
+        const info = line.voiceover ? await audioInfo(line.voiceover, line.pacedAudio) : null;
+        if (line.pacedAudio && !info) throw Error('Cannot measure paced dialogue audio: '+line.voiceover);
         const dur = info ? info.speech / fps : Math.max(1.4, estimateSeconds(line.text));
-        const start = line.start ?? t;
+        const start = auto ? t : line.start ?? t;
         const startFrame = Math.round(start * fps);
         const endFrame = startFrame + Math.round(dur * fps);
         const lineWords = info ? line.words?.map(w => ({...w, start:w.start-info.lead/fps, end:w.end-info.lead/fps})) : line.words;
@@ -118,13 +123,15 @@ export const resolveScript = async (input: VideoScript): Promise<{durationInFram
       }
       voiceFrames = resolvedLines.length ? resolvedLines[resolvedLines.length - 1].endFrame : 0;
     } else if (scene.voiceover) {
-      const info = await audioInfo(scene.voiceover);
+      const info = await audioInfo(scene.voiceover, scene.pacedAudio);
+      if (scene.pacedAudio && !info) throw Error('Cannot measure paced narration audio: '+scene.voiceover);
       if (info) {
-        voiceFrames = info.speech;
+        voiceStart = leadF;
+        voiceFrames = voiceStart + info.speech;
         voiceLead = info.lead;
-        envelope = info.envelope;
-        localVoice.push([0, voiceFrames]);
-        if (words) words = words.map((w) => ({...w, start: w.start - info.lead / fps, end: w.end - info.lead / fps}));
+        envelope = [...Array(voiceStart).fill(0), ...info.envelope];
+        localVoice.push([voiceStart, voiceFrames]);
+        if (words) words = words.map((w) => ({...w, start: w.start + (leadF - info.lead) / fps, end: w.end + (leadF - info.lead) / fps}));
       } else {
         voiceFrames = Math.round(estimateSeconds(scene.narration) * fps);
       }
@@ -137,14 +144,17 @@ export const resolveScript = async (input: VideoScript): Promise<{durationInFram
     const overlap = transition === 'cut' ? 0 : T;
     const nextOverlap = i + 1 < transitions.length && transitions[i + 1] !== 'cut' ? T : 0;
     let frames: number;
-    if (scene.duration) frames = Math.max(Math.round(scene.duration * fps), voiceFrames + gapF + nextOverlap); // कभी बोले जा रहे शब्द न काटें
+    if (auto && hasVoice) {
+      // Duration-driven: a storyboard duration must not create seconds of dead air.
+      frames = Math.max(Math.round((scene.minimumDuration ?? MIN_WITH_VOICE[scene.type] ?? 1.5) * fps), voiceFrames + gapF + nextOverlap);
+    } else if (scene.duration) frames = Math.max(Math.round(scene.duration * fps), voiceFrames + gapF + nextOverlap);
     else if (hasVoice) frames = Math.max(Math.round((MIN_WITH_VOICE[scene.type] ?? 1.5) * fps), voiceFrames + gapF + nextOverlap);
     else frames = Math.max(Math.round((MIN_SECONDS[scene.type] ?? 3) * fps), voiceFrames + Math.round(0.7 * fps));
     frames = Math.max(frames, overlap + nextOverlap + 10);
     const startFrame = i === 0 ? 0 : cursor - overlap;
     cursor = startFrame + frames;
     for (const [a, b] of localVoice) voiceRanges.push([startFrame + a, startFrame + b]);
-    scenes.push({...scene, words, transition, frames, startFrame, voiceFrames, voiceLead, envelope, resolvedLines} as ResolvedScene);
+    scenes.push({...scene, words, transition, frames, startFrame, voiceFrames, voiceLead, voiceStart, envelope, resolvedLines} as ResolvedScene);
   }
 
   return {durationInFrames: Math.max(1, cursor), props: {...script, resolved: {scenes, voiceRanges}}};

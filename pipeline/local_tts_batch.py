@@ -183,32 +183,61 @@ def indictts_files():
     return fp, cfg_path, hg, os.path.join(hdir, "config.json")
 
 
-def run_indictts(jobs):
-    from TTS.utils.synthesizer import Synthesizer
+def pick_indic_speaker(names, gender, explicit=None):
+    """Same strict native-speaker selection as the reference 2D generator."""
+    if gender not in ("male", "female"):
+        raise ValueError("Indic-TTS gender must be male or female")
+    if explicit is not None:
+        if names and explicit not in names:
+            raise ValueError(f"Unknown Indic-TTS speaker: {explicit}; available: {names}")
+        return explicit
+    want = os.environ.get("INDICTTS_MALE" if gender == "male" else "INDICTTS_FEMALE", gender)
+    if not names or want in names:
+        return want
+    candidates = [n for n in names if gender in n.lower() and not (gender == "male" and "female" in n.lower())]
+    if not candidates:
+        raise RuntimeError(f"No {gender} native Indic-TTS speaker: {names}")
+    return candidates[0]
 
+
+def normalize_indic_text(text):
+    import unicodedata
+    return unicodedata.normalize("NFC", text).replace("॥", ".").replace("।", ".").strip()
+
+
+def run_indictts(jobs):
+    import torch
+    import numpy as np
+    from TTS.utils.synthesizer import Synthesizer
+    from audio_pacing import process_wav
+
+    torch.set_num_threads(max(1, min(4, int(os.environ.get("INDIC_THREADS", "2")))))
     fp, fcfg, hg, hcfg = indictts_files()
     t = time.time()
     syn = Synthesizer(tts_checkpoint=fp, tts_config_path=fcfg, vocoder_checkpoint=hg, vocoder_config=hcfg, use_cuda=False)
     log(f"Indic-TTS मॉडल लोड: {time.time() - t:.0f}s")
-    names = []
-    try:
-        names = list(syn.tts_model.speaker_manager.name_to_id.keys())
-    except Exception:
-        pass
+    manager = getattr(syn.tts_model, "speaker_manager", None)
+    names = list(getattr(manager, "name_to_id", {}))
     log(f"Indic-TTS वक्ता: {names}")
-
-    def pick(g):
-        want = os.environ.get("INDICTTS_MALE" if g == "male" else "INDICTTS_FEMALE", g)
-        if not names:
-            return None
-        return want if want in names else next((n for n in names if g in n.lower() and not (g == "male" and "female" in n.lower())), names[0])
 
     for i, j in enumerate(jobs, 1):
         t = time.time()
-        speech_text = j["text"].replace("॥", ".").replace("।", ".")
-        wav = syn.tts(speech_text, speaker_name=j.get("speaker") or pick(j.get("gender", "male")))
+        speech_text = normalize_indic_text(j["text"])
+        if not speech_text:
+            raise ValueError("Empty speech text")
+        speaker = pick_indic_speaker(names, j.get("gender", "male"), j.get("speaker"))
+        with torch.inference_mode():
+            wav = syn.tts(text=speech_text, speaker_name=speaker)
+        samples = np.asarray(wav, dtype=np.float32)
+        if not samples.size or not np.isfinite(samples).all() or np.max(np.abs(samples)) < 1e-5:
+            raise RuntimeError("Indic-TTS produced invalid/silent samples")
         syn.save_wav(wav, j["out"])
-        log(f"[{i}/{len(jobs)}] {os.path.basename(j['out'])} ({time.time() - t:.0f}s)")
+        pacing = {"maxSentencePause": .23, "targetRmsDbfs": -20, "peakDbfs": -1, **j.get("pacing", {})}
+        stats = process_wav(j["out"], pacing)
+        stats["speaker"] = speaker
+        with open(j["out"] + ".pacing.json", "w", encoding="utf-8") as report:
+            json.dump(stats, report, ensure_ascii=False)
+        log(f"[{i}/{len(jobs)}] {os.path.basename(j['out'])} ({time.time() - t:.0f}s) | Pacing: {json.dumps(stats, ensure_ascii=False)}")
 
 
 ENGINES = {"piper": run_piper, "indicf5": run_indicf5, "indictts": run_indictts}
