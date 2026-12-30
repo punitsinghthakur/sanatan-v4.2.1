@@ -61,18 +61,18 @@ const withChannelDefaults = (script: VideoScript): ResolvedScript => {
   const cfg = channelConfig as {channel?: {name?: string; handle?: string}; watermark?: Partial<import('./types').Watermark>; bgm?: VideoScript['bgm']; settings?: VideoScript['settings']};
   const rawOwn = (script as VideoScript & {watermark?: unknown}).watermark ?? script.settings?.watermark;
   const own = typeof rawOwn === 'string' ? {text: rawOwn} : (rawOwn as false | Partial<import('./types').Watermark> | undefined);
-  const wm =
+  const wm: Partial<import('./types').Watermark> =
     own === false
       ? {enabled: false}
-      : {...(cfg.watermark ?? {}), ...(own ?? {})};
+      : {...(cfg.watermark ?? {}), ...(own ?? {}), enabled: own?.enabled ?? (own?.text?.trim() ? true : cfg.watermark?.enabled ?? false)};
   return {
     ...script,
     channel: cfg.channel,
     bgm: script.bgm ?? cfg.bgm,
     settings: {...(cfg.settings ?? {}), ...(script.settings ?? {})},
     watermark: {
-      enabled: wm.enabled !== false,
-      text: wm.text ?? cfg.channel?.name ?? 'सनातन सार',
+      enabled: wm.enabled === true,
+      text: wm.text ?? cfg.channel?.name ?? '',
       opacity: wm.opacity ?? 0.55,
       size: wm.size ?? 24,
       speed: wm.speed ?? 1,
@@ -137,7 +137,7 @@ export const resolveScript = async (input: VideoScript): Promise<{durationInFram
     const overlap = transition === 'cut' ? 0 : T;
     const nextOverlap = i + 1 < transitions.length && transitions[i + 1] !== 'cut' ? T : 0;
     let frames: number;
-    if (scene.duration) frames = Math.round(scene.duration * fps);
+    if (scene.duration) frames = Math.max(Math.round(scene.duration * fps), voiceFrames + gapF + nextOverlap); // कभी बोले जा रहे शब्द न काटें
     else if (hasVoice) frames = Math.max(Math.round((MIN_WITH_VOICE[scene.type] ?? 1.5) * fps), voiceFrames + gapF + nextOverlap);
     else frames = Math.max(Math.round((MIN_SECONDS[scene.type] ?? 3) * fps), voiceFrames + Math.round(0.7 * fps));
     frames = Math.max(frames, overlap + nextOverlap + 10);

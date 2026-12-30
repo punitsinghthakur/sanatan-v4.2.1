@@ -257,6 +257,8 @@ const MoralScene: React.FC<{s: S<'moral_takeaway'>}> = ({s}) => {
 // ---------- 9. outro_cta ----------
 const OutroScene: React.FC<{s: S<'outro_cta'>}> = ({s}) => {
   const channel = React.useContext(ChannelCtx);
+  const channelName = (s.channelName ?? channel.name ?? '').trim();
+  const channelHandle = (s.handle ?? channel.handle ?? '').trim();
   const look = useCharLookup();
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -279,8 +281,8 @@ const OutroScene: React.FC<{s: S<'outro_cta'>}> = ({s}) => {
         <div style={{width: 170, height: 170, borderRadius: 85, background: 'radial-gradient(#fff3c4, #f6c344 60%, #c8901c)', border: '6px solid #fff8e1', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${logo}) rotate(${(1 - logo) * -90}deg)`, boxShadow: '0 0 40px rgba(255,193,7,0.7)'}}>
           <span style={{fontFamily: HEADING_FONT, fontSize: 110, color: '#7a2e05', lineHeight: 1, marginTop: 10}}>ॐ</span>
         </div>
-        <div style={{fontFamily: HEADING_FONT, fontSize: 96, color: PALETTE.gold, textShadow: '0 6px 0 rgba(0,0,0,0.45)', marginTop: 10, transform: `scale(${name})`}}>{s.channelName ?? channel.name ?? 'सनातन सार'}</div>
-        <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 32, color: '#fff', opacity: name}}>{s.handle ?? channel.handle ?? '@sanatan.saar'}</div>
+        {channelName && <div style={{fontFamily: HEADING_FONT, fontSize: 96, color: PALETTE.gold, textShadow: '0 6px 0 rgba(0,0,0,0.45)', marginTop: 10, transform: `scale(${name})`}}>{channelName}</div>}
+        {channelHandle && <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 32, color: '#fff', opacity: name}}>{channelHandle}</div>}
         <div style={{display: 'flex', gap: 18, marginTop: 26, transform: `scale(${btn})`}}>
           <div style={{background: tap ? '#b71c1c' : PALETTE.red, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 34, padding: '12px 30px 16px', borderRadius: 40, transform: `scale(${tap ? 0.92 : pulse})`, boxShadow: '0 6px 0 rgba(0,0,0,0.3)'}}>
             {frame > 52 ? '✓ Following' : '+ Follow'}

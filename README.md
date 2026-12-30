@@ -1,4 +1,4 @@
-# सनातन सार — script.json से वीडियो (v4.3.0)
+# धार्मिक 2D कहानी वीडियो — script.json से वीडियो (v4.3.1)
 
 [पात्र और पशु-पक्षी • V4.3.0](CHARACTERS-V4.3.0.md)
 
@@ -148,7 +148,7 @@ src/
 | `dos_donts` | सही ✓ / ग़लत ✗ कार्ड | title?, dos[], donts[] |
 | `shloka_card` | सजावटी किनारे, श्लोक और नीचे अर्थ | shloka[], meaning?, source? |
 | `moral_takeaway` | "आज की सीख" कार्ड | heading?, lines[] |
-| `outro_cta` | सनातन सार लोगो, Follow बटन, कमेंट संदेश | cta?, channelName?, handle?, character? |
+| `outro_cta` | वैकल्पिक चैनल नाम, Follow बटन, कमेंट संदेश | cta?, channelName?, handle?, character? |
 
 ---
 
@@ -175,7 +175,7 @@ src/
 ## 🆕 v4.2: docs फ़ोल्डर + तैरता वॉटरमार्क
 
 - **सब कुछ एक जगह:** `docs/00_START_HERE.md` खोलिए। सारे प्रॉम्प्ट `docs/prompts/` में, सेटअप और चलाने की गाइड `docs/guides/` में, और कॉन्फ़िगरेशन `docs/config/` में हैं।
-- **तैरता वॉटरमार्क:** पूरे वीडियो में चैनल के नाम का एक छोटा डिब्बा स्क्रीन पर इधर-उधर घूमता रहता है। डिफ़ॉल्ट नाम "सनातन सार" है।
+- **तैरता वॉटरमार्क:** पूरे वीडियो में चैनल के नाम का एक छोटा डिब्बा स्क्रीन पर इधर-उधर घूमता रहता है। नाम और वॉटरमार्क डिफ़ॉल्ट में बंद हैं।
   - पूरे चैनल के लिए: root में `channel.config.json` → `watermark.text`
   - सिर्फ़ एक वीडियो के लिए: कहानी की JSON में `"watermark": "नया नाम"`, बंद करने के लिए `false`
   - कमांड से: `--watermark "नाम"` या `--watermark off`। GitHub पर Run workflow में `watermark` वाला ख़ाना।

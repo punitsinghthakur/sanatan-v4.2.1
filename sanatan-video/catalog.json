@@ -141,7 +141,7 @@
     "dos_donts": "सही / ग़लत लिस्ट। fields: title?, dos [..], donts [..] — हर बिंदु टेक्स्ट या {\"text\": \"...\", \"icon\": \"jhadu\"}",
     "shloka_card": "श्लोक / दोहा। fields: shloka [मूल पंक्तियाँ], meaning (अर्थ), source (ग्रंथ)",
     "moral_takeaway": "आख़िरी सीख। fields: heading? (डिफ़ॉल्ट 'आज की सीख'), lines (1–2 लाइनें)",
-    "outro_cta": "सनातन सार फ़ॉलो कार्ड। fields: cta? (जैसे 'कमेंट में जय श्री राम लिखें'), character?",
+    "outro_cta": "सामान्य समापन कार्ड। fields: cta? (जैसे 'कमेंट में जय श्री राम लिखें'), character?",
     "mistake_card": "'ये 5 गलतियाँ मत करना' जैसे वीडियो में हर गलती/नियम का कार्ड — बड़ा नंबर, चित्र, ✗/✓। fields: number, title (छोटा), detail? (1 छोटी लाइन), icon? (नीचे की सूची से), verdict? ('wrong' डिफ़ॉल्ट / 'right'), label? (जैसे 'नियम 3'), character?"
   },
   "builder": {

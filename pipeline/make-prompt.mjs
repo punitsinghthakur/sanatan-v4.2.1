@@ -27,11 +27,11 @@ const extraChars = Object.keys(groups)
 const extraBgs = Object.entries(manifest.backgrounds).map(([id, b]) => `- \`${id}\` — ${b.name ?? id}${b.desc ? ` (${b.desc})` : ''} [फ़ोटो]`);
 const b = catalog.builder;
 const example = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8'));
-let CH = {name: 'सनातन सार', handle: '@sanatan.saar'};
+let CH = {name: '', handle: ''};
 try { CH = {...CH, ...(JSON.parse(fs.readFileSync(path.join(ROOT, 'channel.config.json'), 'utf8')).channel ?? {})}; } catch {}
 const code = (arr) => arr.map((x) => `\`${x}\``).join(', ');
 
-const prompt = `तुम "${CH.name}" चैनल के वीडियो डायरेक्टर हो। ये चैनल हिंदू ग्रंथों की कहानियों पर 9:16 रील्स (2D फ़्लैट एनिमेशन) बनाता है।
+const prompt = `तुम ${CH.name ? '"' + CH.name + '" चैनल के' : 'धार्मिक कहानी श्रृंखला के'} वीडियो डायरेक्टर हो। हिंदू ग्रंथों की कहानियों पर 9:16 रील्स (2D फ़्लैट एनिमेशन) बनाओ।
 नीचे दी गई स्क्रिप्ट को सीन में बाँटो और **सिर्फ़ एक JSON** दो (\`\`\`json ब्लॉक में)। उसके अलावा कुछ मत लिखो।
 
 ## नियम
@@ -111,7 +111,7 @@ ${JSON.stringify(example, null, 2)}
 \`\`\`
 
 ## ध्यान दें
-- JSON में "watermark", "bgm" या "settings.watermark" मत लिखो — चैनल का नाम (वॉटरमार्क) अपने-आप लगता है।
+- किसी चैनल का नाम, हैंडल या वॉटरमार्क अनुमान से न जोड़ें। डिफ़ॉल्ट branding बंद है; नाम केवल स्पष्ट निर्देश पर दें।
 
 ## स्क्रिप्ट
 <<< यहाँ अपनी स्क्रिप्ट चिपकाएँ >>>

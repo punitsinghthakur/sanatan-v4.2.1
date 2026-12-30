@@ -1,9 +1,9 @@
 {
   "name": "sanatan-video",
-  "version": "4.3.0",
+  "version": "4.3.1",
   "description": "Script to 2D explainer reel video (Remotion)",
   "scripts": {
-    "test": "node --test tests/voice.test.mjs tests/characters.test.mjs",
+    "test": "node --test tests/voice.test.mjs tests/characters.test.mjs tests/sundarkand.test.mjs",
     "make": "node pipeline/make-video.mjs",
     "prompt": "node pipeline/make-prompt.mjs",
     "studio": "node pipeline/assets.mjs && remotion studio src/index.ts",

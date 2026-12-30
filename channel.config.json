@@ -1,12 +1,12 @@
 {
   "_help": "पूरे चैनल की डिफ़ॉल्ट सेटिंग। हर story की JSON में settings / bgm लिखकर इन्हें उस वीडियो के लिए बदला जा सकता है।",
   "channel": {
-    "name": "सनातन सार",
-    "handle": "@sanatan.saar"
+    "name": "",
+    "handle": ""
   },
   "watermark": {
-    "enabled": true,
-    "text": "सनातन सार",
+    "enabled": false,
+    "text": "",
     "opacity": 0.55,
     "size": 24,
     "speed": 1

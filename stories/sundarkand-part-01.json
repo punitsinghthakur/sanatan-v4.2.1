@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "title": "सुंदरकांड भाग 01 | हनुमान जी का संकल्प",
+    "description": "गोस्वामी तुलसीदास की रामचरितमानस, सुंदरकांड की आरंभिक चौपाइयों का सरल भावार्थ। पूर्व कथा का संक्षिप्त संदर्भ और मंगलाचरण का उल्लेख।"
+  },
+  "settings": {
+    "narrator": "male",
+    "subtitles": true,
+    "watermark": false,
+    "sceneGap": 0.18,
+    "lineGap": 0.2,
+    "defaultTransition": "cut",
+    "keywords": [
+      "सुंदरकांड",
+      "हनुमान",
+      "जामवंत",
+      "श्रीराम",
+      "सीता",
+      "संकल्प"
+    ]
+  },
+  "bgm": {
+    "src": "",
+    "volume": 0,
+    "duckTo": 0
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "background": "samudra",
+      "duration": 5,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "text": [
+        "सुंदरकांड • भाग १",
+        "हनुमान जी का संकल्प"
+      ],
+      "highlight": "संकल्प",
+      "narration": "हनुमान जी ने समुद्र पार करने का संकल्प कैसे लिया?"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 14,
+      "transition": "cut",
+      "camera": "slowZoomIn",
+      "character": {
+        "id": "angad",
+        "mood": "serious"
+      },
+      "nameplate": "कथा का संदर्भ",
+      "caption": [
+        "सीता माता की खोज"
+      ],
+      "narration": "सीता माता की खोज में वानर दल समुद्र के किनारे पहुँचा था। लंका दूर थी, और सभी सोच रहे थे कि इतना विशाल समुद्र कौन पार करेगा।"
+    },
+    {
+      "type": "shloka_card",
+      "background": "temple",
+      "duration": 12,
+      "transition": "cut",
+      "shloka": [
+        "जामवंत के बचन सुहाए।",
+        "सुनि हनुमंत हृदय अति भाए॥"
+      ],
+      "meaning": "जामवंत जी की बातें हनुमान जी के हृदय को बहुत प्रिय लगीं।",
+      "source": "रामचरितमानस • सुंदरकांड",
+      "subtitles": false,
+      "narration": "मंगलाचरण में प्रभु का स्मरण करने के बाद कथा शुरू होती है। जामवंत के बचन सुहाए। सुनि हनुमंत हृदय अति भाए।"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 13,
+      "transition": "cut",
+      "camera": "slowZoomOut",
+      "character": {
+        "id": "jambavan",
+        "mood": "calm"
+      },
+      "nameplate": "जामवंत जी",
+      "caption": [
+        "शक्ति का स्मरण"
+      ],
+      "narration": "जामवंत जी ने हनुमान जी को उनकी शक्ति और श्रीराम के कार्य का स्मरण कराया था। उनकी प्रेरणा पाकर हनुमान जी का उत्साह बढ़ गया।"
+    },
+    {
+      "type": "shloka_card",
+      "background": "samudra",
+      "duration": 12,
+      "transition": "cut",
+      "shloka": [
+        "तब लगि मोहि परिखेहु तुम्ह भाई।",
+        "सहि दुख कंद मूल फल खाई॥"
+      ],
+      "meaning": "भाइयो, कष्ट सहकर कंद-मूल-फल खाते हुए मेरी प्रतीक्षा करना।",
+      "source": "रामचरितमानस • सुंदरकांड",
+      "subtitles": false,
+      "narration": "हनुमान जी अपने साथियों से कहते हैं। तब लगि मोहि परिखेहु तुम्ह भाई। सहि दुख कंद मूल फल खाई।"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 15,
+      "transition": "cut",
+      "camera": "panRight",
+      "character": {
+        "id": "hanuman",
+        "mood": "calm",
+        "speaking": true
+      },
+      "nameplate": "हनुमान जी",
+      "caption": [
+        "मेरी प्रतीक्षा करना"
+      ],
+      "narration": "इसका सरल अर्थ है कि हे भाइयो, जब तक मैं लौटकर न आऊँ, तुम यहीं रहना। कष्ट हो तो भी धैर्य रखना और कंद, मूल, फल खाकर प्रतीक्षा करना।"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 13,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "blessing",
+        "speaking": true
+      },
+      "nameplate": "अटूट विश्वास",
+      "caption": [
+        "सीता माता के दर्शन"
+      ],
+      "narration": "अगली चौपाई है, जब लगि आवौं सीतहि देखी। होइहि काजु मोहि हरष बिसेषी। अर्थात सीता माता का दर्शन करके ही लौटूँगा।"
+    },
+    {
+      "type": "single_character",
+      "background": "forest",
+      "duration": 15,
+      "transition": "cut",
+      "camera": "slowZoomIn",
+      "character": {
+        "id": "ram",
+        "mood": "blessing"
+      },
+      "nameplate": "श्रीराम",
+      "caption": [
+        "सेवा का आनंद"
+      ],
+      "narration": "हनुमान जी को विश्वास था कि श्रीराम का कार्य अवश्य सफल होगा। उन्हें अपनी शक्ति दिखाने का अहंकार नहीं था। उनके लिए प्रभु की सेवा ही सबसे बड़ी प्रसन्नता थी।"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 12,
+      "transition": "cut",
+      "camera": "slowZoomOut",
+      "character": {
+        "id": "hanuman",
+        "mood": "calm"
+      },
+      "caption": [
+        "हृदय में श्रीराम"
+      ],
+      "narration": "यह कहि नाइ सबन्हि कहुँ माथा। चलेउ हरषि हियँ धरि रघुनाथा। सभी को प्रणाम कर, हृदय में श्रीराम को धारण करके हनुमान जी चल पड़े।"
+    },
+    {
+      "type": "title",
+      "background": "aakash",
+      "duration": 9,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "title": [
+        "अगला भाग",
+        "समुद्र की ओर छलाँग"
+      ],
+      "subtitle": "सुंदरकांड • भाग २",
+      "narration": "विश्वास और विनम्रता से कठिन कार्य आरंभ करें। अगले भाग में हनुमान जी की समुद्र की ओर छलाँग।"
+    }
+  ]
+}
