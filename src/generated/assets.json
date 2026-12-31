@@ -6259,11 +6259,29 @@
     }
   },
   "backgrounds": {
+    "bg_sundarkand_coastal_cliff": {
+      "src": "art/backgrounds/bg_sundarkand_coastal_cliff.png",
+      "name": "समुद्र की ओर खुली पथरीली ऊँचाई",
+      "particles": "none",
+      "desc": "समुद्र की ओर खुली पथरीली ऊँचाई"
+    },
     "bg_sundarkand_golden_clouds": {
       "src": "art/backgrounds/bg_sundarkand_golden_clouds.png",
       "name": "दिव्य स्वर्णिम बादलों का मार्ग",
       "particles": "none",
       "desc": "दिव्य स्वर्णिम बादलों का मार्ग"
+    },
+    "bg_sundarkand_ram_forest": {
+      "src": "art/backgrounds/bg_sundarkand_ram_forest.png",
+      "name": "श्रीराम के स्मरण का शांत वन",
+      "particles": "none",
+      "desc": "श्रीराम के स्मरण का शांत वन"
+    },
+    "bg_sundarkand_vanara_shore": {
+      "src": "art/backgrounds/bg_sundarkand_vanara_shore.png",
+      "name": "महेंद्र पर्वत के निकट शांत समुद्र तट",
+      "particles": "none",
+      "desc": "महेंद्र पर्वत के निकट शांत समुद्र तट"
     }
   }
 }
