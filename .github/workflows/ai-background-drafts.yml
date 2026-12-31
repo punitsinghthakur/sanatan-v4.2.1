@@ -1,0 +1,76 @@
+name: AI Portrait Background Drafts
+on:
+  push:
+    branches: ['feature/**']
+    paths:
+      - 'asset_requests/backgrounds/*.json'
+      - 'pipeline/ai_backgrounds.py'
+      - 'pipeline/requirements-backgrounds.txt'
+      - '.github/workflows/ai-background-drafts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portrait-background-drafts-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HF_HOME: ${{ github.workspace }}/models/hf
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_XET_CHUNK_CACHE_SIZE_BYTES: '0'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Validate requests and skip approved backgrounds
+        id: plan
+        run: |
+          list=$(python pipeline/ai_backgrounds.py plan)
+          echo "$list"
+          echo "missing=$list" >> "$GITHUB_OUTPUT"
+      - name: Install offline test dependencies
+        if: steps.plan.outputs.missing != '[]'
+        run: python -m pip install Pillow==11.3.0
+      - name: Test draft cache and approval integrity
+        if: steps.plan.outputs.missing != '[]'
+        run: python -m unittest discover -s tests -p test_ai_backgrounds.py
+      - name: Restore exact model cache
+        if: steps.plan.outputs.missing != '[]'
+        uses: actions/cache@v4
+        with:
+          path: models/hf/hub
+          key: hf-lcm-dreamshaper-v7-int8-340a03e-v1
+      - name: Restore draft fingerprints
+        if: steps.plan.outputs.missing != '[]'
+        uses: actions/cache@v4
+        with:
+          path: models/background-drafts
+          key: portrait-bg-v1-${{ hashFiles('asset_requests/backgrounds/*.json','pipeline/ai_backgrounds.py') }}
+          restore-keys: |
+            portrait-bg-v1-
+      - name: Install isolated CPU model dependencies
+        if: steps.plan.outputs.missing != '[]'
+        run: |
+          python -m pip install --no-cache-dir -r pipeline/requirements-backgrounds.txt
+          python -m pip check
+      - name: Generate 9:16 images (drafts only)
+        if: steps.plan.outputs.missing != '[]'
+        run: python pipeline/ai_backgrounds.py generate
+      - name: Verify production backgrounds unchanged
+        if: always()
+        run: |
+          git diff --exit-code -- public/art/backgrounds
+          test -z "$(git ls-files --others --exclude-standard -- public/art/backgrounds)"
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.missing != '[]'
+        with:
+          name: portrait-background-drafts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out/background-drafts/
+          if-no-files-found: error
+          retention-days: 14
