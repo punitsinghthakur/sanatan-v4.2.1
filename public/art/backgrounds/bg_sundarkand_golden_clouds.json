@@ -1,0 +1,19 @@
+{
+  "name": "दिव्य स्वर्णिम बादलों का मार्ग",
+  "desc": "दिव्य स्वर्णिम बादलों का मार्ग",
+  "particles": "none",
+  "ai": {
+    "model": "OpenVINO/LCM_Dreamshaper_v7-int8-ov",
+    "revision": "340a03e5488f36f7f222e6efa29819850ad7e4be",
+    "fingerprint": "6f20c99bb5886278e547b676b1402832244d5e5894efa33b81f18fa8717b44b2",
+    "sha256": "343bf07c8ec0f568a0ca14c43a9c10edc9ca5118f64762ccd9a56ee9b3a0fd2f",
+    "source_run": 52973969937,
+    "source_artifact": "portrait-background-drafts-52973969937-1",
+    "review": "Visually reviewed portrait PNG: dramatic golden sky and pale peaks, suitable for symbolic divine teaching and interlude. No visible figures, text or marks. Two other drafts withheld (unwanted character; corner signature-like mark).",
+    "license": "OpenVINO model card MIT; original DreamShaper CreativeML OpenRAIL-M. See docs/AI-BACKGROUNDS.md.",
+    "size": [
+      432,
+      768
+    ]
+  }
+}
