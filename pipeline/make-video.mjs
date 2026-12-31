@@ -186,7 +186,7 @@ function sanitize(script) {
       case 'title':
         return {...base, title: arr(s.title ?? s.lines ?? s.text), ...(s.subtitle ? {subtitle: s.subtitle} : {}), ...(s.character ? {character: charRef(s.character, 'male_devotee', at)} : {})};
       case 'single_character':
-        return {...base, ...(pick(s.motion, ['leap','flight']) ? {motion:s.motion} : {}), character: charRef(s.character, 'male_devotee', at), ...(s.nameplate ?? s.label ? {nameplate: s.nameplate ?? s.label} : {}), ...(s.caption ?? s.lines ? {caption: arr(s.caption ?? s.lines)} : {})};
+        return {...base, ...(pick(s.motion, ['leap','flight','grow','shrink']) ? {motion:s.motion} : {}), character: charRef(s.character, 'male_devotee', at), ...(s.nameplate ?? s.label ? {nameplate: s.nameplate ?? s.label} : {}), ...(s.caption ?? s.lines ? {caption: arr(s.caption ?? s.lines)} : {})};
       case 'dialogue': {
         let lines = Array.isArray(s.lines) ? s.lines : [];
         if (!lines.length && s.text) lines = [{speaker: s.speaker ?? 'left', text: s.text}];

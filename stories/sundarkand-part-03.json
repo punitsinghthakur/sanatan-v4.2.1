@@ -1,0 +1,226 @@
+{
+  "meta": {
+    "title": "सुंदरकांड भाग 03 | सुरसा की परीक्षा",
+    "description": "रामचरितमानस सुंदरकांड, दोहा 2 तक का सरल भावार्थ। बल, बुद्धि और विनम्रता।"
+  },
+  "settings": {
+    "narrator": "male",
+    "subtitles": true,
+    "watermark": false,
+    "sceneGap": 0.19,
+    "lineGap": 0.24,
+    "defaultTransition": "cut",
+    "keywords": [
+      "सुंदरकांड",
+      "हनुमान",
+      "सुरसा",
+      "बुद्धि",
+      "बल",
+      "श्रीराम",
+      "लंका"
+    ],
+    "pacing": {
+      "timing": "auto",
+      "dialogueGap": 0.24,
+      "maxSentencePause": 0.23,
+      "sceneLead": 0.19,
+      "sceneTail": 0.19,
+      "targetRmsDbfs": -20,
+      "peakDbfs": -1
+    },
+    "voiceEngine": "mithi"
+  },
+  "bgm": {
+    "src": "",
+    "volume": 0,
+    "duckTo": 0
+  },
+  "characters": {
+    "surasa_mata": {
+      "name": "सुरसा माता",
+      "category": "पौराणिक पात्र",
+      "desc": "नागों की माता का प्रतीकात्मक दिव्य मानवीय रूप, सर्पाभूषण के साथ",
+      "gender": "female",
+      "size": "giant",
+      "skin": "#7ca28b",
+      "head": "tiara",
+      "headColor": "#d5a44c",
+      "hairColor": "#2c2335",
+      "outfit": "saree",
+      "outfitColor": "#346c77",
+      "outfitBorder": "#f0c66d",
+      "sash": "#92648e",
+      "jewelry": "heavy",
+      "tilak": "dot",
+      "extras": [
+        "snake"
+      ],
+      "aura": "divine",
+      "mood": "serious"
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "background": "samudra",
+      "duration": 5,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "text": [
+        "सुंदरकांड • भाग ३",
+        "सुरसा की परीक्षा"
+      ],
+      "highlight": "परीक्षा",
+      "narration": "समुद्र के बीच हनुमान जी ने विशाल बाधा को बिना युद्ध किए कैसे पार किया?"
+    },
+    {
+      "type": "single_character",
+      "background": "aakash",
+      "duration": 12,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "nameplate": "लंका की ओर",
+      "caption": [
+        "प्रभु का कार्य"
+      ],
+      "camera": "static",
+      "motion": "flight",
+      "narration": "मैनाक पर्वत का आदर करके हनुमान जी फिर लंका की ओर उड़ चले। मन में सीता माता की खोज और श्रीराम की सेवा का संकल्प था। तभी देवताओं ने उनकी बुद्धि और बल की परीक्षा लेने का विचार किया।"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 12,
+      "transition": "cut",
+      "character": {
+        "id": "surasa_mata",
+        "mood": "serious"
+      },
+      "nameplate": "सुरसा माता",
+      "caption": [
+        "देवताओं की परीक्षा"
+      ],
+      "camera": "slowZoomIn",
+      "narration": "देवताओं ने नागों की माता सुरसा को उनके सामने भेजा। सुरसा ने मार्ग रोककर कहा कि आज देवताओं ने तुम्हें मेरे भोजन के लिए भेजा है। हनुमान जी समझ गए कि अब उन्हें इस संकट का समाधान करना होगा।"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 12,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "calm"
+      },
+      "nameplate": "विनम्र निवेदन",
+      "caption": [
+        "पहले राम का कार्य"
+      ],
+      "camera": "slowZoomIn",
+      "narration": "हनुमान जी ने बड़ी विनम्रता से निवेदन किया। मुझे पहले श्रीराम का कार्य करने दीजिए। सीता माता का समाचार प्रभु को देने के बाद मैं आपके पास लौट आऊँगा। मगर सुरसा ने कहा कि मेरे मुख में प्रवेश किए बिना तुम आगे नहीं जा सकते।"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 14,
+      "transition": "cut",
+      "character": {
+        "id": "surasa_mata",
+        "mood": "serious"
+      },
+      "nameplate": "सुरसा का विशाल रूप",
+      "caption": [
+        "रास्ते में चुनौती"
+      ],
+      "camera": "static",
+      "motion": "grow",
+      "narration": "सुरसा ने अपना मुख फैलाना आरंभ किया। हनुमान जी ने भी अपना रूप बड़ा कर लिया। सुरसा जितना अपना मुख बढ़ाती गईं, हनुमान जी उससे भी विशाल रूप दिखाते गए। यह केवल बल की परीक्षा नहीं थी। इसमें बुद्धि की भी आवश्यकता थी।"
+    },
+    {
+      "type": "shloka_card",
+      "background": "bg_sundarkand_golden_clouds",
+      "duration": 12,
+      "transition": "cut",
+      "shloka": [
+        "सत जोजन तेहिं आनन कीन्हा।",
+        "अति लघु रूप पवनसुत लीन्हा॥"
+      ],
+      "meaning": "सुरसा का मुख विशाल होते ही पवनपुत्र ने अत्यंत छोटा रूप धारण किया।",
+      "source": "रामचरितमानस • सुंदरकांड",
+      "subtitles": false,
+      "narration": "फिर हनुमान जी ने एक अनोखा उपाय सोचा। उन्होंने समझ लिया कि लगातार अपना आकार बढ़ाते रहने से समय व्यर्थ होगा। जब सुरसा का मुख बहुत विशाल हो गया, तभी हनुमान जी ने अचानक अपना आकार अत्यंत छोटा कर लिया।"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 14,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "nameplate": "बुद्धि का प्रयोग",
+      "caption": [
+        "छोटा रूप, बड़ा समाधान"
+      ],
+      "camera": "static",
+      "motion": "shrink",
+      "narration": "छोटे रूप में हनुमान जी तेजी से सुरसा के मुख में गए और तुरंत बाहर आ गए। उन्होंने प्रणाम करके सुरसा से जाने की अनुमति माँगी। इस तरह सुरसा की शर्त भी पूरी हुई और हनुमान जी का मार्ग भी खुल गया।"
+    },
+    {
+      "type": "single_character",
+      "background": "bg_sundarkand_golden_clouds",
+      "duration": 14,
+      "transition": "cut",
+      "character": {
+        "id": "surasa_mata",
+        "mood": "blessing"
+      },
+      "nameplate": "माता का आशीर्वाद",
+      "caption": [
+        "बल और बुद्धि"
+      ],
+      "camera": "slowZoomOut",
+      "narration": "सुरसा हनुमान जी की बुद्धि और विनम्रता से अत्यंत प्रसन्न हुईं। उन्होंने बताया कि वह उनकी परीक्षा लेने आई थीं। अब उन्होंने आशीर्वाद दिया कि तुम श्रीराम के सभी कार्य पूरे करोगे। तुम बल और बुद्धि के भंडार हो।"
+    },
+    {
+      "type": "single_character",
+      "background": "aakash",
+      "duration": 17,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "blessing"
+      },
+      "nameplate": "जीवन की सीख",
+      "caption": [
+        "बल से पहले बुद्धि"
+      ],
+      "camera": "static",
+      "motion": "flight",
+      "narration": "इस प्रसंग से हमें सीख मिलती है कि हर कठिनाई को बल से दूर करना जरूरी नहीं। सही समय पर बुद्धि, धैर्य और विनम्रता का प्रयोग अधिक प्रभावी हो सकता है। हनुमान जी ने किसी को पराजित करने के बजाय परिस्थिति का समाधान निकाला और अपना लक्ष्य याद रखा।"
+    },
+    {
+      "type": "title",
+      "background": "bg_sundarkand_golden_clouds",
+      "duration": 8,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "title": [
+        "अगले भाग में",
+        "सिंहिका की बाधा"
+      ],
+      "subtitle": "सुंदरकांड • भाग ४",
+      "narration": "हनुमान जी प्रसन्न होकर आगे बढ़े। लेकिन अब समुद्र में सिंहिका उनकी छाया पकड़ने वाली थी। अगला भाग देखिए। जय श्रीराम।"
+    }
+  ]
+}

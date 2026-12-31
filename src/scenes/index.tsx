@@ -78,12 +78,17 @@ const SingleCharacterScene: React.FC<{s: S<'single_character'>}> = ({s}) => {
   const x = moving ? 210 + 270 * progress : 360;
   const y = s.motion === 'leap' ? FEET - 300 * arc - 100 * progress : s.motion === 'flight' ? FEET - 165 - 100 * arc : FEET;
   const tilt = moving ? -8 * arc : 0;
+  // Whole-character size change (not a claim of articulated shape/mouth animation).
+  const sizeProgress = Math.min(1, Math.max(0, (progress - .16) / .55));
+  const easeSize = sizeProgress * sizeProgress * (3 - 2 * sizeProgress);
+  const factor = s.motion === 'grow' ? .40 + .60 * easeSize : s.motion === 'shrink' ? 1 - .78 * easeSize : 1;
+  const poseY = s.motion === 'shrink' ? y - 170 * easeSize : y;
   return (
     <AbsoluteFill>
       <Stage background={s.background} camera={s.camera ?? 'slowZoomIn'} particles={s.particles}>
         <g opacity={Math.min(1, rise * 1.5)} transform={`translate(360, ${FEET}) scale(${0.85 + 0.15 * rise}) translate(-360, ${-FEET})`}>
           <g transform={`rotate(${tilt}, ${x}, ${y - 170})`}>
-            <CharacterView character={c} x={x} y={y} scale={look.fit(c.id, moving ? .82 : 1.12, moving ? 230 : 330)} talk={talkAt(frame, s.envelope, !!c.speaking, s.voiceFrames)} speaking={!!c.speaking} />
+            <CharacterView character={c} x={x} y={poseY} scale={look.fit(c.id, moving ? .82 : 1.12, moving ? 230 : 330) * factor} talk={talkAt(frame, s.envelope, !!c.speaking, s.voiceFrames)} speaking={!!c.speaking} />
           </g>
         </g>
       </Stage>

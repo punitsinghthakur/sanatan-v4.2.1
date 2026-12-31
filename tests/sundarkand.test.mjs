@@ -59,3 +59,26 @@ test('episode two opts into Mithi and has a 120-second voice-first storyboard',(
   assert.match(result,/Voice engine: mithi/);
   assert.doesNotMatch(result,/सूची में नहीं/);
 });
+
+
+test('episode three uses approved portrait art and Mithi without changing prior stories',()=>{
+ const third=json('stories/sundarkand-part-03.json');
+ assert.equal(third.settings.voiceEngine,'mithi');
+ assert.equal(third.settings.pacing.maxSentencePause,.23);
+ assert.equal(third.scenes.reduce((a,s)=>a+s.duration,0),120);
+ assert.equal(third.bgm.src,'');
+ assert.equal(third.settings.watermark,false);
+ assert.ok(third.scenes.some(s=>s.motion==='grow'));
+ assert.ok(third.scenes.some(s=>s.motion==='shrink'));
+ const aiIds=new Set(third.scenes.map(s=>s.background).filter(id=>id.startsWith('bg_sundarkand_')));
+ assert.ok(aiIds.has('bg_sundarkand_golden_clouds'));
+ for(const id of aiIds) {
+  const meta=json('public/art/backgrounds/'+id+'.json');
+  assert.deepEqual(meta.ai.size,[432,768]);
+  assert.ok(meta.ai.review);
+  assert.match(meta.ai.sha256,/^[a-f0-9]{64}$/);
+ }
+ const result=execFileSync(process.execPath,['pipeline/make-video.mjs','stories/sundarkand-part-03.json','--check'],{cwd:fileURLToPath(new URL('../',import.meta.url)),env:{...process.env,VOICE_ENGINE:''},encoding:'utf8'});
+ assert.match(result,/Voice engine: mithi/);
+ assert.doesNotMatch(result,/सूची में नहीं/);
+});

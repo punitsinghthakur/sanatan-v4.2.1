@@ -199,7 +199,7 @@ export type DialogueLine = {
 
 export type Scene =
   | (SceneBase & {type: 'title'; title: string[]; subtitle?: string; character?: CharacterRef})
-  | (SceneBase & {type: 'single_character'; motion?: 'leap' | 'flight'; character: CharacterRef; nameplate?: string; caption?: string[]})
+  | (SceneBase & {type: 'single_character'; motion?: 'leap' | 'flight' | 'grow' | 'shrink'; character: CharacterRef; nameplate?: string; caption?: string[]})
   | (SceneBase & {type: 'dialogue'; left: CharacterRef; right: CharacterRef; lines: DialogueLine[]})
   | (SceneBase & {type: 'vs_battle'; left: CharacterRef; right: CharacterRef; leftLabel?: string; rightLabel?: string})
   | (SceneBase & {type: 'dos_donts'; title?: string; dos: ListItem[]; donts: ListItem[]})
