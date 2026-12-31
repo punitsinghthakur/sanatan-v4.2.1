@@ -1,0 +1,19 @@
+{
+  "name": "महेंद्र पर्वत के निकट शांत समुद्र तट",
+  "desc": "महेंद्र पर्वत के निकट शांत समुद्र तट",
+  "particles": "none",
+  "ai": {
+    "model": "OpenVINO/LCM_Dreamshaper_v7-int8-ov",
+    "revision": "340a03e5488f36f7f222e6efa29819850ad7e4be",
+    "fingerprint": "4776564e3c600272060297d4eda5b03f480b7baf4b265324834d340940587229",
+    "sha256": "0fedb3d4167617dde719b672f99ab6e6413c5f94b788f31b7b809421cf20cf89",
+    "source_run": 52978177711,
+    "source_artifact": "portrait-background-drafts-52978177711-1",
+    "review": "Reviewed full portrait: clear tropical coast, palms and sand, sea and rocks, no visible unwanted figure, text or signature. Suitable for shoreline scenes.",
+    "license": "OpenVINO model card MIT; original DreamShaper CreativeML OpenRAIL-M. See docs/AI-BACKGROUNDS.md.",
+    "size": [
+      432,
+      768
+    ]
+  }
+}

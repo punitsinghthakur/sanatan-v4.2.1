@@ -1,0 +1,19 @@
+{
+  "name": "समुद्र की ओर खुली पथरीली ऊँचाई",
+  "desc": "समुद्र की ओर खुली पथरीली ऊँचाई",
+  "particles": "none",
+  "ai": {
+    "model": "OpenVINO/LCM_Dreamshaper_v7-int8-ov",
+    "revision": "340a03e5488f36f7f222e6efa29819850ad7e4be",
+    "fingerprint": "c23d58b9cf4481aae7ac66fcdfd3c253d2a5e61c8a1a7132a624d5ae30ca33cb",
+    "sha256": "a20d5ba38b72589ed8bfeffa66c9862b9bef82059ba8475b5efe1eee4ca5a77b",
+    "source_run": 52978177711,
+    "source_artifact": "portrait-background-drafts-52978177711-1",
+    "review": "Reviewed full portrait: dramatic coastal cliffs and sea, no visible unwanted figure, text or signature. Use as a distant scenic overview/card backdrop rather than a level ground scene.",
+    "license": "OpenVINO model card MIT; original DreamShaper CreativeML OpenRAIL-M. See docs/AI-BACKGROUNDS.md.",
+    "size": [
+      432,
+      768
+    ]
+  }
+}

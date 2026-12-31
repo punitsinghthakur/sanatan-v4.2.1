@@ -1,0 +1,19 @@
+{
+  "name": "श्रीराम के स्मरण का शांत वन",
+  "desc": "श्रीराम के स्मरण का शांत वन",
+  "particles": "none",
+  "ai": {
+    "model": "OpenVINO/LCM_Dreamshaper_v7-int8-ov",
+    "revision": "340a03e5488f36f7f222e6efa29819850ad7e4be",
+    "fingerprint": "996a379033b8c646a4a5e9a0d68af8f2206266f3434fd0f3902dddb65af3e0d1",
+    "sha256": "b18368526f2786552896b7f9369ff90744ffa12974e150f79658df2f96401d77",
+    "source_run": 52978177711,
+    "source_artifact": "portrait-background-drafts-52978177711-1",
+    "review": "Reviewed full portrait: clear sunlit wooded path, no visible unwanted figure, text or signature. Suitable for calm devotional scenes.",
+    "license": "OpenVINO model card MIT; original DreamShaper CreativeML OpenRAIL-M. See docs/AI-BACKGROUNDS.md.",
+    "size": [
+      432,
+      768
+    ]
+  }
+}
