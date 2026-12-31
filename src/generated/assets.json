@@ -2804,6 +2804,31 @@
         "aura": "calm"
       }
     },
+    "surasa_mata": {
+      "kind": "custom",
+      "def": {
+        "name": "सुरसा माता",
+        "category": "पौराणिक पात्र",
+        "desc": "नागों की माता का प्रतीकात्मक दिव्य मानवीय रूप, सर्पाभूषण के साथ",
+        "gender": "female",
+        "size": "giant",
+        "skin": "#7ca28b",
+        "head": "tiara",
+        "headColor": "#d5a44c",
+        "hairColor": "#2c2335",
+        "outfit": "saree",
+        "outfitColor": "#346c77",
+        "outfitBorder": "#f0c66d",
+        "sash": "#92648e",
+        "jewelry": "heavy",
+        "tilak": "dot",
+        "extras": [
+          "snake"
+        ],
+        "aura": "divine",
+        "mood": "serious"
+      }
+    },
     "surdas": {
       "kind": "custom",
       "def": {
@@ -6233,5 +6258,12 @@
       "shape": "snail"
     }
   },
-  "backgrounds": {}
+  "backgrounds": {
+    "bg_sundarkand_golden_clouds": {
+      "src": "art/backgrounds/bg_sundarkand_golden_clouds.png",
+      "name": "दिव्य स्वर्णिम बादलों का मार्ग",
+      "particles": "none",
+      "desc": "दिव्य स्वर्णिम बादलों का मार्ग"
+    }
+  }
 }
