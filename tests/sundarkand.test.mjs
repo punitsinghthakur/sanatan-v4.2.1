@@ -82,3 +82,29 @@ test('episode three uses approved portrait art and Mithi without changing prior 
  assert.match(result,/Voice engine: mithi/);
  assert.doesNotMatch(result,/सूची में नहीं/);
 });
+
+
+test('remastered episode one keeps its original narration and uses Mithi and artist-reviewed portrait assets',()=>{
+  const path='stories/sundarkand-part-01-remastered.json';
+  const remake=json(path);
+  assert.deepEqual(remake.scenes.map(s=>s.narration),story.scenes.map(s=>s.narration));
+  assert.deepEqual(remake.scenes.map(s=>s.shloka),story.scenes.map(s=>s.shloka));
+  assert.equal(remake.scenes.length,10);
+  assert.equal(remake.scenes.reduce((sum,s)=>sum+s.duration,0),120);
+  assert.equal(remake.settings.voiceEngine,'mithi');
+  assert.deepEqual(remake.settings.pacing,story.settings.pacing);
+  assert.equal(remake.settings.watermark,false);
+  assert.equal(remake.bgm.src,'');
+  const ids=new Set(remake.scenes.map(s=>s.background));
+  assert.equal(ids.size,4);
+  for(const id of ids){
+    const meta=json('public/art/backgrounds/'+id+'.json');
+    assert.deepEqual(meta.ai.size,[432,768]);
+    assert.ok(meta.ai.review);
+    assert.match(meta.ai.sha256,/^[a-f0-9]{64}$/);
+  }
+  assert.equal(selectStoryVoice([path],'indictts',()=>remake),'mithi');
+  const result=execFileSync(process.execPath,['pipeline/make-video.mjs',path,'--check'],{cwd:fileURLToPath(new URL('../',import.meta.url)),env:{...process.env,VOICE_ENGINE:''},encoding:'utf8'});
+  assert.match(result,/Voice engine: mithi/);
+  assert.doesNotMatch(result,/सूची में नहीं/);
+});
