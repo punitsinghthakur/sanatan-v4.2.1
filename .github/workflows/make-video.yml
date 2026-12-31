@@ -51,6 +51,33 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: कौन सी कहानियाँ बनानी हैं
+        id: pick
+        env:
+          STORY_PATH: ${{ inputs.story }}
+        run: |
+          if [ "$LIBRARY_CHECK" = "true" ]; then
+            echo "stories/character-showcase.json" > stories.txt
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "$STORY_PATH" > stories.txt
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+              # New branch based on existing history: render only stories in the tip commit.
+              # A true initial commit still renders all stories.
+              if git rev-parse HEAD^ >/dev/null 2>&1; then
+                git diff --name-only --diff-filter=AM HEAD^ HEAD -- 'stories/' > stories.txt
+              else
+                git ls-files 'stories/*' > stories.txt
+              fi
+            else
+              git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- 'stories/' > stories.txt
+            fi
+          fi
+          grep -E '\.(json|txt|md)$' stories.txt > list.txt || true
+          echo "कहानियाँ:"; cat list.txt
+          echo "count=$(wc -l < list.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -61,6 +88,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+
+      # Per-story opt-in on push; manual workflow input still wins.
+      - name: Resolve story voice engine
+        if: github.event_name == 'push' && env.LIBRARY_CHECK != 'true' && steps.pick.outputs.count != '0'
+        run: |
+          ENGINE=$(node pipeline/select-story-voice.mjs list.txt "$VOICE")
+          echo "VOICE=$ENGINE" >> "$GITHUB_ENV"
+          echo "Selected voice: $ENGINE"
 
       - name: Chrome के लिए ज़रूरी लाइब्रेरी
         run: |
@@ -111,33 +146,6 @@ jobs:
         if: env.LIBRARY_CHECK == 'true'
         run: node pipeline/character-gallery.mjs
 
-      - name: कौन सी कहानियाँ बनानी हैं
-        id: pick
-        env:
-          STORY_PATH: ${{ inputs.story }}
-        run: |
-          if [ "$LIBRARY_CHECK" = "true" ]; then
-            echo "stories/character-showcase.json" > stories.txt
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "$STORY_PATH" > stories.txt
-          else
-            BEFORE="${{ github.event.before }}"
-            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
-              # New branch based on existing history: render only stories in the tip commit.
-              # A true initial commit still renders all stories.
-              if git rev-parse HEAD^ >/dev/null 2>&1; then
-                git diff --name-only --diff-filter=AM HEAD^ HEAD -- 'stories/' > stories.txt
-              else
-                git ls-files 'stories/*' > stories.txt
-              fi
-            else
-              git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- 'stories/' > stories.txt
-            fi
-          fi
-          grep -E '\.(json|txt|md)$' stories.txt > list.txt || true
-          echo "कहानियाँ:"; cat list.txt
-          echo "count=$(wc -l < list.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
-
       - name: वीडियो बनाओ
         if: steps.pick.outputs.count != '0'
         env:
@@ -161,6 +169,10 @@ jobs:
                 echo "VOICE_DEGRADED=1" >> "$GITHUB_ENV"
                 PERR=$(grep -E "Error|error|NO_PARLER|NO_ENGINE|नहीं" local.log | tail -3 | tr '\n' ' ' | cut -c1-500 || true)
                 echo "::warning::$VOICE नहीं चला: $PERR"
+                if [[ "$VOICE" == mithi ]]; then
+                  echo "::error::Mithi trial requires the actual engine, not a fallback."
+                  exit 1
+                fi
                 node pipeline/make-video.mjs "$f" "${WMARGS[@]}" --voice edge && echo "- ⚠️ $f ($VOICE नहीं चला, Edge आवाज़ से बना) — कारण: $PERR" >> notes.md || echo "- ❌ $f" >> notes.md
               fi
             elif [ "$VOICE" = "none" ]; then
@@ -178,13 +190,24 @@ jobs:
           cat notes.md
           ls -la out || true
 
+      - name: Audit Mithi narration with Telegram TinyASR
+        if: steps.pick.outputs.count != '0' && env.VOICE == 'mithi'
+        continue-on-error: true
+        run: |
+          bash pipeline/install-tinyasr.sh python3 /tmp/tinyasr-audit
+          while IFS= read -r f; do
+            base=$(basename "$f")
+            base=${base%.story.json}; base=${base%.json}; base=${base%.txt}; base=${base%.md}
+            python3 pipeline/tinyasr_qa.py /tmp/tinyasr-audit "public/generated/$base/mithi" "out/$base.asr-qa.json"
+          done < list.txt
+
       - name: Release में डालो (फ़ोन से डाउनलोड के लिए)
         if: steps.pick.outputs.count != '0' && env.LIBRARY_CHECK != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           shopt -s nullglob
-          files=(out/*.mp4 out/*.script.json out/*.voice-qa.json)
+          files=(out/*.mp4 out/*.script.json out/*.voice-qa.json out/*.asr-qa.json)
           if [ ${#files[@]} -eq 0 ]; then echo "कोई वीडियो नहीं बना"; exit 1; fi
           TAG="video-$(date -u +%Y%m%d-%H%M%S)-${{ github.run_number }}"
           for video in out/*.mp4; do

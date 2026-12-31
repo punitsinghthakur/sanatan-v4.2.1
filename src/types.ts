@@ -199,7 +199,7 @@ export type DialogueLine = {
 
 export type Scene =
   | (SceneBase & {type: 'title'; title: string[]; subtitle?: string; character?: CharacterRef})
-  | (SceneBase & {type: 'single_character'; character: CharacterRef; nameplate?: string; caption?: string[]})
+  | (SceneBase & {type: 'single_character'; motion?: 'leap' | 'flight'; character: CharacterRef; nameplate?: string; caption?: string[]})
   | (SceneBase & {type: 'dialogue'; left: CharacterRef; right: CharacterRef; lines: DialogueLine[]})
   | (SceneBase & {type: 'vs_battle'; left: CharacterRef; right: CharacterRef; leftLabel?: string; rightLabel?: string})
   | (SceneBase & {type: 'dos_donts'; title?: string; dos: ListItem[]; donts: ListItem[]})
@@ -217,6 +217,7 @@ export type VideoScript = {
   characters?: Record<string, CustomCharacter>; // इस वीडियो के नए पात्र
   settings?: {
     narrator?: string | VoiceProfile;
+    voiceEngine?: 'indictts' | 'mithi' | 'edge' | 'parler' | 'piper' | 'indicf5' | 'none'; // default for this story, explicit CLI input wins
     voiceProfiles?: Record<string, VoiceProfile>;
     debugSafeZone?: boolean; // Instagram UI के हिस्से लाल रंग में दिखाओ
     subtitles?: boolean; // सब सीन में सबटाइटल (डिफ़ॉल्ट हाँ)

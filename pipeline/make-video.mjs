@@ -51,7 +51,7 @@ if (!inputPath) {
 const baseName = path.basename(inputPath).replace(/\.story\.json$|\.json$|\.txt$|\.md$/i, '');
 const outFile = path.resolve(opt('--out') ?? path.join(ROOT, 'out', `${baseName}.mp4`));
 fs.mkdirSync(path.dirname(outFile), {recursive: true});
-const voiceEngine = flag('--no-voice') ? 'none' : opt('--voice') ?? (process.env.VOICE_ENGINE?.trim() || 'indictts');
+
 
 // फ़ोल्डरों से नए पात्र/बैकग्राउंड (custom/characters, public/art) — src/generated/assets.json भी बनता है
 const {manifest, warnings: assetWarnings, catalog} = scanAssets(ROOT);
@@ -186,7 +186,7 @@ function sanitize(script) {
       case 'title':
         return {...base, title: arr(s.title ?? s.lines ?? s.text), ...(s.subtitle ? {subtitle: s.subtitle} : {}), ...(s.character ? {character: charRef(s.character, 'male_devotee', at)} : {})};
       case 'single_character':
-        return {...base, character: charRef(s.character, 'male_devotee', at), ...(s.nameplate ?? s.label ? {nameplate: s.nameplate ?? s.label} : {}), ...(s.caption ?? s.lines ? {caption: arr(s.caption ?? s.lines)} : {})};
+        return {...base, ...(pick(s.motion, ['leap','flight']) ? {motion:s.motion} : {}), character: charRef(s.character, 'male_devotee', at), ...(s.nameplate ?? s.label ? {nameplate: s.nameplate ?? s.label} : {}), ...(s.caption ?? s.lines ? {caption: arr(s.caption ?? s.lines)} : {})};
       case 'dialogue': {
         let lines = Array.isArray(s.lines) ? s.lines : [];
         if (!lines.length && s.text) lines = [{speaker: s.speaker ?? 'left', text: s.text}];
@@ -373,6 +373,7 @@ async function render(script) {
 // ---------- चलाओ ----------
 try {
   let script = sanitize(readScript(inputPath));
+  const voiceEngine = flag('--no-voice') ? 'none' : opt('--voice') ?? (process.env.VOICE_ENGINE?.trim() || script.settings?.voiceEngine || 'indictts');
   console.log(`📖 "${script.meta.title}" — ${script.scenes.length} सीन${script.characters ? `, नए पात्र: ${Object.keys(script.characters).join(', ')}` : ''}`);
   if (warnings.length) {
     console.log('⚠️  कुछ चीज़ें अपने आप ठीक कीं:');

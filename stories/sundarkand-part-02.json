@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "title": "सुंदरकांड भाग 02 | समुद्र की छलाँग और मैनाक पर्वत",
+    "description": "रामचरितमानस सुंदरकांड के पहले दोहे तक का सरल 2D भावार्थ: पर्वत से छलाँग, समुद्र की सहायता और मैनाक पर्वत का आतिथ्य।"
+  },
+  "settings": {
+    "narrator": "male",
+    "subtitles": true,
+    "watermark": false,
+    "sceneGap": 0.19,
+    "lineGap": 0.24,
+    "defaultTransition": "cut",
+    "keywords": [
+      "सुंदरकांड",
+      "हनुमान",
+      "श्रीराम",
+      "मैनाक",
+      "समुद्र",
+      "भक्ति",
+      "कर्तव्य"
+    ],
+    "pacing": {
+      "timing": "auto",
+      "dialogueGap": 0.24,
+      "maxSentencePause": 0.23,
+      "sceneLead": 0.19,
+      "sceneTail": 0.19,
+      "targetRmsDbfs": -20,
+      "peakDbfs": -1
+    },
+    "voiceEngine": "mithi"
+  },
+  "bgm": {
+    "src": "",
+    "volume": 0,
+    "duckTo": 0
+  },
+  "characters": {
+    "mainak_parvat": {
+      "name": "मैनाक पर्वत",
+      "category": "पौराणिक पात्र",
+      "desc": "स्वर्णमय पर्वत का प्रतीकात्मक मानवीय रूप",
+      "gender": "male",
+      "size": "giant",
+      "skin": "#c18e55",
+      "head": "mukut",
+      "headColor": "#d4a743",
+      "hairColor": "#493221",
+      "beard": "white",
+      "outfit": "dhoti",
+      "outfitColor": "#987947",
+      "outfitBorder": "#ebc655",
+      "sash": "#43866a",
+      "jewelry": "light",
+      "holdRight": "bless",
+      "aura": "divine",
+      "mood": "calm"
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "background": "samudra",
+      "duration": 5,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "text": [
+        "सुंदरकांड • भाग २",
+        "समुद्र की विशाल छलाँग"
+      ],
+      "highlight": "विशाल",
+      "narration": "हनुमान जी को समुद्र के बीच विश्राम का अवसर मिला, फिर भी वे क्यों नहीं रुके?"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 12,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "nameplate": "प्रभु का स्मरण",
+      "caption": [
+        "सीता माता की खोज"
+      ],
+      "camera": "slowZoomIn",
+      "narration": "पिछले भाग में जामवंत जी ने हनुमान जी को उनकी शक्ति याद दिलाई थी। हनुमान जी ने साथियों को प्रणाम किया। सामने विशाल समुद्र था, जिसके पार लंका में सीता माता का पता लगाना था। हृदय में श्रीराम थे।"
+    },
+    {
+      "type": "single_character",
+      "background": "himalaya",
+      "duration": 12,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "nameplate": "पर्वत से प्रस्थान",
+      "caption": [
+        "निश्चय और साहस"
+      ],
+      "camera": "slowZoomOut",
+      "motion": "leap",
+      "narration": "समुद्र के तट पर एक सुंदर पर्वत था। हनुमान जी आनंद से उस पर चढ़ गए। बार बार श्रीराम को याद करके पूरे बल से छलाँग लगाई। तुलसीदास जी बताते हैं कि वह पर्वत पाताल तक धँस गया।"
+    },
+    {
+      "type": "shloka_card",
+      "background": "aakash",
+      "duration": 13,
+      "transition": "cut",
+      "shloka": [
+        "जिमि अमोघ रघुपति कर बाना।",
+        "एही भाँति चलेउ हनुमाना॥"
+      ],
+      "meaning": "जैसे श्रीराम का अचूक बाण चलता है, उसी प्रकार हनुमान जी आगे बढ़े।",
+      "source": "रामचरितमानस • सुंदरकांड",
+      "subtitles": false,
+      "narration": "जिमि अमोघ रघुपति कर बाना। एही भाँति चलेउ हनुमाना। इसका भाव है, जैसे श्रीराम का बाण अपने लक्ष्य से नहीं चूकता, वैसे हनुमान जी सीधे उद्देश्य की ओर बढ़े। मन में प्रभु का विश्वास था।"
+    },
+    {
+      "type": "single_character",
+      "background": "aakash",
+      "duration": 14,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "nameplate": "समुद्र के ऊपर",
+      "caption": [
+        "लंका की ओर"
+      ],
+      "camera": "static",
+      "motion": "flight",
+      "particles": "none",
+      "narration": "नीचे अपार जलराशि थी। हनुमान जी पूरे वेग से समुद्र के ऊपर उड़ते जा रहे थे। समुद्र ने पहचान लिया कि ये श्रीराम के दूत हैं। वह उनके इस कठिन कार्य में सहायता करना चाहता था। इसलिए उसने मैनाक पर्वत से कहा कि वह उनकी थकान दूर करे।"
+    },
+    {
+      "type": "single_character",
+      "background": "samudra",
+      "duration": 12,
+      "transition": "cut",
+      "character": {
+        "id": "mainak_parvat",
+        "mood": "calm"
+      },
+      "nameplate": "मैनाक पर्वत",
+      "caption": [
+        "विश्राम का निवेदन"
+      ],
+      "camera": "slowZoomIn",
+      "narration": "मैनाक पर्वत समुद्र से ऊपर आया। उसने हनुमान जी के लिए विश्राम का अवसर प्रस्तुत किया। लंबी यात्रा में थोड़ी देर रुकना गलत नहीं था। मैनाक का भाव सेवा का था। लेकिन हनुमान जी का एक ही लक्ष्य था।"
+    },
+    {
+      "type": "single_character",
+      "background": "himalaya",
+      "duration": 13,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "blessing"
+      },
+      "nameplate": "आदर और विनम्रता",
+      "caption": [
+        "सेवा का सम्मान"
+      ],
+      "camera": "slowZoomIn",
+      "narration": "हनुमान जी ने मैनाक के प्रेम का अपमान नहीं किया। उन्होंने पर्वत को हाथ से स्पर्श किया और प्रणाम किया। अपने उद्देश्य की जल्दी होने पर भी उन्होंने सहायता देने वाले का आदर किया। यह उनकी विनम्रता दिखाता है।"
+    },
+    {
+      "type": "shloka_card",
+      "background": "temple",
+      "duration": 14,
+      "transition": "cut",
+      "shloka": [
+        "हनुमान तेहि परसा कर पुनि कीन्ह प्रनाम।",
+        "राम काजु कीन्हें बिनु मोहि कहाँ बिश्राम॥"
+      ],
+      "meaning": "श्रीराम का कार्य पूरा किए बिना मुझे कहाँ विश्राम?",
+      "source": "रामचरितमानस • सुंदरकांड, दोहा १",
+      "subtitles": false,
+      "narration": "फिर सुंदरकांड का पहला दोहा आता है। हनुमान तेहि परसा कर पुनि कीन्ह प्रनाम। राम काजु कीन्हें बिनु मोहि कहाँ बिश्राम। अर्थात हनुमान जी ने पर्वत को स्पर्श कर प्रणाम किया और कहा, जब तक श्रीराम का कार्य पूरा नहीं हो जाता, मेरे लिए विश्राम कहाँ है?"
+    },
+    {
+      "type": "single_character",
+      "background": "aakash",
+      "duration": 17,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "nameplate": "कर्तव्य पहले",
+      "caption": [
+        "भक्ति में निष्ठा"
+      ],
+      "camera": "static",
+      "motion": "flight",
+      "narration": "हनुमान जी फिर लंका की दिशा में आगे बढ़ गए। इस प्रसंग की सीख है कि लक्ष्य के प्रति निष्ठावान रहते हुए दूसरों के प्रेम और सहयोग का सम्मान करना चाहिए। हनुमान जी ने विश्राम से अधिक महत्व अपने कर्तव्य को दिया। उनका विनम्र आचरण हमें प्रेरणा देता है।"
+    },
+    {
+      "type": "title",
+      "background": "samudra",
+      "duration": 8,
+      "transition": "cut",
+      "character": {
+        "id": "hanuman",
+        "mood": "serious"
+      },
+      "title": [
+        "अगले भाग में",
+        "सुरसा की परीक्षा"
+      ],
+      "subtitle": "सुंदरकांड • भाग ३",
+      "narration": "आगे समुद्र के बीच सुरसा उनकी परीक्षा लेने आएगी। हनुमान जी उस चुनौती को कैसे पार करेंगे? जानेंगे अगले भाग में। जय श्रीराम।"
+    }
+  ]
+}

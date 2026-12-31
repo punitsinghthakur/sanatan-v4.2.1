@@ -38,3 +38,24 @@ test('first episode has a 120-second storyboard, voice-first pacing and no defau
   assert.match(result,/Voice engine: indictts/);
   assert.doesNotMatch(result,/सूची में नहीं/);
 });
+
+import {selectStoryVoice} from '../pipeline/select-story-voice.mjs';
+
+test('episode two opts into Mithi and has a 120-second voice-first storyboard',()=>{
+  const second=json('stories/sundarkand-part-02.json');
+  assert.equal(second.settings.voiceEngine,'mithi');
+  assert.equal(second.settings.pacing.timing,'auto');
+  assert.equal(second.settings.pacing.maxSentencePause,.23);
+  assert.equal(second.scenes.reduce((sum,s)=>sum+s.duration,0),120);
+  assert.equal(second.bgm.src,'');
+  assert.equal(second.settings.watermark,false);
+  assert.ok(second.scenes.some(s=>s.motion==='leap'));
+  assert.ok(second.scenes.some(s=>s.motion==='flight'));
+  const path='stories/sundarkand-part-02.json';
+  assert.equal(selectStoryVoice([path],'indictts',()=>second),'mithi');
+  assert.equal(selectStoryVoice(['stories/sundarkand-part-01.json'],'indictts',()=>story),'indictts');
+  assert.throws(()=>selectStoryVoice(['a.json','b.json'],'indictts',p=>p==='a.json'?second:story),/different engines/);
+  const result=execFileSync(process.execPath,['pipeline/make-video.mjs',path,'--check'],{cwd:fileURLToPath(new URL('../',import.meta.url)),env:{...process.env,VOICE_ENGINE:''},encoding:'utf8'});
+  assert.match(result,/Voice engine: mithi/);
+  assert.doesNotMatch(result,/सूची में नहीं/);
+});

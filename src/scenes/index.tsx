@@ -71,11 +71,20 @@ const SingleCharacterScene: React.FC<{s: S<'single_character'>}> = ({s}) => {
   const rise = useRise(2);
   const c = s.character;
   const name = s.nameplate ?? look.name(c);
+  // Opt-in story motion: keep the default static staging untouched.
+  const progress = Math.min(1, Math.max(0, (frame - 24) / Math.max(1, s.frames - 25)));
+  const arc = Math.sin(Math.PI * progress);
+  const moving = s.motion === 'leap' || s.motion === 'flight';
+  const x = moving ? 210 + 270 * progress : 360;
+  const y = s.motion === 'leap' ? FEET - 300 * arc - 100 * progress : s.motion === 'flight' ? FEET - 165 - 100 * arc : FEET;
+  const tilt = moving ? -8 * arc : 0;
   return (
     <AbsoluteFill>
       <Stage background={s.background} camera={s.camera ?? 'slowZoomIn'} particles={s.particles}>
         <g opacity={Math.min(1, rise * 1.5)} transform={`translate(360, ${FEET}) scale(${0.85 + 0.15 * rise}) translate(-360, ${-FEET})`}>
-          <CharacterView character={c} x={360} y={FEET} scale={look.fit(c.id, 1.12, 330)} talk={talkAt(frame, s.envelope, !!c.speaking, s.voiceFrames)} speaking={!!c.speaking} />
+          <g transform={`rotate(${tilt}, ${x}, ${y - 170})`}>
+            <CharacterView character={c} x={x} y={y} scale={look.fit(c.id, moving ? .82 : 1.12, moving ? 230 : 330)} talk={talkAt(frame, s.envelope, !!c.speaking, s.voiceFrames)} speaking={!!c.speaking} />
+          </g>
         </g>
       </Stage>
       {name && <NamePlate text={name} top={140} start={8} />}
