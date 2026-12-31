@@ -1,0 +1,20 @@
+{
+  "name": "मैनाक पर्वत",
+  "category": "पौराणिक पात्र",
+  "desc": "स्वर्णमय पर्वत का प्रतीकात्मक मानवीय रूप",
+  "gender": "male",
+  "size": "giant",
+  "skin": "#c18e55",
+  "head": "mukut",
+  "headColor": "#d4a743",
+  "hairColor": "#493221",
+  "beard": "white",
+  "outfit": "dhoti",
+  "outfitColor": "#987947",
+  "outfitBorder": "#ebc655",
+  "sash": "#43866a",
+  "jewelry": "light",
+  "holdRight": "bless",
+  "aura": "divine",
+  "mood": "calm"
+}
