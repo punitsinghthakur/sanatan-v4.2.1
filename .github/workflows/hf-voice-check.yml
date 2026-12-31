@@ -1,0 +1,63 @@
+name: Hugging Face voice benchmark
+on:
+  push:
+    branches: [feature/huggingface-models-v4.3.3]
+    paths:
+      - 'pipeline/**'
+      - 'tests/**'
+      - 'examples/hf-voice-check.json'
+      - '.github/workflows/hf-voice-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [mithi, indictts]
+    timeout-minutes: 30
+    env:
+      ENGINE: ${{ matrix.engine }}
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install speech runtime (CPU)
+        run: bash pipeline/install-voice.sh python3 "$ENGINE"
+      - name: Validate pipeline and generate matched Hindi samples
+        run: |
+          node --test tests/voice.test.mjs tests/sundarkand.test.mjs
+          python3 -m unittest discover -s tests -p test_audio_pacing.py
+          node pipeline/make-video.mjs examples/hf-voice-check.json --voice "$ENGINE" --voice-only --refresh-voice --out "out/$ENGINE.mp4"
+          test -s "out/$ENGINE.voice-qa.json"
+          test -s "public/generated/hf-voice-check/$ENGINE/scene-01.wav"
+      - name: Upload generated male and female audio (no fallback)
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ matrix.engine }}
+          path: |
+            out/*.voice-qa.json
+            public/generated/hf-voice-check/${{ matrix.engine }}/*.wav
+            public/generated/hf-voice-check/${{ matrix.engine }}/*.json
+          if-no-files-found: error
+      - name: Build pinned Telegram TinyASR audit
+        run: |
+          python3 -m pip install huggingface_hub
+          bash pipeline/install-tinyasr.sh python3 out/tinyasr-audit
+      - name: Transcribe and compare pronunciation
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python3 pipeline/tinyasr_qa.py out/tinyasr-audit "public/generated/hf-voice-check/$ENGINE" "out/$ENGINE.asr-qa.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asr-${{ matrix.engine }}
+          path: out/*.asr-qa.json
+          if-no-files-found: error

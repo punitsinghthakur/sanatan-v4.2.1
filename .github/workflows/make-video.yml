@@ -16,7 +16,6 @@ on:
       - 'src/library/characters/**'
       - 'pipeline/character-gallery.mjs'
       - 'tests/characters.test.mjs'
-      - '.github/workflows/make-video.yml'
       - 'stories/**'
   workflow_dispatch:
     inputs:
@@ -26,7 +25,7 @@ on:
       voice:
         description: 'आवाज़'
         type: choice
-        options: [indictts, edge, parler, piper, indicf5, none]
+        options: [indictts, mithi, edge, parler, piper, indicf5, none]
         default: indictts
       watermark:
         description: 'वॉटरमार्क (खाली = channel.config.json वाला, off = बंद)'
@@ -89,7 +88,7 @@ jobs:
 
       # ---- लोकल आवाज़ें (सिर्फ़ voice = parler / piper / indicf5 / indictts चुनने पर) ----
       - name: लोकल आवाज़ इंस्टॉल
-        if: contains(fromJSON('["parler","piper","indicf5","indictts"]'), env.VOICE)
+        if: contains(fromJSON('["parler","piper","indicf5","indictts","mithi"]'), env.VOICE)
         # इंस्टॉल फ़ेल हो तब भी पूरा काम न रुके — वीडियो Edge आवाज़ से बन जाएगा
         id: install_voice
         continue-on-error: true
@@ -102,7 +101,7 @@ jobs:
           bash pipeline/install-voice.sh python3 "$ENGINE"
 
       - name: Validate pause compaction (CPU)
-        if: env.VOICE == 'indictts' && steps.install_voice.outcome == 'success'
+        if: contains(fromJSON('["indictts","mithi"]'), env.VOICE) && steps.install_voice.outcome == 'success'
         run: python3 -m unittest discover -s tests -p test_audio_pacing.py
 
       - name: Remotion का Chrome
@@ -153,7 +152,8 @@ jobs:
           while IFS= read -r f; do
             [ -f "$f" ] || continue
             echo "::group::$f"
-            if [[ " parler piper indicf5 indictts " == *" $VOICE "* ]]; then
+            if [[ " parler piper indicf5 indictts mithi " == *" $VOICE "* ]]; then
+              if [[ "$VOICE" == mithi ]]; then unset HF_TOKEN; fi
               echo "Error installing $VOICE, see install_voice" > local.log
               if [[ "$INSTALL_RESULT" == success ]] && (set -o pipefail; node pipeline/make-video.mjs "$f" "${WMARGS[@]}" --voice "$VOICE" 2>&1 | tee local.log); then
                 echo "- ✅ $f (लोकल आवाज़: $VOICE)" >> notes.md

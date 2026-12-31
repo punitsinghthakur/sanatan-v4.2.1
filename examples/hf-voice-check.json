@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "हिंदी कथावाचन — तुलना"
+  },
+  "scenes": [
+    {
+      "type": "single_character",
+      "background": "temple",
+      "character": {
+        "id": "rishi",
+        "mood": "calm"
+      },
+      "voiceProfile": "male",
+      "narration": "जय श्री राम। हनुमान जी सागर के तट पर पहुँचे। उन्होंने प्रभु श्री राम का स्मरण किया और लंका की ओर उड़ चले।"
+    },
+    {
+      "type": "single_character",
+      "background": "temple",
+      "character": {
+        "id": "rishi",
+        "mood": "calm"
+      },
+      "voiceProfile": "female",
+      "narration": "जय श्री राम। हनुमान जी सागर के तट पर पहुँचे। उन्होंने प्रभु श्री राम का स्मरण किया और लंका की ओर उड़ चले।"
+    }
+  ]
+}

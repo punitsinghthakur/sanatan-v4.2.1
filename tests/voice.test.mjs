@@ -51,7 +51,7 @@ for(const engine of local) test(engine+' refresh and reuse (stub)',async()=>{
   count++;
   for(const j of batch){
    const buf=Buffer.alloc(256); buf.write('WAVE',8); fs.writeFileSync(j.out,buf);
-   if (engine==='indictts') fs.writeFileSync(j.out+'.pacing.json',JSON.stringify({raw_seconds:2,trimmed_seconds:1.1,clipped_samples:0}));
+   if (['indictts','mithi'].includes(engine)) fs.writeFileSync(j.out+'.pacing.json',JSON.stringify({raw_seconds:2,trimmed_seconds:1.1,clipped_samples:0}));
   }
  };
  for(const refresh of [false,true,false]) await generate(jobs(engine),{engine,baseName:'test',root,runPython,refresh});
@@ -88,3 +88,12 @@ test('reference pacing defaults and cache invalidation',()=>{
   assert.throws(()=>resolvePacing({}, {sceneLead: -1}),/Invalid pacing/);
   assert.throws(()=>resolvePacing({}, {timing:'unsupported'}),/timing/);
 });
+
+ test('Mithi is opt-in, pinned and paced; validates voices',()=>{
+ const j=jobs('mithi');
+ assert.deepEqual(j.map(x=>x.opts.speaker),['charvi','satvik','charvi']);
+ assert.match(j[0].opts.modelRevision,/^[a-f0-9]{40}$/);
+ assert.equal(j[0].opts.pacing.maxSentencePause,.23);
+ const s=structuredClone(story); s.scenes[0].voiceProfile={speaker:'wrong'};
+ assert.throws(()=>jobs('mithi',s),/Unknown Mithi speaker/);
+ });

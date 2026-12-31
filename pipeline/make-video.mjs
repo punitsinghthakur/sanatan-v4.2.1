@@ -7,7 +7,7 @@
 //  3) npm run make -- stories/ganesh.json
 //
 //  विकल्प:
-//    --voice edge|parler|piper|indicf5|indictts|elevenlabs|none   आवाज़ कहाँ से (डिफ़ॉल्ट: indictts; parler = लोकल कथावाचक मॉडल)
+//    --voice edge|parler|piper|indicf5|indictts|mithi|elevenlabs|none   आवाज़ कहाँ से (डिफ़ॉल्ट: indictts; parler = लोकल कथावाचक मॉडल)
 //    --no-voice                     = --voice none
 //    --refresh-voice                सारी आवाज़ें दोबारा बनाओ
 //    --check                        सिर्फ़ जाँचो, वीडियो मत बनाओ
@@ -45,7 +45,7 @@ const opt = (n) => {
 const VALUE_FLAGS = ['--out', '--voice', '--watermark'];
 const inputPath = args.find((a, i) => !a.startsWith('--') && !VALUE_FLAGS.includes(args[i - 1]));
 if (!inputPath) {
-  console.log('उपयोग: npm run make -- <script.json> [--voice edge|parler|piper|indicf5|indictts|elevenlabs|none] [--check] [--safe-zone] [--watermark "नाम"|off] [--out out/video.mp4]');
+  console.log('उपयोग: npm run make -- <script.json> [--voice edge|parler|piper|indicf5|indictts|mithi|elevenlabs|none] [--check] [--safe-zone] [--watermark "नाम"|off] [--out out/video.mp4]');
   process.exit(1);
 }
 const baseName = path.basename(inputPath).replace(/\.story\.json$|\.json$|\.txt$|\.md$/i, '');
@@ -410,7 +410,7 @@ try {
   }
   fs.writeFileSync(outFile.replace(/\.mp4$/i, '.script.json'), JSON.stringify(script, null, 2));
   const output = flag('--voice-only') ? null : await render(script);
-  if (voiceEngine === 'indictts' && voiceQa?.length) {
+  if (['indictts','mithi'].includes(voiceEngine) && voiceQa?.length) {
     const report = {engine:voiceEngine,clips:voiceQa,rawSeconds:voiceQa.reduce((a,x)=>a+(x.raw_seconds??0),0),trimmedSeconds:voiceQa.reduce((a,x)=>a+(x.trimmed_seconds??0),0),output};
     fs.writeFileSync(outFile.replace(/\.mp4$/i,'.voice-qa.json'),JSON.stringify(report,null,2)+'\n');
     console.log('Voice QA: '+JSON.stringify({rawSeconds:report.rawSeconds,trimmedSeconds:report.trimmedSeconds,output}));

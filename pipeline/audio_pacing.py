@@ -2,7 +2,7 @@
 
 Pause compaction adapted from the user's indian-2d-cartoon-story-generator
 feature/v0.6.12-multi-actor-interaction, cartoon/story/pacing.py.
-Only generated Indic-TTS WAVs are modified; user recordings are not processed.
+Only generated Indic-TTS and Mithi WAVs are modified; user recordings are not processed.
 """
 import math
 import wave

@@ -1,0 +1,12 @@
+# CPU torch is installed separately by install-voice.sh.
+huggingface_hub>=1.0,<2
+transformers>=5.0,<6
+safetensors>=0.4,<1
+numpy>=1.26,<3
+scipy>=1.11,<2
+soundfile>=0.12,<1
+misaki[en]>=0.9.4,<1
+espeakng-loader>=0.2.4,<1
+phonemizer-fork>=3.3.2,<4
+spacy>=3.8,<4
+num2words>=0.5,<1

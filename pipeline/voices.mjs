@@ -2,8 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 
-export const local = ['piper','indicf5','indictts','parler'];
-const fields = {edge:['edgeVoice','rate','pitch'], piper:['piper','slow'], indictts:['speaker'],
+export const local = ['piper','indicf5','indictts','parler','mithi'];
+const paced = engine => ['indictts','mithi'].includes(engine);
+const hfModels = JSON.parse(fs.readFileSync(new URL('./hf-models.json',import.meta.url),'utf8'));
+const fields = {edge:['edgeVoice','rate','pitch'], piper:['piper','slow'], indictts:['speaker'], mithi:['speaker'],
   indicf5:['reference'], parler:['description'], elevenlabs:['voiceId']};
 const hash = data => createHash('sha256').update(data).digest('hex');
 const env = process.env;
@@ -31,6 +33,11 @@ function options(engine, p, root) {
     opts.rate ??= env.EDGE_RATE ?? '-8%';
     opts.pitch ??= env.EDGE_PITCH ?? '-2Hz';
     if (!/^[+-]\d+%$/.test(opts.rate) || !/^[+-]\d+Hz$/.test(opts.pitch)) throw Error('Edge rate/pitch जैसे -8% और -2Hz लिखें');
+  }
+  if (engine === 'mithi') {
+    opts.speaker ??= f ? 'charvi' : 'satvik';
+    if (!hfModels.mithi.voices.includes(opts.speaker)) throw Error('Unknown Mithi speaker: '+opts.speaker);
+    opts.modelRevision = hfModels.mithi.revision;
   }
   if (engine === 'indicf5') {
     const stem = opts.reference ?? (f ? 'kathavachak_stri' : 'kathavachak');
@@ -68,8 +75,8 @@ export function plan(script, engine, genderOf, root) {
     }
     if (!['male','female'].includes(p.gender)) throw Error(name+' invalid gender');
     const opts = options(engine,p,root);
-    if (engine === 'indictts') opts.pacing={maxSentencePause:pacing.maxSentencePause,targetRmsDbfs:pacing.targetRmsDbfs,peakDbfs:pacing.peakDbfs};
-    const key = hash(JSON.stringify([engine === 'indictts' ? 4 : 2,engine,text,config,opts]));
+    if (paced(engine)) opts.pacing={maxSentencePause:pacing.maxSentencePause,targetRmsDbfs:pacing.targetRmsDbfs,peakDbfs:pacing.peakDbfs};
+    const key = hash(JSON.stringify([paced(engine) ? 4 : 2,engine,text,config,opts]));
     jobs.push({target,name,text,opts,key});
   }
   script.scenes.forEach((scene,i)=>{
@@ -102,7 +109,7 @@ export async function generate(jobs, {engine,root,baseName,refresh,runPython,onl
       if (!refresh && fs.existsSync(j.meta) && fs.existsSync(j.audio)) {
         try {
           const m = JSON.parse(fs.readFileSync(j.meta,'utf8'));
-          if (m.key===j.key && m.digest===hash(fs.readFileSync(j.audio)) && (engine!=='indictts' || m.pacingStats)) j.data=m;
+          if (m.key===j.key && m.digest===hash(fs.readFileSync(j.audio)) && (!paced(engine) || m.pacingStats)) j.data=m;
         } catch { /* broken cache: rebuild */ }
       }
       j.out = j.data ? j.audio : path.join(stage,j.name+ext);
@@ -115,8 +122,8 @@ export async function generate(jobs, {engine,root,baseName,refresh,runPython,onl
       const buf = fs.readFileSync(j.out);
       if (buf.length<=44 || (localMode && buf.toString('ascii',8,12)!=='WAVE')) throw Error('Invalid audio: '+j.name);
       const pacingPath=j.out+'.pacing.json';
-      const pacingStats=engine==='indictts' && fs.existsSync(pacingPath) ? JSON.parse(fs.readFileSync(pacingPath,'utf8')) : undefined;
-      if (engine==='indictts' && !pacingStats) throw Error('Missing Indic-TTS pacing report: '+j.name);
+      const pacingStats=paced(engine) && fs.existsSync(pacingPath) ? JSON.parse(fs.readFileSync(pacingPath,'utf8')) : undefined;
+      if (paced(engine) && !pacingStats) throw Error('Missing '+engine+' pacing report: '+j.name);
       j.data={text:j.text,key:j.key,digest:hash(buf),words,source:words?.length?'provider':undefined,pacingStats};
     }
     if (localMode) {

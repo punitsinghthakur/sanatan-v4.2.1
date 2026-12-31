@@ -1,0 +1,38 @@
+{
+  "mithi": {
+    "repo": "Oomni/mithi-tiny",
+    "revision": "b56ed156bbcbd059bc70985542c01c16ed1d06ef",
+    "task": "tts",
+    "license": "Apache-2.0",
+    "voices": [
+      "satvik",
+      "charvi"
+    ],
+    "files": [
+      "run.py",
+      "config.json",
+      "chars.json",
+      "decoder.safetensors",
+      "writer.safetensors",
+      "voices.safetensors",
+      "word_encoder.safetensors",
+      "LICENSE",
+      "README.md"
+    ]
+  },
+  "tinyasr": {
+    "repo": "TelegramMessenger/TinyASR",
+    "revision": "0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239",
+    "task": "asr",
+    "license": "Apache-2.0",
+    "language": "hi",
+    "runtimeRepo": "https://github.com/dkaraush/tinyasr.git",
+    "runtimeRevision": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+    "files": [
+      "models/hi-mr-ur.tzf.gz",
+      "models/silero_vad.onnx.gz",
+      "LICENSE",
+      "README.md"
+    ]
+  }
+}

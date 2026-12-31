@@ -240,11 +240,16 @@ def run_indictts(jobs):
         log(f"[{i}/{len(jobs)}] {os.path.basename(j['out'])} ({time.time() - t:.0f}s) | Pacing: {json.dumps(stats, ensure_ascii=False)}")
 
 
-ENGINES = {"piper": run_piper, "indicf5": run_indicf5, "indictts": run_indictts}
+def run_mithi(jobs):
+    from hf_tts import run
+    run(jobs)
+
+
+ENGINES = {"mithi": run_mithi, "piper": run_piper, "indicf5": run_indicf5, "indictts": run_indictts}
 
 if __name__ == "__main__":
     if len(sys.argv) < 3 or sys.argv[1] not in ENGINES:
-        print("उपयोग: local_tts_batch.py piper|indicf5|indictts jobs.json", file=sys.stderr)
+        print("उपयोग: local_tts_batch.py piper|indicf5|indictts|mithi jobs.json", file=sys.stderr)
         sys.exit(2)
     jobs = json.load(open(sys.argv[2], encoding="utf-8"))
     try:
